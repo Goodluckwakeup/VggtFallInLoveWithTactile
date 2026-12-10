@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+logs/
+data/
+weights/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
