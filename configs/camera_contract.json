@@ -1,0 +1,54 @@
+{
+  "status": "confirmed_roles_pending_dataset_and_backbone_integration",
+  "decision_steps": [
+    45,
+    46,
+    49
+  ],
+  "hand_order": [
+    "left",
+    "right"
+  ],
+  "view_order": [
+    "global",
+    "left_wrist",
+    "right_wrist"
+  ],
+  "vggt": {
+    "joint_encoding": true,
+    "input_views": [
+      "global",
+      "left_wrist",
+      "right_wrist"
+    ],
+    "local_views_by_hand": {
+      "left": [
+        "global",
+        "left_wrist"
+      ],
+      "right": [
+        "global",
+        "right_wrist"
+      ]
+    }
+  },
+  "pi05_vlm": {
+    "input_views": [
+      "global",
+      "left_wrist",
+      "right_wrist"
+    ],
+    "language_input": true
+  },
+  "dataset_camera_keys": null,
+  "pi05_image_key_mapping": null,
+  "image_preprocessing": {
+    "shared_wrist_rectification": true,
+    "wrist_source_model": "opencv_fisheye_kannala_brandt",
+    "rectification_rotation": "identity",
+    "output_intrinsics": null,
+    "output_size": null,
+    "preserve_valid_pixel_mask": true,
+    "branch_resize_normalization": "backbone_specific_pending"
+  }
+}

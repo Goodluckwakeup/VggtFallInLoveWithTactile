@@ -1,0 +1,29 @@
+{
+  "status": "confirmed_feature_selection_pending_full_policy_integration",
+  "first_experiment": {
+    "feature_layers": [
+      23
+    ],
+    "feature_dim": 2048,
+    "num_views": 3,
+    "run_depth_head": false,
+    "run_point_head": false
+  },
+  "retained_comparison": {
+    "feature_layers": [
+      4,
+      11,
+      17,
+      23
+    ]
+  },
+  "local_neighborhood_radius": 1,
+  "input_image_size": null,
+  "feature_projection_dim": 256,
+  "decision_steps": [
+    47,
+    48,
+    57
+  ],
+  "max_local_candidates_per_finger": 18
+}

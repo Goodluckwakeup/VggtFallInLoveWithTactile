@@ -1,0 +1,33 @@
+{
+  "checkpoint": "/ET3DLAB/revo_tactlie/vggt_tactile_vla/checkpoints/stage2_first_2026-12-04/step_15000.pt",
+  "checkpoint_step": 15000,
+  "benchmark_revision": "1adaa1be0bb462dd3d4425110cdd614b933992c9",
+  "asset_revision": "bf65215f844d1fca30750e4cc70d7266650abf0a",
+  "task": "34_fridge_wine_interhand_pour",
+  "test_anchor": "episode_000012.hdf5",
+  "protocol": "none (official anchored scene)",
+  "policy_hz": 20,
+  "physics_hz": 60,
+  "policy_horizon": 1000,
+  "execute_chunk": 5,
+  "denoising_steps": 10,
+  "camera_order": [
+    "cam_stereo_left",
+    "cam_wrist_left",
+    "cam_wrist_right"
+  ],
+  "script_sha256": {
+    "scripts/evaluate_official_task34.sh": "f78b58f02e9674ad10a69898f7d68a26af4e3bf393a3a188be14121e168fae50",
+    "scripts/run_bench2dex_evaluation.py": "6a79adbfa48433d6292155f1f7e86f0d3fd061c8005a1e990d524fb87b5b181d",
+    "scripts/serve_bench2dex_policy.py": "a23d52af35a0b61850e6840a6d2b97de00af6d057aa3dbb3ae5cc11e21fd3658",
+    "src/vggt_tactile_vla/evaluation/bench2dex_bridge.py": "0c1a88f02c5f9b14648feb8eb274278401e69cb6d6ae89e43bf2e20b0d7043e8",
+    "scripts/evaluate_three_repeats.py": "e7ce6d0778f55ba3850817db5fb129a2d9b7e8f840c58e6a5eef35715c1cdfff",
+    "scripts/inspect_evaluation_video.py": "2b6968e180a9a320b322717e36c4e7dc563838f858e3d083dfacc7e96f70ff3a"
+  },
+  "seeds": [
+    103400101,
+    103400102,
+    103400103
+  ],
+  "requested_episodes": 3
+}

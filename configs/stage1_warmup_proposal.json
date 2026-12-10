@@ -1,0 +1,96 @@
+{
+  "status": "hyperparameters_proposed_strategy_implemented_no_training",
+  "date": "2026-12-04",
+  "training_enabled": false,
+  "model_config": "configs/bimanual_pi05.json",
+  "strategy": "freeze_pretrained_expert_train_added_modules",
+  "keep_original_image_language_state_inputs": true,
+  "frozen_backbones": [
+    "pi05_vlm",
+    "pi05_pretrained_action_expert",
+    "lingbot_touch",
+    "vggt"
+  ],
+  "new_action_projections_policy": "train_as_new_modules",
+  "condition_token_count": 20,
+  "condition_token_count_existing_implementation": 20,
+  "optimizer": {
+    "name": "AdamW",
+    "new_modules_peak_lr": 0.0001,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08,
+    "weight_decay": 1e-10,
+    "global_grad_clip_norm": 1.0
+  },
+  "schedule": {
+    "unit": "optimizer_updates",
+    "max_updates": 1000,
+    "warmup_updates": 100,
+    "initial_lr": 9.900990099009902e-07,
+    "decay": "cosine_after_warmup",
+    "final_lr": 1e-05
+  },
+  "batch": {
+    "effective_batch_size": 64,
+    "microbatch_size": null,
+    "gradient_accumulation_steps": null,
+    "profiling_candidates": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "profiling_status": "cuda_restored_batch_sweep_not_yet_run",
+    "max_reserved_memory_fraction": 0.9
+  },
+  "precision": {
+    "autocast": "bfloat16",
+    "trainable_parameters_and_adam_states": "float32",
+    "frozen_parameters": "retain_loader_supported_mixed_storage",
+    "loss_reduction": "float32",
+    "grad_scaler": false
+  },
+  "execution": {
+    "seed": 42,
+    "compile": false,
+    "gradient_checkpointing": "profile_off_then_on_if_needed",
+    "dataloader_workers_initial": 4,
+    "dataloader_worker_candidates": [
+      4,
+      8
+    ],
+    "prefetch_factor": 2,
+    "pin_memory": true,
+    "persistent_workers": true
+  },
+  "validation": {
+    "every_updates": 100,
+    "fixed_windows_max": 256,
+    "noise_time_draws_per_window": 2,
+    "seed": 43,
+    "condition_ablations": [
+      "normal",
+      "zero_conditions",
+      "batch_shuffled_conditions"
+    ],
+    "checkpoint_every_updates": 250,
+    "retain": [
+      "latest",
+      "best_validation"
+    ]
+  },
+  "stage2_reference_only": {
+    "pretrained_expert_peak_lr": 1e-05,
+    "new_modules_peak_lr": 5e-05
+  },
+  "paths": {
+    "logs": "/home/wz/vggt_tactile_vla/logs/stage1_first_experiment",
+    "checkpoints": "/ET3DLAB/revo_tactlie/vggt_tactile_vla/checkpoints/stage1_first_experiment"
+  }
+}

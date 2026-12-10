@@ -1,0 +1,35 @@
+{
+  "status": "confirmed_window_and_start_padding_pending_dataset_integration",
+  "sample_rate_hz": 20,
+  "history_frames": 16,
+  "include_current_frame": true,
+  "order": "oldest_to_newest",
+  "frame_offsets": [
+    -15,
+    -14,
+    -13,
+    -12,
+    -11,
+    -10,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0
+  ],
+  "nominal_endpoint_span_seconds": 0.75,
+  "tubelet_size": 4,
+  "decision_steps": [
+    50,
+    51,
+    58
+  ],
+  "episode_start_padding": "repeat_first_frame",
+  "record_padding_mask": true,
+  "interior_missing_frame_policy": null
+}

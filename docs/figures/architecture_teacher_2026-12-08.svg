@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1420" viewBox="0 0 1920 1420">
+<rect width="1920" height="1420" fill="#F5F7FB"/>
+<text x="40" y="66.4" font-family="Noto Sans CJK SC, sans-serif" font-size="40" fill="#1E293B">触觉引导的局部几何读取 × π0.5 双手操作</text>
+<text x="40" y="107.0" font-family="Noto Sans CJK SC, sans-serif" font-size="25" fill="#475569">核心思路：几何确定“看哪里”，触觉决定“读什么”，动作专家融合后生成动作。</text>
+<text x="42" y="150.36" font-family="Noto Sans CJK SC, sans-serif" font-size="21" fill="#64748B">观测输入</text>
+<text x="390" y="150.36" font-family="Noto Sans CJK SC, sans-serif" font-size="21" fill="#64748B">冻结主干与可训练交互模块</text>
+<text x="1430" y="150.36" font-family="Noto Sans CJK SC, sans-serif" font-size="21" fill="#64748B">动作生成</text>
+<rect x="40" y="165" width="300" height="120" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<text x="58" y="206.0" font-family="Noto Sans CJK SC, sans-serif" font-size="25" fill="#1E293B">原有策略观测</text>
+<text x="58" y="241.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">固定＋左右腕部 RGB</text>
+<text x="58" y="271.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">语言指令＋当前关节状态</text>
+<rect x="390" y="165" width="920" height="120" rx="16" fill="#E8EDF5" stroke="#CBD5E1" stroke-width="2"/>
+<text x="408" y="206.0" font-family="Noto Sans CJK SC, sans-serif" font-size="25" fill="#1E293B">π0.5 原有视觉语言分支  [冻结]</text>
+<text x="408" y="241.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">三路 RGB → 视觉编码；语言＋当前状态 → 原生文本／状态前缀</text>
+<text x="408" y="271.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">保留完整 VLM 条件；不新增位姿／运动历史编码器</text>
+<polyline points="340,225 390,225" fill="none" stroke="#64748B" stroke-width="3"/>
+<polygon points="390,225 379.0,220.0 379.0,230.0" fill="#64748B"/>
+<polyline points="1310,225 1645,225 1645,350" fill="none" stroke="#64748B" stroke-width="3"/>
+<polygon points="1645,350 1650.0,339.0 1640.0,339.0" fill="#64748B"/>
+<text x="1360" y="215.04" font-family="Noto Sans CJK SC, sans-serif" font-size="19" fill="#64748B">原有前缀 tokens</text>
+<rect x="40" y="350" width="300" height="150" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<text x="58" y="391.0" font-family="Noto Sans CJK SC, sans-serif" font-size="25" fill="#1E293B">双手触觉历史</text>
+<text x="58" y="426.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">16 帧／20 Hz／跨度 0.75 s</text>
+<text x="58" y="456.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">每手 5 指，每指固定 32 点</text>
+<text x="58" y="486.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">固定几何标定＋信号归一化</text>
+<rect x="390" y="350" width="280" height="150" rx="16" fill="#E8EDF5" stroke="#CBD5E1" stroke-width="2"/>
+<text x="408" y="391.0" font-family="Noto Sans CJK SC, sans-serif" font-size="25" fill="#1E293B">LingBot-Touch Small</text>
+<text x="408" y="426.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">冻结；左右手分别编码</text>
+<text x="408" y="456.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">共享同一套主干权重</text>
+<text x="408" y="486.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">四层输出拼接：1536 维</text>
+<rect x="720" y="350" width="300" height="150" rx="16" fill="#E4F5EF" stroke="#68B89C" stroke-width="2"/>
+<text x="738" y="391.0" font-family="Noto Sans CJK SC, sans-serif" font-size="25" fill="#1E293B">可训练逐指读出</text>
+<text x="738" y="426.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">5 个可学习手指 Query</text>
+<text x="738" y="456.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">仅池化同指地址 tokens</text>
+<text x="738" y="486.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">每手 5×256；加入手别编码</text>
+<rect x="1070" y="350" width="240" height="150" rx="16" fill="#E4F5EF" stroke="#68B89C" stroke-width="2"/>
+<text x="1088" y="391.0" font-family="Noto Sans CJK SC, sans-serif" font-size="25" fill="#1E293B">触觉 Adapter</text>
+<text x="1088" y="426.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">LN＋Linear</text>
+<text x="1088" y="456.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">256 → 1024</text>
+<text x="1088" y="486.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">双手共 10 个 tokens</text>
+<polyline points="340,420 390,420" fill="none" stroke="#329878" stroke-width="3"/>
+<polygon points="390,420 379.0,415.0 379.0,425.0" fill="#329878"/>
+<polyline points="670,420 720,420" fill="none" stroke="#329878" stroke-width="3"/>
+<polygon points="720,420 709.0,415.0 709.0,425.0" fill="#329878"/>
+<polyline points="1020,420 1070,420" fill="none" stroke="#329878" stroke-width="3"/>
+<polygon points="1070,420 1059.0,415.0 1059.0,425.0" fill="#329878"/>
+<polyline points="1310,420 1430,420" fill="none" stroke="#329878" stroke-width="3"/>
+<polygon points="1430,420 1419.0,415.0 1419.0,425.0" fill="#329878"/>
+<text x="735" y="541.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#238568">Q 仅由触觉摘要线性映射生成</text>
+<polyline points="1020,465 1045,465 1045,650 1070,650" fill="none" stroke="#329878" stroke-width="3"/>
+<polygon points="1070,650 1059.0,645.0 1059.0,655.0" fill="#329878"/>
+<rect x="40" y="600" width="300" height="150" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<text x="58" y="641.0" font-family="Noto Sans CJK SC, sans-serif" font-size="25" fill="#1E293B">同一组三路 RGB</text>
+<text x="58" y="676.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">腕部鱼眼先转针孔图像</text>
+<text x="58" y="706.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">与 VLM 共用校正结果</text>
+<text x="58" y="736.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">各主干分别缩放／归一化</text>
+<rect x="390" y="600" width="280" height="150" rx="16" fill="#E8EDF5" stroke="#CBD5E1" stroke-width="2"/>
+<text x="408" y="641.0" font-family="Noto Sans CJK SC, sans-serif" font-size="25" fill="#1E293B">VGGT  [冻结]</text>
+<text x="408" y="676.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">三视角联合编码</text>
+<text x="408" y="705.04" font-family="Noto Sans CJK SC, sans-serif" font-size="19" fill="#1E293B">首版 H23：每 patch 2048 维</text>
+<text x="408" y="733.88" font-family="Noto Sans CJK SC, sans-serif" font-size="18" fill="#1E293B">仅 aggregator，不运行点云头</text>
+<rect x="720" y="600" width="300" height="180" rx="16" fill="#E7F1FF" stroke="#75A9DA" stroke-width="2"/>
+<text x="738" y="641.0" font-family="Noto Sans CJK SC, sans-serif" font-size="25" fill="#1E293B">逐指局部视觉候选 K/V</text>
+<text x="738" y="675.04" font-family="Noto Sans CJK SC, sans-serif" font-size="19" fill="#1E293B">指尖投影 → 每视角 3×3 patch</text>
+<text x="738" y="706.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">每指：固定＋本手腕部视角</text>
+<text x="738" y="735.04" font-family="Noto Sans CJK SC, sans-serif" font-size="19" fill="#1E293B">最多 18 个候选，投影至 256 维</text>
+<text x="738" y="766.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">加入视角身份＋相对二维位置</text>
+<rect x="1070" y="600" width="240" height="150" rx="16" fill="#E7F1FF" stroke="#75A9DA" stroke-width="2"/>
+<text x="1088" y="636.36" font-family="Noto Sans CJK SC, sans-serif" font-size="21" fill="#1E293B">逐指 Cross-Attention</text>
+<text x="1088" y="676.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">Q：该手指触觉摘要</text>
+<text x="1088" y="706.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">K/V：局部 VGGT 特征</text>
+<text x="1088" y="733.88" font-family="Noto Sans CJK SC, sans-serif" font-size="18" fill="#1E293B">每手 5×256 交互 tokens</text>
+<polyline points="340,670 390,670" fill="none" stroke="#447FB7" stroke-width="3"/>
+<polygon points="390,670 379.0,665.0 379.0,675.0" fill="#447FB7"/>
+<polyline points="670,670 720,670" fill="none" stroke="#447FB7" stroke-width="3"/>
+<polygon points="720,670 709.0,665.0 709.0,675.0" fill="#447FB7"/>
+<polyline points="1020,710 1070,710" fill="none" stroke="#447FB7" stroke-width="3"/>
+<polygon points="1070,710 1059.0,705.0 1059.0,715.0" fill="#447FB7"/>
+<rect x="40" y="830" width="300" height="150" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<text x="58" y="871.0" font-family="Noto Sans CJK SC, sans-serif" font-size="25" fill="#1E293B">同一份当前关节状态</text>
+<text x="58" y="906.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">策略输入：38 个主动关节</text>
+<text x="58" y="936.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">定位：完整关节＋URDF FK</text>
+<text x="58" y="966.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">相机内外参／腕部逐帧外参</text>
+<rect x="390" y="830" width="280" height="150" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<text x="408" y="871.0" font-family="Noto Sans CJK SC, sans-serif" font-size="25" fill="#1E293B">指尖几何定位</text>
+<text x="408" y="906.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">指尖表面参考位置：基座系</text>
+<text x="408" y="936.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">转换到相机光学坐标系</text>
+<text x="408" y="966.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">投影与有效性 mask</text>
+<polyline points="340,905 390,905" fill="none" stroke="#64748B" stroke-width="3"/>
+<polygon points="390,905 379.0,900.0 379.0,910.0" fill="#64748B"/>
+<polyline points="670,905 695,905 695,755 720,755" fill="none" stroke="#447FB7" stroke-width="3"/>
+<polygon points="720,755 709.0,750.0 709.0,760.0" fill="#447FB7"/>
+<rect x="720" y="830" width="300" height="270" rx="16" fill="#FFF8E9" stroke="#DEC68B" stroke-width="2"/>
+<text x="738" y="871.0" font-family="Noto Sans CJK SC, sans-serif" font-size="25" fill="#1E293B">关键机制与边界</text>
+<text x="738" y="906.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">① 投影解决特征空间定位</text>
+<text x="738" y="936.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">② 触觉决定局部视觉的读取</text>
+<text x="738" y="966.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">③ 接触前后都提供条件</text>
+<text x="738" y="993.88" font-family="Noto Sans CJK SC, sans-serif" font-size="18" fill="#1E293B">④ 单手五指融合，保留逐指输出</text>
+<text x="738" y="1026.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B"></text>
+<text x="738" y="1056.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">不显式预测最佳抓持点</text>
+<text x="738" y="1086.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">不计算点云—指尖三维距离</text>
+<rect x="1070" y="810" width="240" height="120" rx="16" fill="#E7F1FF" stroke="#75A9DA" stroke-width="2"/>
+<text x="1088" y="851.0" font-family="Noto Sans CJK SC, sans-serif" font-size="25" fill="#1E293B">单层五指融合</text>
+<text x="1088" y="885.04" font-family="Noto Sans CJK SC, sans-serif" font-size="19" fill="#1E293B">每手内部 Self-Attention</text>
+<text x="1088" y="916.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">左右手复用同一层参数</text>
+<polyline points="1190,750 1190,810" fill="none" stroke="#447FB7" stroke-width="3"/>
+<polygon points="1190,810 1195.0,799.0 1185.0,799.0" fill="#447FB7"/>
+<rect x="1070" y="980" width="240" height="120" rx="16" fill="#E7F1FF" stroke="#75A9DA" stroke-width="2"/>
+<text x="1088" y="1021.0" font-family="Noto Sans CJK SC, sans-serif" font-size="25" fill="#1E293B">交互 Adapter</text>
+<text x="1088" y="1056.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">256 → 1024</text>
+<text x="1088" y="1086.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">双手共 10 个 tokens</text>
+<polyline points="1190,930 1190,980" fill="none" stroke="#447FB7" stroke-width="3"/>
+<polygon points="1190,980 1195.0,969.0 1185.0,969.0" fill="#447FB7"/>
+<rect x="1430" y="350" width="440" height="560" rx="16" fill="#EEEAFE" stroke="#9D8BC8" stroke-width="2"/>
+<text x="1448" y="391.0" font-family="Noto Sans CJK SC, sans-serif" font-size="25" fill="#1E293B">π0.5 动作专家</text>
+<text x="1448" y="426.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">接收原有视觉／语言／状态前缀</text>
+<text x="1448" y="456.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B"></text>
+<text x="1448" y="486.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">新增条件：</text>
+<text x="1448" y="516.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">10 个触觉＋10 个交互 tokens</text>
+<text x="1448" y="546.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">形状 [B, 20, 1024]</text>
+<text x="1448" y="576.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B"></text>
+<text x="1448" y="606.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">同时接收：带噪动作＋流时间 t</text>
+<text x="1448" y="636.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B"></text>
+<text x="1448" y="666.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">原生 flow-matching 动作监督</text>
+<text x="1448" y="696.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">左右手的协调由动作专家完成</text>
+<text x="1448" y="726.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B"></text>
+<text x="1448" y="756.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">Stage 1：冻结预训练专家</text>
+<text x="1448" y="786.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">Stage 2：小学习率全量微调专家</text>
+<polyline points="1310,1040 1370,1040 1370,850 1430,850" fill="none" stroke="#447FB7" stroke-width="3"/>
+<polygon points="1430,850 1419.0,845.0 1419.0,855.0" fill="#447FB7"/>
+<rect x="1430" y="980" width="440" height="120" rx="16" fill="#EEEAFE" stroke="#9D8BC8" stroke-width="2"/>
+<text x="1448" y="1021.0" font-family="Noto Sans CJK SC, sans-serif" font-size="25" fill="#1E293B">动作输出</text>
+<text x="1448" y="1056.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">预测 50×38 个主动关节绝对目标</text>
+<text x="1448" y="1086.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">执行前 5 步 → 获取新观测 → 再预测</text>
+<polyline points="1650,910 1650,980" fill="none" stroke="#8066AE" stroke-width="3"/>
+<polygon points="1650,980 1655.0,969.0 1645.0,969.0" fill="#8066AE"/>
+<text x="40" y="1046.68" font-family="Noto Sans CJK SC, sans-serif" font-size="23" fill="#475569">共享参数 ≠ 混合左右手输入</text>
+<text x="40" y="1083.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#475569">两手分别编码／读出／五指融合；两类 Adapter 各自跨手共享。</text>
+<rect x="40" y="1145" width="1830" height="180" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<text x="60" y="1187.0" font-family="Noto Sans CJK SC, sans-serif" font-size="25" fill="#1E293B">训练路线｜三个预训练主干始终冻结：VLM、LingBot-Touch、VGGT</text>
+<text x="60" y="1232.84" font-family="Noto Sans CJK SC, sans-serif" font-size="24" fill="#238568">Stage 1 · 新增模块预热 · 2,000 步</text>
+<text x="60" y="1266.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">训练读出、交互层、Adapters、身份／位置编码及新建 38 维动作投影。</text>
+<text x="60" y="1297.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">专家参数冻结，但梯度经过专家传回新增条件；保留完整 VLM 输入。</text>
+<text x="1030" y="1232.84" font-family="Noto Sans CJK SC, sans-serif" font-size="24" fill="#8066AE">Stage 2 · 联合适配 · 第 15,000 步停止测试</text>
+<text x="1030" y="1266.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">新增模块 lr 5e-5；预训练专家 lr 1e-5；非 LoRA。</text>
+<text x="1030" y="1297.2" font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#1E293B">原计划 30k 已改为 15k；比较验证最优与停止点权重。</text>
+<text x="40" y="1375.52" font-family="Noto Sans CJK SC, sans-serif" font-size="22" fill="#475569">研究假设：触觉引导的局部几何读取，比无定位的全局融合更有助于接触操作。需消融和闭环评测验证。</text>
+</svg>

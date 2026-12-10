@@ -1,0 +1,19 @@
+{
+  "feature_dim": 2048,
+  "feature_layers": [4, 11, 17, 23],
+  "hidden_dim": 256,
+  "vla_dim": 1024,
+  "num_heads": 8,
+  "num_fingers": 5,
+  "num_views": 2,
+  "scene_tokens": 32,
+  "finger_layers": 2,
+  "sigma_patches": 2.0,
+  "prior_floor": 0.02,
+  "position_scale": 1.0,
+  "velocity_scale": 1.0,
+  "angular_velocity_scale": 1.0,
+  "force_scale": 10.0,
+  "use_projection": true,
+  "use_tactile": true
+}

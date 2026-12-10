@@ -1,0 +1,8 @@
+{
+  "command": "OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTHONPATH=src:third_party/openpi/src:third_party/lingbot-touch:<runtime_python_deps> python -m pytest -q",
+  "passed": 53,
+  "warnings": 2,
+  "seconds": 8.14,
+  "date": "2026-12-09",
+  "scope": "unit tests and small official-network integration; does not establish task success"
+}

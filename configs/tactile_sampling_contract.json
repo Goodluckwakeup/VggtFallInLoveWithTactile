@@ -1,0 +1,19 @@
+{
+  "status": "fps_confirmed_candidates_generated_final_finger_mapping_pending",
+  "points_per_finger": 32,
+  "layout_scope": "sensor_hand_finger_template",
+  "reuse_across_frames_and_windows": true,
+  "contact_dependent_selection": false,
+  "coordinates_source": "actual_sensor_surface",
+  "selection_algorithm": "deterministic_euclidean_fps_centroid_seed",
+  "layout_manifest": null,
+  "coordinate_normalization": null,
+  "decision_steps": [
+    52,
+    53,
+    54
+  ],
+  "candidate_layout_manifest": "/ET3DLAB/revo_tactlie/bench2dex/metadata/tactile_fps32_candidate_layouts.json",
+  "value_readout": "single_point",
+  "spatial_aggregation": "none"
+}

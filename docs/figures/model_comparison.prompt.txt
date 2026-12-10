@@ -1,0 +1,36 @@
+Create a precise, polished scientific MODEL ARCHITECTURE COMPARISON diagram for a robotics research project. Chinese typography must be crisp and readable. Landscape aspect ratio about 3:2, high resolution, white background, minimal flat vector-like graphics, generous spacing, professional conference-paper figure style. NO photorealistic scene, no decorative robot rendering, no logos.
+
+Title in Chinese: "VGGT × 五指触觉：两种交互建模方案"
+Small subtitle: "相同主线：局部交互 → 五指融合 → 场景与交互共同驱动动作"
+
+Two clearly separated side-by-side vertical panels, equal width:
+LEFT heading: "方案 A｜指尖状态驱动的特征读取"
+RIGHT heading: "方案 B｜加入指尖投影引导"
+Use matching blue for vision modules, teal for finger state, purple for learned fusion and VLA, orange only for extra projection guidance on right. All arrows must be clear directed connectors, no ambiguous endpoints.
+
+In EACH PANEL:
+At top two input branches:
+vision branch labeled "双视角 RGB", downward arrow to "冻结 VGGT · H23", downward arrow to "场景几何 tokens" with small label "隐式表征，无点云".
+finger branch labeled "指尖位姿与运动
+五指三维力历史", downward arrow to "时序编码 + 指尖身份", downward arrow to "指尖状态 tokens".
+These join at a box "局部 Cross-Attention"; vision input arrow labeled "K / V" and finger state input arrow labeled "Q".
+Then downward arrow to "视觉读取 + 指尖状态融合". Include a bypass arrow from "指尖状态 tokens" to this fusion box labeled "状态残差".
+Then downward to "五个局部交互 tokens" represented as five small purple blocks.
+Then downward to "五指 Transformer" then to "整体手物交互表征".
+Then downward to "VLA / 动作模块" then bottom "机器人动作".
+A distinct BLUE bypass connector from "场景几何 tokens" all the way down into "VLA / 动作模块", labeled "场景直接路径".
+A small side box "语言" connects directly into the VLA box.
+If space permits, thin teal direct state bypass to VLA labeled "手状态直连", but prioritize readable clear main graph.
+
+RIGHT PANEL ONLY has an additional orange inset between inputs and attention:
+"相机标定 + 当前指尖位置" -> "投影到双视角图像" -> "软空间先验".
+Inside/near projection inset show two tiny schematic image rectangles with a fingertip dot and an orange soft region around it, not a point cloud.
+An orange arrow from "软空间先验" enters the "局部 Cross-Attention" box labelled "+ 位置偏置".
+Right panel caption near attention "图像邻近提供线索，不等于真实接触".
+
+BOTTOM of whole figure two concise comparison captions:
+under LEFT: "由状态与内容学习关联"
+under RIGHT: "内容关联 + 显式投影约束"
+Footer spanning whole diagram: "两种方案均不预测深度或点云；交互表征的有效性需要训练与消融验证。"
+
+Maintain exact causal graph. Do NOT introduce depth maps, point clouds, camera prediction heads, explicit object XYZ, known contact locations, or future tactile prediction modules. Diagram explains a proposed model, NOT proven empirical results. Ensure arrows from vision and finger state enter attention separately, and preserve the direct global scene path to VLA in BOTH panels. All Chinese text as given, keep typography large enough for readability.

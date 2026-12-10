@@ -1,0 +1,27 @@
+{
+  "architecture": "bimanual_lingbot_vggt_pi05",
+  "status": "full_pretrained_strategy_verified_no_training",
+  "hidden_dim": 256,
+  "heads": 8,
+  "engineering_defaults_pending_confirmation": [
+    "heads",
+    "adapter_depth"
+  ],
+  "feature_layers": [
+    23
+  ],
+  "stage": 1,
+  "pi05_weights": "/ET3DLAB/revo_tactlie/vggt_tactile_vla/weights/pi05_base_pytorch/model.safetensors",
+  "vggt_weights": "/ET3DLAB/revo_tactlie/vggt_tactile_vla/weights/vggt_1b/model.pt",
+  "lingbot_bundle": "/ET3DLAB/revo_tactlie/vggt_tactile_vla/weights/lingbot_touch_small_clip16",
+  "weights_root": "/ET3DLAB/revo_tactlie/vggt_tactile_vla/weights",
+  "checkpoints_root": "/ET3DLAB/revo_tactlie/vggt_tactile_vla/checkpoints",
+  "logs_root": "/home/wz/vggt_tactile_vla/logs",
+  "hidden_dim_confirmed": true,
+  "pi05_source_checkpoint": "/ET3DLAB/revo_tactlie/vggt_tactile_vla/weights/pi05_base",
+  "pi05_source_format": "jax_orbax",
+  "pi05_conversion_status": "completed_strict_key_validation",
+  "lingbot_variant": "small_clip16",
+  "tactile_history_frames": 16,
+  "training_strategy": "frozen_expert_warmup"
+}

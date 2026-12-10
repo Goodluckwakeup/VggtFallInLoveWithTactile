@@ -1,0 +1,91 @@
+{
+  "checkpoint_step": 15000,
+  "task": "Fridge Wine Interhand Pour",
+  "anchor": "episode_000012.hdf5",
+  "initial_seed": 103400000,
+  "repeat_seeds": [
+    103400101,
+    103400102,
+    103400103
+  ],
+  "repeats_successes": 0,
+  "repeats_total": 3,
+  "episodes": [
+    {
+      "episode_index": 1,
+      "success": false,
+      "stage_completion": {
+        "open_fridge": true,
+        "take_bottle": true,
+        "pour_wine": false,
+        "return_bottle": false,
+        "close_fridge": false
+      },
+      "stage_first_completion_step": {
+        "open_fridge": 207,
+        "take_bottle": 416,
+        "pour_wine": null,
+        "return_bottle": null,
+        "close_fridge": null
+      },
+      "run": "step15000_run1"
+    },
+    {
+      "episode_index": 1,
+      "success": false,
+      "stage_completion": {
+        "open_fridge": true,
+        "take_bottle": true,
+        "pour_wine": false,
+        "return_bottle": false,
+        "close_fridge": false
+      },
+      "stage_first_completion_step": {
+        "open_fridge": 220,
+        "take_bottle": 698,
+        "pour_wine": null,
+        "return_bottle": null,
+        "close_fridge": null
+      },
+      "run": "step15000_repeat3"
+    },
+    {
+      "episode_index": 2,
+      "success": false,
+      "stage_completion": {
+        "open_fridge": false,
+        "take_bottle": false,
+        "pour_wine": false,
+        "return_bottle": false,
+        "close_fridge": false
+      },
+      "stage_first_completion_step": {
+        "open_fridge": null,
+        "take_bottle": null,
+        "pour_wine": null,
+        "return_bottle": null,
+        "close_fridge": null
+      },
+      "run": "step15000_repeat3"
+    },
+    {
+      "episode_index": 3,
+      "success": false,
+      "stage_completion": {
+        "open_fridge": true,
+        "take_bottle": false,
+        "pour_wine": false,
+        "return_bottle": false,
+        "close_fridge": false
+      },
+      "stage_first_completion_step": {
+        "open_fridge": 2766,
+        "take_bottle": null,
+        "pour_wine": null,
+        "return_bottle": null,
+        "close_fridge": null
+      },
+      "run": "step15000_repeat3"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "python": "3.11.17",
+  "torch": "2.7.1",
+  "transformers": "4.53.2",
+  "numpy": "1.26.4",
+  "h5py": "3.16.0",
+  "Pillow": "13.0.0",
+  "sentencepiece": "0.2.0",
+  "safetensors": "0.8.0",
+  "pytest": "9.2.0",
+  "jax": "0.5.3",
+  "flax": "0.10.2"
+}

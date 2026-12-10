@@ -1,0 +1,18 @@
+{
+  "status": "confirmed_horizon_pending_label_alignment_and_policy_integration",
+  "decision_step": 56,
+  "backbone": "pi05",
+  "action_horizon": 50,
+  "action_dim": 38,
+  "action_semantics": "absolute_active_joint_position",
+  "execution_joint_dim_after_mimic": 48,
+  "joint_order": "explicit_name_mapping_required",
+  "dataset_rate_hz": 20,
+  "nominal_chunk_duration_seconds": 2.5,
+  "action_label_offset": null,
+  "executed_steps_per_replan": 5,
+  "normalization": null,
+  "tail_padding_policy": null,
+  "nominal_replan_interval_seconds": 0.25,
+  "replanning_policy": "execute_prefix_then_predict_from_latest_observation"
+}
