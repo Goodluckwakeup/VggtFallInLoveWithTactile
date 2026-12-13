@@ -1,0 +1,266 @@
+{
+  "multi_iiwa7_with_sharpa": {
+    "geometry_and_encoder_numeric_pass": true,
+    "hands": [
+      {
+        "shape": [
+          2,
+          640,
+          1536
+        ],
+        "pulse_feature_delta": 2.0347821712493896
+      },
+      {
+        "shape": [
+          2,
+          640,
+          1536
+        ],
+        "pulse_feature_delta": 2.0340988636016846
+      }
+    ],
+    "task_transfer_validated": false
+  },
+  "multi_jaka_zu7_dexhand021_with_flange": {
+    "geometry_and_encoder_numeric_pass": true,
+    "hands": [
+      {
+        "shape": [
+          2,
+          640,
+          1536
+        ],
+        "pulse_feature_delta": 2.0377228260040283
+      },
+      {
+        "shape": [
+          2,
+          640,
+          1536
+        ],
+        "pulse_feature_delta": 2.036158800125122
+      }
+    ],
+    "task_transfer_validated": false
+  },
+  "multi_panda_with_allegro": {
+    "geometry_and_encoder_numeric_pass": true,
+    "hands": [
+      {
+        "shape": [
+          2,
+          512,
+          1536
+        ],
+        "pulse_feature_delta": 2.024858236312866
+      },
+      {
+        "shape": [
+          2,
+          512,
+          1536
+        ],
+        "pulse_feature_delta": 2.0160000324249268
+      }
+    ],
+    "task_transfer_validated": false
+  },
+  "multi_panda_with_orca": {
+    "geometry_and_encoder_numeric_pass": true,
+    "hands": [
+      {
+        "shape": [
+          2,
+          640,
+          1536
+        ],
+        "pulse_feature_delta": 2.0383012294769287
+      },
+      {
+        "shape": [
+          2,
+          640,
+          1536
+        ],
+        "pulse_feature_delta": 2.0355076789855957
+      }
+    ],
+    "task_transfer_validated": false
+  },
+  "multi_rm_65_with_revo2": {
+    "geometry_and_encoder_numeric_pass": true,
+    "hands": [
+      {
+        "shape": [
+          2,
+          640,
+          1536
+        ],
+        "pulse_feature_delta": 2.031825542449951
+      },
+      {
+        "shape": [
+          2,
+          640,
+          1536
+        ],
+        "pulse_feature_delta": 2.02984619140625
+      }
+    ],
+    "task_transfer_validated": false
+  },
+  "multi_ur5_rh56dfx_with_flange": {
+    "geometry_and_encoder_numeric_pass": true,
+    "hands": [
+      {
+        "shape": [
+          2,
+          640,
+          1536
+        ],
+        "pulse_feature_delta": 2.035156011581421
+      },
+      {
+        "shape": [
+          2,
+          640,
+          1536
+        ],
+        "pulse_feature_delta": 2.034308433532715
+      }
+    ],
+    "task_transfer_validated": false
+  },
+  "multi_ur5_rh5dg2_with_flange": {
+    "geometry_and_encoder_numeric_pass": true,
+    "hands": [
+      {
+        "shape": [
+          2,
+          640,
+          1536
+        ],
+        "pulse_feature_delta": 2.0348384380340576
+      },
+      {
+        "shape": [
+          2,
+          640,
+          1536
+        ],
+        "pulse_feature_delta": 2.036619186401367
+      }
+    ],
+    "task_transfer_validated": false
+  },
+  "multi_ur5_schunk_hand_with_flange": {
+    "geometry_and_encoder_numeric_pass": true,
+    "hands": [
+      {
+        "shape": [
+          2,
+          640,
+          1536
+        ],
+        "pulse_feature_delta": 2.036391496658325
+      },
+      {
+        "shape": [
+          2,
+          640,
+          1536
+        ],
+        "pulse_feature_delta": 2.0361363887786865
+      }
+    ],
+    "task_transfer_validated": false
+  },
+  "multi_ur5_shadow_hand_with_flange": {
+    "geometry_and_encoder_numeric_pass": true,
+    "hands": [
+      {
+        "shape": [
+          2,
+          640,
+          1536
+        ],
+        "pulse_feature_delta": 2.0369327068328857
+      },
+      {
+        "shape": [
+          2,
+          640,
+          1536
+        ],
+        "pulse_feature_delta": 2.0364603996276855
+      }
+    ],
+    "task_transfer_validated": false
+  },
+  "multi_ur5_wuji_with_flange": {
+    "geometry_and_encoder_numeric_pass": true,
+    "hands": [
+      {
+        "shape": [
+          2,
+          640,
+          1536
+        ],
+        "pulse_feature_delta": 2.0368449687957764
+      },
+      {
+        "shape": [
+          2,
+          640,
+          1536
+        ],
+        "pulse_feature_delta": 2.037583827972412
+      }
+    ],
+    "task_transfer_validated": false
+  },
+  "multi_xarm7_with_ability": {
+    "geometry_and_encoder_numeric_pass": true,
+    "hands": [
+      {
+        "shape": [
+          2,
+          640,
+          1536
+        ],
+        "pulse_feature_delta": 2.0372188091278076
+      },
+      {
+        "shape": [
+          2,
+          640,
+          1536
+        ],
+        "pulse_feature_delta": 2.034963369369507
+      }
+    ],
+    "task_transfer_validated": false
+  },
+  "multi_xarm7_with_leap": {
+    "geometry_and_encoder_numeric_pass": true,
+    "hands": [
+      {
+        "shape": [
+          2,
+          512,
+          1536
+        ],
+        "pulse_feature_delta": 2.0332717895507812
+      },
+      {
+        "shape": [
+          2,
+          512,
+          1536
+        ],
+        "pulse_feature_delta": 2.033066511154175
+      }
+    ],
+    "task_transfer_validated": false
+  }
+}

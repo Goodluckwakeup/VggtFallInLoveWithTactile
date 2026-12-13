@@ -1,0 +1,8 @@
+............................................................             [100%]
+=============================== warnings summary ===============================
+tests/test_bimanual_condition.py::test_bfloat16_autocast_preserves_readout_gradients
+  /ET3DLAB/revo_tactlie/revo2_pi05_contact/venv/lib/python3.11/site-packages/torch/backends/mkldnn/__init__.py:78: UserWarning: TF32 acceleration on top of oneDNN is available for Intel GPUs. The current Torch version does not have Intel GPU Support. (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:148.)
+    torch._C._set_onednn_allow_tf32(_allow_tf32)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+60 passed, 1 warning in 7.78s

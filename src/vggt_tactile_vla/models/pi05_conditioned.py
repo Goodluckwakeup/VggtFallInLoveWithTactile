@@ -14,6 +14,7 @@ class PolicyObservation:
     state_tokens: torch.Tensor
     state_valid: torch.Tensor
     state: torch.Tensor
+    robot_key: str | None = None
 
 
 def tokenize_policy_observation(tokenizer, prompts, normalized_state, images, image_masks):
@@ -100,6 +101,9 @@ class ConditionedPi05(nn.Module):
             raise ValueError("expected exactly B,20,expert_width conditions")
         if condition_valid.shape != conditions.shape[:2] or condition_valid.dtype != torch.bool:
             raise ValueError("condition_valid must be B,20 bool")
+        if hasattr(self.base.action_in_proj, 'select'):
+            self.base.action_in_proj.select(obs.robot_key)
+            self.base.action_out_proj.select(obs.robot_key)
         expected = (obs.state.shape[0], self.base.config.action_horizon, self.base.config.action_dim)
         if noisy_actions.shape != expected or time.shape != (expected[0],):
             raise ValueError("action/time shape disagrees with pi05 configuration")
@@ -117,14 +121,20 @@ class ConditionedPi05(nn.Module):
         output = output[:, -self.base.config.action_horizon:]
         return self.base.action_out_proj(output.to(self.base.action_out_proj.weight.dtype))
 
-    def forward(self, obs, conditions, condition_valid, actions, noise=None, time=None):
+    def forward(self, obs, conditions, condition_valid, actions, noise=None, time=None, action_mask=None):
         if not torch.isfinite(actions).all():
             raise ValueError("nonfinite action labels must be filtered by the dataset adapter")
         noise = self.base.sample_noise(actions.shape, actions.device) if noise is None else noise
         time = self.base.sample_time(len(actions), actions.device) if time is None else time
+        if action_mask is not None:
+            if action_mask.shape != (len(actions),actions.shape[-1]) or action_mask.dtype != torch.bool:
+                raise ValueError('action_mask must be B,D bool')
+            actions=actions.masked_fill(~action_mask[:,None],0)
+            noise=noise.masked_fill(~action_mask[:,None],0)
         x = time[:, None, None] * noise + (1 - time[:, None, None]) * actions
         prediction = self.velocity(obs, conditions, condition_valid, x, time)
-        return (prediction.float() - (noise - actions).float()).square()
+        loss=(prediction.float() - (noise - actions).float()).square()
+        return loss if action_mask is None else loss.masked_fill(~action_mask[:,None],0)
 
     @torch.no_grad()
     def sample_actions(self, obs, conditions, condition_valid, noise=None, num_steps=10):

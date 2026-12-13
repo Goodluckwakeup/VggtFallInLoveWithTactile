@@ -24,11 +24,17 @@ class BimanualTactileVLA(nn.Module):
             batch['fingertip_positions'], batch['fingertip_valid'], batch['intrinsics'],
             batch['camera_from_base'], grid, batch['vggt_images'].shape[-2:])
 
-    def forward(self, batch, observation, actions, noise=None, time=None):
+    def forward(self, batch, observation, actions, noise=None, time=None, action_mask=None):
         conditions = self.encode_conditions(batch)
         loss = self.action_policy(observation, conditions['tokens'], conditions['token_valid'],
-                                  actions, noise, time)
-        return {'loss': loss.mean(), 'loss_per_action': loss, 'conditions': conditions}
+                                  actions, noise, time, action_mask=action_mask)
+        if action_mask is None:
+            reduced=loss.mean()
+        else:
+            if not action_mask.any(-1).all():raise ValueError('each sample needs active action dimensions')
+            # 先按每个样本的有效动作维数归一，再对 batch 求均值。
+            reduced=(loss.sum((1,2))/(action_mask.sum(-1)*actions.shape[1])).mean()
+        return {'loss': reduced, 'loss_per_action': loss, 'conditions': conditions}
 
     def predict(self, batch, observation, noise=None, num_steps=10):
         import torch

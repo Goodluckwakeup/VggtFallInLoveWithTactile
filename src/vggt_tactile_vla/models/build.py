@@ -12,8 +12,8 @@ from .bimanual_policy import BimanualTactileVLA
 def assemble_policy(vggt, lingbot, pi05, *, hidden_dim, heads, feature_layers=(23,),
                     lingbot_variant='small_clip16', history_frames=16,
                     training_strategy='frozen_expert_warmup', stage=1):
-    if not pi05.pi05 or (pi05.config.action_dim, pi05.config.action_horizon) != (38, 50):
-        raise ValueError("first experiment requires pi05 with 38 actions and horizon 50")
+    if not pi05.pi05 or pi05.config.action_dim <= 0 or pi05.config.action_horizon != 50:
+        raise ValueError("pi05 requires positive action dimension and horizon 50")
     # 主版本 Small-clip16；保留 Tiny/十帧作为显式对照，不靠猜测权重形状切换模型。
     variants = {'small_clip16': (384, 4, 16), 'tiny': (192, 2, 10)}
     if lingbot_variant not in variants:
@@ -28,7 +28,7 @@ def assemble_policy(vggt, lingbot, pi05, *, hidden_dim, heads, feature_layers=(2
         feature_layers=feature_layers), ConditionedPi05(pi05, training_strategy=training_strategy, stage=stage))
 
 
-def load_pi05_for_38_actions(weight_path, *, dtype='bfloat16'):
+def load_pi05_for_38_actions(weight_path, *, dtype='bfloat16', robot_action_dims=None):
     from safetensors import safe_open
     from safetensors.torch import load_model
     from openpi.models.pi0_config import Pi0Config
@@ -51,15 +51,19 @@ def load_pi05_for_38_actions(weight_path, *, dtype='bfloat16'):
     width = base.action_in_proj.out_features
     base.action_in_proj = nn.Linear(38, width)
     base.action_out_proj = nn.Linear(width, 38)
+    if robot_action_dims is not None:
+        from .robot_action_interface import install_robot_interfaces
+        install_robot_interfaces(base,robot_action_dims)
+    action_dim=max(robot_action_dims.values()) if robot_action_dims else 38
     # 重新构造冻结 dataclass，更新实际前向和采样读取的动作维度。
-    base.config = Pi0Config(pi05=True, action_dim=38, action_horizon=50, dtype=dtype,
+    base.config = Pi0Config(pi05=True, action_dim=action_dim, action_horizon=50, dtype=dtype,
                            pytorch_compile_mode=None)
     return base
 
 
 def build_from_local_weights(*, pi05_weights, lingbot_bundle, vggt_weights,
                              hidden_dim, heads, feature_layers=(23,), device='cpu',
-                             lingbot_variant='small_clip16', history_frames=16,
+                             lingbot_variant='small_clip16', history_frames=16, robot_action_dims=None,
                     training_strategy='frozen_expert_warmup', stage=1):
     paths = [Path(pi05_weights), Path(lingbot_bundle)/'encoder.pt',
              Path(lingbot_bundle)/'config.json', Path(vggt_weights)]
@@ -76,7 +80,7 @@ def build_from_local_weights(*, pi05_weights, lingbot_bundle, vggt_weights,
         raise ValueError("unexpected VGGT checkpoint keys")
     vggt.aggregator.load_state_dict({k.removeprefix('aggregator.'): v for k, v in state.items()
                                     if k.startswith('aggregator.')}, strict=True)
-    pi05 = load_pi05_for_38_actions(pi05_weights)
+    pi05 = load_pi05_for_38_actions(pi05_weights, robot_action_dims=robot_action_dims)
     lingbot = load_encoder(lingbot_bundle)
     model = assemble_policy(vggt, lingbot, pi05, hidden_dim=hidden_dim, heads=heads,
                             feature_layers=feature_layers, lingbot_variant=lingbot_variant,

@@ -8,7 +8,7 @@ venv/
 .env.*
 !.env.example
 outputs/
-data/
+/data/
 weights/
 checkpoints/
 logs/

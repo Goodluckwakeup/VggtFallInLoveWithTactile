@@ -210,3 +210,31 @@ def test_new_warmup_freezes_expert_but_keeps_condition_gradients():
     assert policy._prefix(obs)[0].shape[1] == obs.state_tokens.shape[1]
     with pytest.raises(ValueError):
         policy.set_stage(1, 'typo')
+
+
+def test_multiple_robot_heads_masked_flow_and_gradients():
+    from vggt_tactile_vla.models.robot_action_interface import install_robot_interfaces
+    from dataclasses import replace
+    base=tiny_official_pi05()
+    install_robot_interfaces(base,{'short_hand':24,'long_hand':38})
+    policy=ConditionedPi05(base,stage=1)
+    # 同一个专家连续接收两种机器人，短动作 padding 不影响 loss。
+    b=1
+    obs=PolicyObservation(images=tuple(torch.randn(b,3,28,28) for _ in range(3)),
+        image_masks=tuple(torch.ones(b,dtype=torch.bool) for _ in range(3)),
+        prompt_tokens=torch.randint(0,60,(b,8)),prompt_valid=torch.ones(b,8,dtype=torch.bool),
+        state_tokens=torch.randint(0,60,(b,8)),state_valid=torch.ones(b,8,dtype=torch.bool),
+        state=torch.zeros(b,24),robot_key='short_hand')
+    conditions=torch.randn(b,20,16,requires_grad=True);valid=torch.ones(b,20,dtype=torch.bool)
+    actions=torch.randn(b,50,38);noise=torch.randn_like(actions);time=torch.full((b,),.5);mask=torch.arange(38)[None]<24
+    first=policy(obs,conditions,valid,actions,noise,time,action_mask=mask)
+    actions2=actions.clone();actions2[...,24:]=999
+    second=policy(obs,conditions,valid,actions2,noise,time,action_mask=mask)
+    assert torch.allclose(first,second)
+    assert first[...,24:].count_nonzero()==0
+    first.mean().backward();assert conditions.grad is not None and torch.isfinite(conditions.grad).all()
+    assert base.action_in_proj.heads['short_hand'].weight.grad is not None
+    assert base.action_in_proj.heads['long_hand'].weight.grad is None
+    obs.robot_key='long_hand';obs.state=torch.zeros(b,38)
+    result=policy(obs,conditions,valid,actions,noise,time,action_mask=torch.ones(b,38,dtype=torch.bool))
+    assert result.shape==(b,50,38) and torch.isfinite(result).all()
