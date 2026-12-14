@@ -13,6 +13,7 @@ weights/
 checkpoints/
 logs/
 runtime/
+/configs/bimanual_pi05.local.json
 vedio/
 ${data}/
 *.pt
