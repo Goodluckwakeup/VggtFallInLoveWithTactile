@@ -1,0 +1,15 @@
+{
+  "source": "/home/ws3/wz/VggtFallInLoveWithTactile",
+  "destination": "/media/ws3/8294741c-8248-4deb-9dd5-39e200d5dcda/wz/VggtFallInLoveWithTactile",
+  "source_replaced_by_symlink": true,
+  "full_rsync_checksum_pass": true,
+  "post_sync_small_files_sha256_verified": 4941,
+  "rewritten_internal_symlinks": 4,
+  "rewritten_current_json": [
+    "data/bench2dex_pathway26/prepared_geometry_v3/manifest.json",
+    "data/bench2dex_pathway26/prepared_geometry_v2/manifest.json",
+    "data/bench2dex_pathway26/prepared_geometry_v2/rejected_geometry.json",
+    "configs/bimanual_pi05.local.json"
+  ],
+  "source_worktree_preserved": true
+}

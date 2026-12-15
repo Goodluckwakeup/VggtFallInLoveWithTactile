@@ -279,3 +279,15 @@ RH5DG2→LingBot canonical-right 的坐标适配由本项目构建，包括左�
 真实VGGT、LingBot Small-clip16、π₀.₅与12本体动作头已在本机严格加载并完成两阶段训练冒烟：Stage 1冻结专家、Stage 2解冻专家，各26任务一次更新，加保存和恢复优化器后的一次更新；loss与梯度有限，冻结主干无梯度，选中动作头确实变化。Stage 2曾因共享4090显存不足失败；关闭AdamW foreach、恢复前释放旧优化器并启用可扩展显存分配后通过。检查点仅存本机/tmp，Stage 1约50.6MB、Stage 2约5.21GB，不上传Git。
 
 回归64 passed、3 skipped；跳过的是依赖旧机器RH5DG2/LingBot资产路径的测试，真实本机模型与26条数据另由GPU冒烟覆盖。正式训练入口已验证会拒绝无验证划分的冒烟清单。此次effective batch=1，每任务一条，仅证明输入→真实模型→loss→反向→更新→保存恢复可运行，不代表正式长训、留出性能、精确不中断等价或闭环成功率。全量开训仍需完整数据、按同源轨迹分组划分，以及逐文件几何检查。
+
+## 2026-12-15：迁移到数据盘，独立venv与YAML训练配置
+
+按用户要求，将完整工程迁至 `/media/ws3/8294741c-8248-4deb-9dd5-39e200d5dcda/wz/VggtFallInLoveWithTactile`。原 `/home/ws3/wz/VggtFallInLoveWithTactile` 保留为入口链接，home释放约23GB。全量rsync checksum核对通过；最终同步后额外验证4,941个小文件SHA256。源码、Git状态、权重、原始数据与缓存保留，4个内部软链接改为相对路径，当前数据清单及本地配置中的旧根路径已重写。上轮有效检查点另复制到数据盘的 `checkpoints/pathway26_geometry_fixed/`。
+
+`.venv` 为Python 3.11.15 / Torch 2.7.1+cu126 / Transformers 4.53.2，不继承系统或共享site-packages；依赖包独立复制。Python基础解释器、标准库及配套库也封装到本工程 `runtime/python311`，不再依赖旧Conda环境。OpenPI的5个Transformers替换文件仅安装在新venv内并校验SHA256；三个子模块与OpenPI-client均解析到当前仓库。pip check通过。环境快照清单、104项训练依赖闭包锁定及安装/检查脚本已提供；本次实际采用快照封装，尚未在另一台全新机器执行联网重建。
+
+新增唯一默认训练配置 `configs/training/bench2dex.yaml`，并接入冒烟与正式多机器人入口。包含模型/数据/权重路径、种子、线程、精度契约、两阶段学习率与warmup、AdamW参数、批量、worker、输出及验证保存设置；启动器先配置环境再导入模型。相对路径按工程根目录解析，未知/非法设置明确拒绝；每轮保存实际生效的YAML。正式更新数2,000/30,000、microbatch=8/effective batch=64沿用原工程预设，不是新增用户决定或本机长训结果。
+
+在数据盘新venv内，Stage 1和Stage 2均通过YAML入口完成26任务/12本体各一次更新，再保存恢复优化器并追加一次更新；两阶段峰值allocated显存约11.07/16.35GiB。Stage 2恢复前先保留可训练参数FP32再加载Stage 1，避免中间BF16复制损失精度。回归72 passed/3 skipped（旧机器资产路径依赖），新增8项配置/启动测试通过；正式入口对无划分冒烟清单的拒绝检查通过。正式数据清单仍未准备，`--mode full --check`明确报告缺项；本轮没有正式长训或闭环评估。
+
+使用与重建说明：[venv与YAML训练入口](docs/venv_training.md)。证据：[环境快照](results/environment_snapshot_2026-12-15.json)、[数据盘迁移记录](results/data_disk_migration_2026-12-15.json)。venv、Python运行时、权重、数据与检查点继续由Git忽略。

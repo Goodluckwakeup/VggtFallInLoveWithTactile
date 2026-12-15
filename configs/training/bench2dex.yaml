@@ -1,0 +1,62 @@
+# Paths are relative to the repository root, regardless of the working directory.
+schema_version: 1
+runtime:
+  seed: 42
+  loader_seed: 101
+  validation_seed: 43
+  threads: 4
+  autocast_dtype: bfloat16
+  trainable_dtype: float32
+  jax_platforms: cpu
+  cuda_allocator: expandable_segments:True
+  tokenizer_cache: weights/tokenizer_cache
+model:
+  pi05_weights: weights/pi05_base_pytorch/model.safetensors
+  vggt_weights: weights/vggt_1b/model.pt
+  lingbot_bundle: weights/lingbot_touch_small_clip16
+  hidden_dim: 256
+  heads: 8
+  feature_layers: [23]
+  lingbot_variant: small_clip16
+  history_frames: 16
+  training_strategy: frozen_expert_warmup
+data:
+  registry: configs/bench2dex/embodiments.json
+  assets: data/bench2dex_pathway26/assets
+  smoke_manifest: data/bench2dex_pathway26/prepared_geometry_v3/manifest.json
+  full_manifest: data/bench2dex_all/prepared/manifest.json
+  action_horizon: 50
+optimizer:
+  betas: [0.9, 0.95]
+  eps: 1.0e-8
+  weight_decay: 1.0e-10
+  foreach: false
+  fused: false
+  grad_clip: 1.0
+  expert_lr: 1.0e-5
+stages:
+  1:
+    new_lr: 1.0e-4
+    warmup_updates: 100
+    updates: 2000
+  2:
+    new_lr: 5.0e-5
+    warmup_updates: 1000
+    updates: 30000
+smoke:
+  run_name: yaml_pathway26
+  checkpoint_root: checkpoints/pathway26_yaml
+  log_root: logs/pathway26
+  limit: 0  # 0 = one update for every task; no validation split
+full:
+  # Engineering defaults carried from the existing full trainer; not newly validated long training.
+  run_name: bench2dex_all_yaml
+  checkpoint_root: checkpoints
+  log_root: logs
+  microbatch: 8
+  effective_batch: 64
+  workers: 4
+  max_token_len: 512
+  validation_interval: 100
+  checkpoint_interval: 250
+  end_lr_ratio: 0.1
