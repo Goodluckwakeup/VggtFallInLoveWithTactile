@@ -1,0 +1,839 @@
+{
+  "source": "ModelScope",
+  "proxy": false,
+  "training_executed": false,
+  "files": [
+    {
+      "robot": "multi_iiwa7_with_sharpa",
+      "source_path": "dataset/73_jigsaw_puzzle_assembly/replay-generalization/episode_000044.hdf5",
+      "local_path": "multi_iiwa7_with_sharpa/episode_000044.hdf5",
+      "bytes": 174965401,
+      "sha256": "5486e873c16909afcbf5ef03111537e79db559efae1a28f97566deb41ce42bde",
+      "frames": 799,
+      "cameras": {
+        "cam_chest": 799,
+        "cam_overhead": 799,
+        "cam_stereo_left": 799,
+        "cam_stereo_right": 799,
+        "cam_wrist_left": 799,
+        "cam_wrist_right": 799
+      },
+      "tactile_shapes": {
+        "left_index_elastomer": [
+          799,
+          240,
+          240
+        ],
+        "left_middle_elastomer": [
+          799,
+          240,
+          240
+        ],
+        "left_pinky_elastomer": [
+          799,
+          240,
+          240
+        ],
+        "left_ring_elastomer": [
+          799,
+          240,
+          240
+        ],
+        "left_thumb_elastomer": [
+          799,
+          240,
+          240
+        ],
+        "right_index_elastomer": [
+          799,
+          240,
+          240
+        ],
+        "right_middle_elastomer": [
+          799,
+          240,
+          240
+        ],
+        "right_pinky_elastomer": [
+          799,
+          240,
+          240
+        ],
+        "right_ring_elastomer": [
+          799,
+          240,
+          240
+        ],
+        "right_thumb_elastomer": [
+          799,
+          240,
+          240
+        ]
+      },
+      "max_distance_m": 0.015,
+      "status": "downloaded_sha256_and_hdf5_metadata_verified",
+      "training_executed": false
+    },
+    {
+      "robot": "multi_jaka_zu7_dexhand021_with_flange",
+      "source_path": "dataset/80_gaming_desk_setup/replay-generalization/episode_000042_1.hdf5",
+      "local_path": "multi_jaka_zu7_dexhand021_with_flange/episode_000042_1.hdf5",
+      "bytes": 62145006,
+      "sha256": "a3bb94e2e2a85b5c2d301bc5b5360179e3b029333534286cb0b726b7cdf389e0",
+      "frames": 330,
+      "cameras": {
+        "cam_chest": 330,
+        "cam_overhead": 330,
+        "cam_stereo_left": 330,
+        "cam_stereo_right": 330,
+        "cam_wrist_left": 330,
+        "cam_wrist_right": 330
+      },
+      "tactile_shapes": {
+        "left_index_J4": [
+          330,
+          240,
+          240
+        ],
+        "left_little_J4": [
+          330,
+          240,
+          240
+        ],
+        "left_middle_J4": [
+          330,
+          240,
+          240
+        ],
+        "left_ring_J4": [
+          330,
+          240,
+          240
+        ],
+        "left_thumb_J4": [
+          330,
+          240,
+          240
+        ],
+        "right_index_J4": [
+          330,
+          240,
+          240
+        ],
+        "right_little_J4": [
+          330,
+          240,
+          240
+        ],
+        "right_middle_J4": [
+          330,
+          240,
+          240
+        ],
+        "right_ring_J4": [
+          330,
+          240,
+          240
+        ],
+        "right_thumb_J4": [
+          330,
+          240,
+          240
+        ]
+      },
+      "max_distance_m": 0.015,
+      "status": "downloaded_sha256_and_hdf5_metadata_verified",
+      "training_executed": false
+    },
+    {
+      "robot": "multi_panda_with_allegro",
+      "source_path": "dataset/64_sports_ball_cup_sort/replay-generalization/episode_000009.hdf5",
+      "local_path": "multi_panda_with_allegro/episode_000009.hdf5",
+      "bytes": 74267601,
+      "sha256": "1018879d600bf37d419e47108c7428ed536da8ac2516398b51072b87a958c115",
+      "frames": 554,
+      "cameras": {
+        "cam_chest": 554,
+        "cam_overhead": 554,
+        "cam_stereo_left": 554,
+        "cam_stereo_right": 554,
+        "cam_wrist_left": 554,
+        "cam_wrist_right": 554
+      },
+      "tactile_shapes": {
+        "left_index_3": [
+          554,
+          240,
+          240
+        ],
+        "left_middle_3": [
+          554,
+          240,
+          240
+        ],
+        "left_ring_3": [
+          554,
+          240,
+          240
+        ],
+        "left_thumb_3": [
+          554,
+          240,
+          240
+        ],
+        "right_index_3": [
+          554,
+          240,
+          240
+        ],
+        "right_middle_3": [
+          554,
+          240,
+          240
+        ],
+        "right_ring_3": [
+          554,
+          240,
+          240
+        ],
+        "right_thumb_3": [
+          554,
+          240,
+          240
+        ]
+      },
+      "max_distance_m": 0.015,
+      "status": "downloaded_sha256_and_hdf5_metadata_verified",
+      "training_executed": false
+    },
+    {
+      "robot": "multi_panda_with_orca",
+      "source_path": "dataset/22_tool_box_loading/replay-generalization/episode_000011.hdf5",
+      "local_path": "multi_panda_with_orca/episode_000011.hdf5",
+      "bytes": 65377046,
+      "sha256": "6bed42a44b132921a2b911e22e44e087e77a1afbc51d36b259ad07fdafa90c08",
+      "frames": 446,
+      "cameras": {
+        "cam_chest": 446,
+        "cam_overhead": 446,
+        "cam_stereo_left": 446,
+        "cam_stereo_right": 446,
+        "cam_wrist_left": 446,
+        "cam_wrist_right": 446
+      },
+      "tactile_shapes": {
+        "left_index_pip": [
+          446,
+          240,
+          240
+        ],
+        "left_middle_pip": [
+          446,
+          240,
+          240
+        ],
+        "left_pinky_pip": [
+          446,
+          240,
+          240
+        ],
+        "left_ring_pip": [
+          446,
+          240,
+          240
+        ],
+        "left_thumb_dip": [
+          446,
+          240,
+          240
+        ],
+        "right_index_pip": [
+          446,
+          240,
+          240
+        ],
+        "right_middle_pip": [
+          446,
+          240,
+          240
+        ],
+        "right_pinky_pip": [
+          446,
+          240,
+          240
+        ],
+        "right_ring_pip": [
+          446,
+          240,
+          240
+        ],
+        "right_thumb_dip": [
+          446,
+          240,
+          240
+        ]
+      },
+      "max_distance_m": 0.015,
+      "status": "downloaded_sha256_and_hdf5_metadata_verified",
+      "training_executed": false
+    },
+    {
+      "robot": "multi_rm_65_with_revo2",
+      "source_path": "dataset/24_stationery_category_sorting/replay-generalization/episode_000043.hdf5",
+      "local_path": "multi_rm_65_with_revo2/episode_000043.hdf5",
+      "bytes": 136313704,
+      "sha256": "464a22b5431ccfb90c068e6e9b23fc9e9b7d9bf26bd546a98c328a33c9548b59",
+      "frames": 985,
+      "cameras": {
+        "cam_chest": 985,
+        "cam_overhead": 985,
+        "cam_stereo_left": 985,
+        "cam_stereo_right": 985,
+        "cam_wrist_left": 985,
+        "cam_wrist_right": 985
+      },
+      "tactile_shapes": {
+        "left_index_touch": [
+          985,
+          240,
+          240
+        ],
+        "left_middle_touch": [
+          985,
+          240,
+          240
+        ],
+        "left_pinky_touch": [
+          985,
+          240,
+          240
+        ],
+        "left_ring_touch": [
+          985,
+          240,
+          240
+        ],
+        "left_thumb_touch": [
+          985,
+          240,
+          240
+        ],
+        "right_index_touch": [
+          985,
+          240,
+          240
+        ],
+        "right_middle_touch": [
+          985,
+          240,
+          240
+        ],
+        "right_pinky_touch": [
+          985,
+          240,
+          240
+        ],
+        "right_ring_touch": [
+          985,
+          240,
+          240
+        ],
+        "right_thumb_touch": [
+          985,
+          240,
+          240
+        ]
+      },
+      "max_distance_m": 0.015,
+      "status": "downloaded_sha256_and_hdf5_metadata_verified",
+      "training_executed": false
+    },
+    {
+      "robot": "multi_ur5_rh56dfx_with_flange",
+      "source_path": "dataset/06_fruit_bowl_loading/replay-generalization/episode_000041.hdf5",
+      "local_path": "multi_ur5_rh56dfx_with_flange/episode_000041.hdf5",
+      "bytes": 121190025,
+      "sha256": "6e5ec1aa2ba872b2fa73248106e217a959aae0189e65c932c17f1bc3cbaec9eb",
+      "frames": 447,
+      "cameras": {
+        "cam_chest": 447,
+        "cam_overhead": 447,
+        "cam_stereo_left": 447,
+        "cam_stereo_right": 447,
+        "cam_wrist_left": 447,
+        "cam_wrist_right": 447
+      },
+      "tactile_shapes": {
+        "left_index_pad": [
+          447,
+          240,
+          240
+        ],
+        "left_little_pad": [
+          447,
+          240,
+          240
+        ],
+        "left_middle_pad": [
+          447,
+          240,
+          240
+        ],
+        "left_ring_pad": [
+          447,
+          240,
+          240
+        ],
+        "left_thumb_pad": [
+          447,
+          240,
+          240
+        ],
+        "right_index_pad": [
+          447,
+          240,
+          240
+        ],
+        "right_little_pad": [
+          447,
+          240,
+          240
+        ],
+        "right_middle_pad": [
+          447,
+          240,
+          240
+        ],
+        "right_ring_pad": [
+          447,
+          240,
+          240
+        ],
+        "right_thumb_pad": [
+          447,
+          240,
+          240
+        ]
+      },
+      "max_distance_m": 0.015,
+      "status": "downloaded_sha256_and_hdf5_metadata_verified",
+      "training_executed": false
+    },
+    {
+      "robot": "multi_ur5_rh5dg2_with_flange",
+      "source_path": "dataset/07_citrus_plate_loading/replay-generalization/episode_000043.hdf5",
+      "local_path": "multi_ur5_rh5dg2_with_flange/episode_000043.hdf5",
+      "bytes": 74582959,
+      "sha256": "96232bda44a9eaa28fcc02b4dcd65a21316130ba6f070f52ef090b79b09ade82",
+      "frames": 502,
+      "cameras": {
+        "cam_chest": 502,
+        "cam_overhead": 502,
+        "cam_stereo_left": 502,
+        "cam_stereo_right": 502,
+        "cam_wrist_left": 502,
+        "cam_wrist_right": 502
+      },
+      "tactile_shapes": {
+        "left_index_pad": [
+          502,
+          240,
+          240
+        ],
+        "left_little_pad": [
+          502,
+          240,
+          240
+        ],
+        "left_middle_pad": [
+          502,
+          240,
+          240
+        ],
+        "left_ring_pad": [
+          502,
+          240,
+          240
+        ],
+        "left_thumb_pad": [
+          502,
+          240,
+          240
+        ],
+        "right_index_pad": [
+          502,
+          240,
+          240
+        ],
+        "right_little_pad": [
+          502,
+          240,
+          240
+        ],
+        "right_middle_pad": [
+          502,
+          240,
+          240
+        ],
+        "right_ring_pad": [
+          502,
+          240,
+          240
+        ],
+        "right_thumb_pad": [
+          502,
+          240,
+          240
+        ]
+      },
+      "max_distance_m": 0.015,
+      "status": "downloaded_sha256_and_hdf5_metadata_verified",
+      "training_executed": false
+    },
+    {
+      "robot": "multi_ur5_schunk_hand_with_flange",
+      "source_path": "dataset/08_frypan_stand_pour/replay-generalization/episode_000007.hdf5",
+      "local_path": "multi_ur5_schunk_hand_with_flange/episode_000007.hdf5",
+      "bytes": 99959110,
+      "sha256": "144e3c9eaa0c020c660558d6b57e0bb3cab4ba97e07d07470bf69a5cd61c678c",
+      "frames": 638,
+      "cameras": {
+        "cam_chest": 638,
+        "cam_overhead": 638,
+        "cam_stereo_left": 638,
+        "cam_stereo_right": 638,
+        "cam_wrist_left": 638,
+        "cam_wrist_right": 638
+      },
+      "tactile_shapes": {
+        "left_Index_Finger_Distal": [
+          638,
+          240,
+          240
+        ],
+        "left_Middle_Finger_Distal": [
+          638,
+          240,
+          240
+        ],
+        "left_Pinky": [
+          638,
+          240,
+          240
+        ],
+        "left_Ring_Finger": [
+          638,
+          240,
+          240
+        ],
+        "left_Thumb_Flexion": [
+          638,
+          240,
+          240
+        ],
+        "right_Index_Finger_Distal": [
+          638,
+          240,
+          240
+        ],
+        "right_Middle_Finger_Distal": [
+          638,
+          240,
+          240
+        ],
+        "right_Pinky": [
+          638,
+          240,
+          240
+        ],
+        "right_Ring_Finger": [
+          638,
+          240,
+          240
+        ],
+        "right_Thumb_Flexion": [
+          638,
+          240,
+          240
+        ]
+      },
+      "max_distance_m": 0.015,
+      "status": "downloaded_sha256_and_hdf5_metadata_verified",
+      "training_executed": false
+    },
+    {
+      "robot": "multi_ur5_shadow_hand_with_flange",
+      "source_path": "dataset/43_fridge_fruit_shelf_sorting/replay-generalization/episode_000021.hdf5",
+      "local_path": "multi_ur5_shadow_hand_with_flange/episode_000021.hdf5",
+      "bytes": 120243805,
+      "sha256": "60121038d8ba5d767406f183f61551c809a940ead41da6ab4822804fe7edd99b",
+      "frames": 879,
+      "cameras": {
+        "cam_chest": 879,
+        "cam_overhead": 879,
+        "cam_stereo_left": 879,
+        "cam_stereo_right": 879,
+        "cam_wrist_left": 879,
+        "cam_wrist_right": 879
+      },
+      "tactile_shapes": {
+        "left_FFJ1": [
+          879,
+          240,
+          240
+        ],
+        "left_LFJ1": [
+          879,
+          240,
+          240
+        ],
+        "left_MFJ1": [
+          879,
+          240,
+          240
+        ],
+        "left_RFJ1": [
+          879,
+          240,
+          240
+        ],
+        "left_THJ1": [
+          879,
+          240,
+          240
+        ],
+        "right_FFJ1": [
+          879,
+          240,
+          240
+        ],
+        "right_LFJ1": [
+          879,
+          240,
+          240
+        ],
+        "right_MFJ1": [
+          879,
+          240,
+          240
+        ],
+        "right_RFJ1": [
+          879,
+          240,
+          240
+        ],
+        "right_THJ1": [
+          879,
+          240,
+          240
+        ]
+      },
+      "max_distance_m": 0.015,
+      "status": "downloaded_sha256_and_hdf5_metadata_verified",
+      "training_executed": false
+    },
+    {
+      "robot": "multi_ur5_wuji_with_flange",
+      "source_path": "dataset/21_condiment_box_loading/replay-generalization/episode_000016_1.hdf5",
+      "local_path": "multi_ur5_wuji_with_flange/episode_000016_1.hdf5",
+      "bytes": 101591864,
+      "sha256": "6993ececaadaba8104909dd1d16b5ca628ae03cfd0582dd47910f79994a2b0bb",
+      "frames": 601,
+      "cameras": {
+        "cam_chest": 601,
+        "cam_overhead": 601,
+        "cam_stereo_left": 601,
+        "cam_stereo_right": 601,
+        "cam_wrist_left": 601,
+        "cam_wrist_right": 601
+      },
+      "tactile_shapes": {
+        "left_index_J4": [
+          601,
+          240,
+          240
+        ],
+        "left_little_J4": [
+          601,
+          240,
+          240
+        ],
+        "left_middle_J4": [
+          601,
+          240,
+          240
+        ],
+        "left_ring_J4": [
+          601,
+          240,
+          240
+        ],
+        "left_thumb_J4": [
+          601,
+          240,
+          240
+        ],
+        "right_index_J4": [
+          601,
+          240,
+          240
+        ],
+        "right_little_J4": [
+          601,
+          240,
+          240
+        ],
+        "right_middle_J4": [
+          601,
+          240,
+          240
+        ],
+        "right_ring_J4": [
+          601,
+          240,
+          240
+        ],
+        "right_thumb_J4": [
+          601,
+          240,
+          240
+        ]
+      },
+      "max_distance_m": 0.015,
+      "status": "downloaded_sha256_and_hdf5_metadata_verified",
+      "training_executed": false
+    },
+    {
+      "robot": "multi_xarm7_with_ability",
+      "source_path": "dataset/03_wine_glass_plate_balance/replay-generalization/episode_000020.hdf5",
+      "local_path": "multi_xarm7_with_ability/episode_000020.hdf5",
+      "bytes": 130132925,
+      "sha256": "102541eb8fae6b0fa7c660db45d52dd7c4cc77941bcd465a3bed3627779d5de8",
+      "frames": 663,
+      "cameras": {
+        "cam_chest": 663,
+        "cam_overhead": 663,
+        "cam_stereo_left": 663,
+        "cam_stereo_right": 663,
+        "cam_wrist_left": 663,
+        "cam_wrist_right": 663
+      },
+      "tactile_shapes": {
+        "left_index_q2": [
+          663,
+          240,
+          240
+        ],
+        "left_middle_q2": [
+          663,
+          240,
+          240
+        ],
+        "left_pinky_q2": [
+          663,
+          240,
+          240
+        ],
+        "left_ring_q2": [
+          663,
+          240,
+          240
+        ],
+        "left_thumb_q2": [
+          663,
+          240,
+          240
+        ],
+        "right_index_q2": [
+          663,
+          240,
+          240
+        ],
+        "right_middle_q2": [
+          663,
+          240,
+          240
+        ],
+        "right_pinky_q2": [
+          663,
+          240,
+          240
+        ],
+        "right_ring_q2": [
+          663,
+          240,
+          240
+        ],
+        "right_thumb_q2": [
+          663,
+          240,
+          240
+        ]
+      },
+      "max_distance_m": 0.015,
+      "status": "downloaded_sha256_and_hdf5_metadata_verified",
+      "training_executed": false
+    },
+    {
+      "robot": "multi_xarm7_with_leap",
+      "source_path": "dataset/09_cleaner_moisturizer_box_loading/replay-generalization/episode_000035_1.hdf5",
+      "local_path": "multi_xarm7_with_leap/episode_000035_1.hdf5",
+      "bytes": 64268568,
+      "sha256": "5d624af60dfafdba2a107f65df16073381d2afd8454b8a28a93321e206b305c4",
+      "frames": 461,
+      "cameras": {
+        "cam_chest": 461,
+        "cam_overhead": 461,
+        "cam_stereo_left": 461,
+        "cam_stereo_right": 461,
+        "cam_wrist_left": 461,
+        "cam_wrist_right": 461
+      },
+      "tactile_shapes": {
+        "left_index_2": [
+          461,
+          240,
+          240
+        ],
+        "left_middle_2": [
+          461,
+          240,
+          240
+        ],
+        "left_ring_2": [
+          461,
+          240,
+          240
+        ],
+        "left_thumb_2": [
+          461,
+          240,
+          240
+        ],
+        "right_index_2": [
+          461,
+          240,
+          240
+        ],
+        "right_middle_2": [
+          461,
+          240,
+          240
+        ],
+        "right_ring_2": [
+          461,
+          240,
+          240
+        ],
+        "right_thumb_2": [
+          461,
+          240,
+          240
+        ]
+      },
+      "max_distance_m": 0.015,
+      "status": "downloaded_sha256_and_hdf5_metadata_verified",
+      "training_executed": false
+    }
+  ]
+}
