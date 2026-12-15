@@ -1,0 +1,307 @@
+{
+  "scope": "Fixed camera mounting recovered by hand-eye calibration, tested on held-out frames and a separate episode; no per-frame pose fitting",
+  "fits": [
+    {
+      "lag": -1,
+      "fit_frames": 40,
+      "validation_frames": 648,
+      "translation_max_m": 0.03240177253899186,
+      "translation_mean_m": 0.006017968324265751,
+      "rotation_max_deg": 10.833495861273084,
+      "rotation_mean_deg": 1.344307809151286,
+      "cost": 0.045483811322147474,
+      "world_from_base": [
+        [
+          0.0008980737322304977,
+          -0.9999993656919025,
+          -0.0006797641971298387,
+          -0.3511602807928012
+        ],
+        [
+          0.9999886327035749,
+          0.0009012468305997778,
+          -0.004682116805980414,
+          -0.42847095415196956
+        ],
+        [
+          0.00468272647140403,
+          -0.0006755515839340252,
+          0.9999888077887928,
+          0.7479670302093039
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mounts": {
+        "cam_wrist_left": {
+          "raw_matrix": [
+            [
+              0.17225385343429017,
+              0.006673233222781738,
+              -0.9850299883431939,
+              0.04892480263902363
+            ],
+            [
+              -0.30647267103051185,
+              0.9507108543852665,
+              -0.047152659155773574,
+              0.04442341144465361
+            ],
+            [
+              0.936164041121246,
+              0.31000699881194815,
+              0.16580877177986392,
+              -0.028309395768166493
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "offset_xyz": [
+            0.04892480263902363,
+            0.04442341144465361,
+            -0.028309395768166493
+          ],
+          "offset_rpy": [
+            -0.1752971600844606,
+            0.31520039391252186,
+            -1.5778154153013952
+          ]
+        },
+        "cam_wrist_right": {
+          "raw_matrix": [
+            [
+              0.14941013196289343,
+              -0.016058609557679626,
+              -0.9886448975875537,
+              0.05431807161576879
+            ],
+            [
+              0.29059359363200826,
+              0.9564255749262877,
+              0.028381031816253732,
+              -0.037766667944797806
+            ],
+            [
+              0.9451095046643356,
+              -0.29153428732482556,
+              0.14756620042252233,
+              -0.02907515209146552
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "offset_xyz": [
+            0.05431807161576879,
+            -0.037766667944797806,
+            -0.02907515209146552
+          ],
+          "offset_rpy": [
+            -0.1548860588378118,
+            -0.29583040944571537,
+            -1.5540076699503427
+          ]
+        }
+      }
+    },
+    {
+      "lag": 0,
+      "fit_frames": 40,
+      "validation_frames": 648,
+      "translation_max_m": 7.812940793349547e-07,
+      "translation_mean_m": 2.478713659302414e-07,
+      "rotation_max_deg": 8.824954360768605e-05,
+      "rotation_mean_deg": 3.546414560597735e-05,
+      "cost": 1.4973607196328093e-11,
+      "world_from_base": [
+        [
+          2.8496455334314774e-07,
+          -0.9999999999999373,
+          -2.100754219229819e-07,
+          -0.3500000454021585
+        ],
+        [
+          0.9999999999999564,
+          2.849645373559362e-07,
+          7.610442407627289e-08,
+          -0.42999977855538
+        ],
+        [
+          -7.610436421222273e-08,
+          -2.1007544361003596e-07,
+          0.999999999999975,
+          0.7499998976257457
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "mounts": {
+        "cam_wrist_left": {
+          "raw_matrix": [
+            [
+              0.17000172252377949,
+              0.0074725509996681205,
+              -0.9854154328609358,
+              0.04841695597460871
+            ],
+            [
+              -0.31008128112064715,
+              0.9495822714369768,
+              -0.04629372388531952,
+              0.0447818646567342
+            ],
+            [
+              0.9353870928324414,
+              0.31342889266012053,
+              0.16374772000954557,
+              -0.028051718413247745
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "offset_xyz": [
+            0.04841695597460871,
+            0.0447818646567342,
+            -0.028051718413247745
+          ],
+          "offset_rpy": [
+            -0.17330269582451108,
+            0.3188017278218007,
+            -1.5786654677655392
+          ]
+        },
+        "cam_wrist_right": {
+          "raw_matrix": [
+            [
+              0.14520026147643705,
+              -0.014862085338267217,
+              -0.9892906562212,
+              0.0540858896397612
+            ],
+            [
+              0.2921278060400077,
+              0.9559541009957853,
+              0.028514938674174234,
+              -0.036862702890930306
+            ],
+            [
+              0.9452926684394767,
+              -0.2931396854892533,
+              0.1431464138071077,
+              -0.029297374647286937
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "offset_xyz": [
+            0.0540858896397612,
+            -0.036862702890930306,
+            -0.029297374647286937
+          ],
+          "offset_rpy": [
+            -0.15028895685757027,
+            -0.29750914269272055,
+            -1.555250718398474
+          ]
+        }
+      }
+    }
+  ],
+  "independent_episode_validation": [
+    {
+      "episode": "episode_000000.hdf5",
+      "status": "full_valid_trajectory_passed",
+      "mount_source": "recovered_legacy_leap_zminus30_v1",
+      "profile_revision": null,
+      "qpos_frame_offset": 0,
+      "initial_padding": "repeat_first_qpos",
+      "validated_frames": 688,
+      "translation_tolerance_m": 0.001,
+      "rotation_tolerance_rad": 0.001,
+      "metrics": {
+        "wrist_translation_m": 1.9754929050470493e-06,
+        "wrist_rotation_rad": 2.3278303674620104e-06,
+        "base_drift_translation_m": 8.775239592315757e-07,
+        "base_drift_rotation_rad": 1.9054554307826901e-06
+      },
+      "action_label_offset_changed": false,
+      "tactile_label_offset_changed": false,
+      "tactile_time_alignment_verified": false
+    },
+    {
+      "episode": "episode_000047_1.hdf5",
+      "status": "full_valid_trajectory_passed",
+      "mount_source": "recovered_legacy_leap_zminus30_v1",
+      "profile_revision": null,
+      "qpos_frame_offset": 0,
+      "initial_padding": "repeat_first_qpos",
+      "validated_frames": 520,
+      "translation_tolerance_m": 0.001,
+      "rotation_tolerance_rad": 0.001,
+      "metrics": {
+        "wrist_translation_m": 1.8524466315308094e-06,
+        "wrist_rotation_rad": 2.17259103856851e-06,
+        "base_drift_translation_m": 8.247327957587731e-07,
+        "base_drift_rotation_rad": 1.5713454830737995e-06
+      },
+      "action_label_offset_changed": false,
+      "tactile_label_offset_changed": false,
+      "tactile_time_alignment_verified": false
+    }
+  ],
+  "applied_profile": {
+    "id": "recovered_legacy_leap_zminus30_v1",
+    "provenance": "Fixed hand-eye calibration from task51 episode_000000: fit40 frames, validate648 held-out frames; rounded base mounting independently validated on all520 frames of episode_000047_1. Not an upstream official profile.",
+    "profile": {
+      "cam_wrist_left": {
+        "parent_link": "link7",
+        "offset_xyz": [
+          0.05,
+          0.04,
+          -0.03
+        ],
+        "offset_rpy": [
+          -0.1571,
+          0.314,
+          -1.571
+        ]
+      },
+      "cam_wrist_right": {
+        "parent_link": "multi_link7",
+        "offset_xyz": [
+          0.05,
+          -0.04,
+          -0.03
+        ],
+        "offset_rpy": [
+          -0.1571,
+          -0.314,
+          -1.571
+        ]
+      }
+    }
+  }
+}

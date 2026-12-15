@@ -1,0 +1,1184 @@
+{
+  "date": "2026-12-15",
+  "scope": "26 single-episode pathway smoke samples, not full dataset training",
+  "geometry": {
+    "status": "all_26_accepted",
+    "tasks": 26,
+    "robots": 12,
+    "validated_frames": 16388,
+    "max_metrics": {
+      "wrist_translation_m": 2.154691562298862e-06,
+      "wrist_rotation_rad": 3.030535101673106e-06,
+      "base_drift_translation_m": 1.9670837878695474e-06,
+      "base_drift_rotation_rad": 2.5237738725490747e-06
+    },
+    "episodes": [
+      {
+        "task": "03_wine_glass_plate_balance",
+        "robot": "multi_xarm7_with_ability",
+        "source_sha256": "102541eb8fae6b0fa7c660db45d52dd7c4cc77941bcd465a3bed3627779d5de8",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recorded_collection_metadata",
+        "profile_revision": null,
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 663,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.64148907933561e-06,
+          "wrist_rotation_rad": 2.3764970023641026e-06,
+          "base_drift_translation_m": 6.215411767030848e-07,
+          "base_drift_rotation_rad": 1.4908487538952386e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "06_fruit_bowl_loading",
+        "robot": "multi_ur5_rh56dfx_with_flange",
+        "source_sha256": "13fedcb6ffd9ca7715183d31a0c82578f21aa2a064777cf901e65356e3e638e2",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "official_replay_profile",
+        "profile_revision": "ef3bbc61446d3bcd0694ab66641a5e992e59031a",
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 532,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.4881783442980972e-06,
+          "wrist_rotation_rad": 2.263533355712719e-06,
+          "base_drift_translation_m": 9.327403623874701e-07,
+          "base_drift_rotation_rad": 1.4497487244470024e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "07_citrus_plate_loading",
+        "robot": "multi_ur5_rh5dg2_with_flange",
+        "source_sha256": "96232bda44a9eaa28fcc02b4dcd65a21316130ba6f070f52ef090b79b09ade82",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recorded_collection_metadata",
+        "profile_revision": null,
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 502,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.4695679821954808e-06,
+          "wrist_rotation_rad": 2.2404560441999114e-06,
+          "base_drift_translation_m": 1.2356992362563906e-06,
+          "base_drift_rotation_rad": 1.6535645462564548e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "08_frypan_stand_pour",
+        "robot": "multi_ur5_schunk_hand_with_flange",
+        "source_sha256": "144e3c9eaa0c020c660558d6b57e0bb3cab4ba97e07d07470bf69a5cd61c678c",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recorded_collection_metadata",
+        "profile_revision": null,
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 638,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.4257632305765726e-06,
+          "wrist_rotation_rad": 2.0893280931075277e-06,
+          "base_drift_translation_m": 1.115397747941211e-06,
+          "base_drift_rotation_rad": 1.400925753165293e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "09_cleaner_moisturizer_box_loading",
+        "robot": "multi_xarm7_with_leap",
+        "source_sha256": "5d624af60dfafdba2a107f65df16073381d2afd8454b8a28a93321e206b305c4",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recorded_collection_metadata",
+        "profile_revision": null,
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 461,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.6782429230481837e-06,
+          "wrist_rotation_rad": 2.4135146194202076e-06,
+          "base_drift_translation_m": 7.291971536822288e-07,
+          "base_drift_rotation_rad": 1.7165862327826697e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "12_screwdriver_box_and_hammer",
+        "robot": "multi_ur5_rh56dfx_with_flange",
+        "source_sha256": "803bbe45e4899cd02c7e519fce5429609467659592110159d7219e5cfd5a2eb3",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recorded_collection_metadata",
+        "profile_revision": null,
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 625,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.5809328922362816e-06,
+          "wrist_rotation_rad": 2.2328449352428648e-06,
+          "base_drift_translation_m": 1.119600105566198e-06,
+          "base_drift_rotation_rad": 1.5259337536243586e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "21_condiment_box_loading",
+        "robot": "multi_ur5_wuji_with_flange",
+        "source_sha256": "6993ececaadaba8104909dd1d16b5ca628ae03cfd0582dd47910f79994a2b0bb",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recorded_collection_metadata",
+        "profile_revision": null,
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 601,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.3811116271200675e-06,
+          "wrist_rotation_rad": 2.1853590559253794e-06,
+          "base_drift_translation_m": 1.4179956092708918e-06,
+          "base_drift_rotation_rad": 1.4342086633842236e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "22_tool_box_loading",
+        "robot": "multi_panda_with_orca",
+        "source_sha256": "6bed42a44b132921a2b911e22e44e087e77a1afbc51d36b259ad07fdafa90c08",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recorded_collection_metadata",
+        "profile_revision": null,
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 446,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.2654302241369927e-06,
+          "wrist_rotation_rad": 2.364542120783849e-06,
+          "base_drift_translation_m": 1.2499367890031938e-06,
+          "base_drift_rotation_rad": 1.9687721139340673e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "24_stationery_category_sorting",
+        "robot": "multi_rm_65_with_revo2",
+        "source_sha256": "464a22b5431ccfb90c068e6e9b23fc9e9b7d9bf26bd546a98c328a33c9548b59",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recorded_collection_metadata",
+        "profile_revision": null,
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 985,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.2639102037575068e-06,
+          "wrist_rotation_rad": 3.030535101673106e-06,
+          "base_drift_translation_m": 1.0285162103239972e-06,
+          "base_drift_rotation_rad": 1.914937162514218e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "26_canned_food_tray_line_arrangement",
+        "robot": "multi_iiwa7_with_sharpa",
+        "source_sha256": "53d6e0ca7d524bb3e4f1bfd527b233b1638d024682469476fb0c8db2fb374ed7",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recorded_collection_metadata",
+        "profile_revision": null,
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 639,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.4177624405276754e-06,
+          "wrist_rotation_rad": 2.704558411769623e-06,
+          "base_drift_translation_m": 8.314781180308366e-07,
+          "base_drift_rotation_rad": 1.8455472034073356e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "27_ball_box_loading",
+        "robot": "multi_ur5_wuji_with_flange",
+        "source_sha256": "d5920f73ce788b82c04f03bafac0bc3b34b1ce6d002b8e7e341c63e89840cf3e",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recorded_collection_metadata",
+        "profile_revision": null,
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 838,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.8213416050358097e-06,
+          "wrist_rotation_rad": 2.196987964951115e-06,
+          "base_drift_translation_m": 1.3462901622169684e-06,
+          "base_drift_rotation_rad": 1.4185156195035802e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "32_baking_tray_prep_with_tools",
+        "robot": "multi_iiwa7_with_sharpa",
+        "source_sha256": "280d2a932014cb58271cf6d899ad65c50b761458ae70324b1937635aefeeb9c9",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recorded_collection_metadata",
+        "profile_revision": null,
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 458,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.2387796091172081e-06,
+          "wrist_rotation_rad": 1.9049818127149494e-06,
+          "base_drift_translation_m": 8.025457929149381e-07,
+          "base_drift_rotation_rad": 1.3675067025389914e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "34_fridge_wine_interhand_pour",
+        "robot": "multi_ur5_rh5dg2_with_flange",
+        "source_sha256": "f38be5eb4c8ac7cf2e5c43d8653a66cd383cceb2dcc878bf4faada39bfe2d4fc",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recorded_collection_metadata",
+        "profile_revision": null,
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 629,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.4656974726642978e-06,
+          "wrist_rotation_rad": 2.082661736985105e-06,
+          "base_drift_translation_m": 1.0836562143696315e-06,
+          "base_drift_rotation_rad": 1.4661728095982303e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "42_trash_disposal",
+        "robot": "multi_ur5_rh56dfx_with_flange",
+        "source_sha256": "30665f085d24bce1b17637d3b80504f0820e3ef1e780cbcef254c1a9bdbb7a51",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recorded_collection_metadata",
+        "profile_revision": null,
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 525,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.4455841133693263e-06,
+          "wrist_rotation_rad": 2.4511310428367774e-06,
+          "base_drift_translation_m": 1.0737333327849484e-06,
+          "base_drift_rotation_rad": 1.5579727607215857e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "43_fridge_fruit_shelf_sorting",
+        "robot": "multi_ur5_shadow_hand_with_flange",
+        "source_sha256": "60121038d8ba5d767406f183f61551c809a940ead41da6ab4822804fe7edd99b",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recorded_collection_metadata",
+        "profile_revision": null,
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 879,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.9912265061731436e-06,
+          "wrist_rotation_rad": 2.281617195173638e-06,
+          "base_drift_translation_m": 1.9670837878695474e-06,
+          "base_drift_rotation_rad": 1.7813198614789952e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "44_microwave_bowl_loading",
+        "robot": "multi_ur5_schunk_hand_with_flange",
+        "source_sha256": "fcb9b2729c50603e9566e6f83f3bf49ee34d2323c1bcd2e965bddd09f59a7cfd",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recorded_collection_metadata",
+        "profile_revision": null,
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 640,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.7978556966223145e-06,
+          "wrist_rotation_rad": 2.6575047268537694e-06,
+          "base_drift_translation_m": 1.3497394779216086e-06,
+          "base_drift_rotation_rad": 1.657724460785185e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "51_toilet_lid_cleaner_pour",
+        "robot": "multi_xarm7_with_leap",
+        "source_sha256": "38624554a7f727e3dc4628eacbb0c25c32887c1673a7364876df50d7a40885f3",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recovered_replay_profile:recovered_legacy_leap_zminus30_v1",
+        "profile_revision": null,
+        "qpos_frame_offset": 0,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 688,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.9754929050470493e-06,
+          "wrist_rotation_rad": 2.3278303674620104e-06,
+          "base_drift_translation_m": 8.775239592315757e-07,
+          "base_drift_rotation_rad": 1.9054554307826901e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "60_breadbasket_fast_food_loading",
+        "robot": "multi_ur5_rh5dg2_with_flange",
+        "source_sha256": "0dc56ac305ec0e339597e70f393a1e105175ab1fb9cd1cd8456bcaf2cad9416b",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recorded_collection_metadata",
+        "profile_revision": null,
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 692,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.667520313457566e-06,
+          "wrist_rotation_rad": 2.280491692737407e-06,
+          "base_drift_translation_m": 1.2608540319359535e-06,
+          "base_drift_rotation_rad": 1.5664317327115232e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "61_medicine_shoebox_pack",
+        "robot": "multi_panda_with_orca",
+        "source_sha256": "76dd8d5fecf3f6cd8005ed493a1b8c1fa2ace042dfade94d2eeb59bba528c851",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "official_replay_profile",
+        "profile_revision": "ef3bbc61446d3bcd0694ab66641a5e992e59031a",
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 750,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.7557422299116183e-06,
+          "wrist_rotation_rad": 2.1763473366847546e-06,
+          "base_drift_translation_m": 9.562206398289366e-07,
+          "base_drift_rotation_rad": 2.5237738725490747e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "62_shoebox_accessory_pack",
+        "robot": "multi_xarm7_with_leap",
+        "source_sha256": "094660e8a6cdfbfdafa0f6e2224cbdf84a806093b493ae887f4476b387dff30d",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "official_replay_profile",
+        "profile_revision": "ef3bbc61446d3bcd0694ab66641a5e992e59031a",
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 797,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 2.154691562298862e-06,
+          "wrist_rotation_rad": 2.3423148937701094e-06,
+          "base_drift_translation_m": 8.574036023440241e-07,
+          "base_drift_rotation_rad": 1.996682833338562e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "64_sports_ball_cup_sort",
+        "robot": "multi_panda_with_allegro",
+        "source_sha256": "1018879d600bf37d419e47108c7428ed536da8ac2516398b51072b87a958c115",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recorded_collection_metadata",
+        "profile_revision": null,
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 554,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.9937828933897647e-06,
+          "wrist_rotation_rad": 1.9475179820033833e-06,
+          "base_drift_translation_m": 8.397948150098414e-07,
+          "base_drift_rotation_rad": 2.0485358953235978e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "67_faucet_cup_water_fill",
+        "robot": "multi_rm_65_with_revo2",
+        "source_sha256": "eeb509b4a363ea87f197fa3c851e9e4eedfe8fb82ef77b6ea51ef8f4d33719fa",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recorded_collection_metadata",
+        "profile_revision": null,
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 691,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.2113276219318765e-06,
+          "wrist_rotation_rad": 2.657943024646795e-06,
+          "base_drift_translation_m": 1.2313376928184461e-06,
+          "base_drift_rotation_rad": 1.9975071685346257e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "73_jigsaw_puzzle_assembly",
+        "robot": "multi_iiwa7_with_sharpa",
+        "source_sha256": "5486e873c16909afcbf5ef03111537e79db559efae1a28f97566deb41ce42bde",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recorded_collection_metadata",
+        "profile_revision": null,
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 799,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.2601132199762544e-06,
+          "wrist_rotation_rad": 1.967545563736632e-06,
+          "base_drift_translation_m": 1.0423381655765576e-06,
+          "base_drift_rotation_rad": 1.9066250152167715e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "76_soup_serving",
+        "robot": "multi_ur5_shadow_hand_with_flange",
+        "source_sha256": "8d94331527d06a7665a8c3f98b242a0d4d2a8a346809e2a8daf50e86a9a0558f",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recorded_collection_metadata",
+        "profile_revision": null,
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 519,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.916457889076018e-06,
+          "wrist_rotation_rad": 2.237183898282117e-06,
+          "base_drift_translation_m": 1.413084385637119e-06,
+          "base_drift_rotation_rad": 1.6862564596093066e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "79_bimanual_piano_melody",
+        "robot": "multi_xarm7_with_ability",
+        "source_sha256": "5e26110adee7039c8cf7dd982f7cf4d3b53f04b1ba4e2cd505c8205e99ffe4a6",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recorded_collection_metadata",
+        "profile_revision": null,
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 507,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.386585086600093e-06,
+          "wrist_rotation_rad": 2.4917475447344325e-06,
+          "base_drift_translation_m": 7.438392445722334e-07,
+          "base_drift_rotation_rad": 1.6736700490231262e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      },
+      {
+        "task": "80_gaming_desk_setup",
+        "robot": "multi_jaka_zu7_dexhand021_with_flange",
+        "source_sha256": "a3bb94e2e2a85b5c2d301bc5b5360179e3b029333534286cb0b726b7cdf389e0",
+        "status": "full_valid_trajectory_passed",
+        "mount_source": "recorded_collection_metadata",
+        "profile_revision": null,
+        "qpos_frame_offset": -1,
+        "initial_padding": "repeat_first_qpos",
+        "validated_frames": 330,
+        "translation_tolerance_m": 0.001,
+        "rotation_tolerance_rad": 0.001,
+        "metrics": {
+          "wrist_translation_m": 1.7670424683267426e-06,
+          "wrist_rotation_rad": 2.0938919052675927e-06,
+          "base_drift_translation_m": 1.6112000349801093e-06,
+          "base_drift_rotation_rad": 1.620278420064997e-06
+        },
+        "action_label_offset_changed": false,
+        "tactile_label_offset_changed": false,
+        "tactile_time_alignment_verified": false,
+        "rgb_exposure_alignment_verified": false,
+        "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+      }
+    ],
+    "profile_manifest_sha256": "bf70e73cc68c069b63548827f7c5a65c1a6e2262b4a13fe4b3e5d4f14888d451"
+  },
+  "regression_tests": {
+    "passed": 64,
+    "skipped": 3,
+    "skip_reasons": [
+      "1 legacy RH5DG2 calibration asset path unavailable",
+      "2 legacy LingBot bundle paths unavailable"
+    ],
+    "formal_trainer_rejects_smoke_only_manifest": true
+  },
+  "limits": {
+    "rgb_exposure_alignment_verified": false,
+    "tactile_time_alignment_verified": false,
+    "pixel_groundtruth_verified": false,
+    "heldout_validation": false,
+    "closed_loop_evaluation": false,
+    "official_jax_weight_equivalence_verified": false
+  },
+  "training": {
+    "stage1": {
+      "status": "passed_for_accepted_tasks",
+      "stage": 1,
+      "updates_before_checkpoint": 26,
+      "resumed_updates": 1,
+      "resumed_loss": 1.520447015762329,
+      "resume_exact_equivalence_verified": false,
+      "tasks": 26,
+      "robots": 12,
+      "rejected_tasks": [],
+      "checkpoint_saved_and_loaded": true,
+      "checkpoint_bytes": 50641855,
+      "heldout_validation": false,
+      "closed_loop_evaluation": false,
+      "effective_batch": 1,
+      "peak_allocated_GiB_during_26_updates": 11.081300258636475,
+      "loss_min": 1.280874490737915,
+      "loss_max": 1.6865891218185425,
+      "steps": [
+        {
+          "task": "03_wine_glass_plate_balance",
+          "robot": "multi_xarm7_with_ability",
+          "loss": 1.6865891218185425,
+          "grad_norm": 2.3583457469940186,
+          "tactile_grad_abs": 0.0065750787034630775,
+          "seconds": 0.6799176440108567,
+          "peak_allocated_GiB": 11.040028095245361
+        },
+        {
+          "task": "06_fruit_bowl_loading",
+          "robot": "multi_ur5_rh56dfx_with_flange",
+          "loss": 1.4333981275558472,
+          "grad_norm": 1.52970552444458,
+          "tactile_grad_abs": 0.002226442564278841,
+          "seconds": 0.3687465921975672,
+          "peak_allocated_GiB": 11.07443618774414
+        },
+        {
+          "task": "07_citrus_plate_loading",
+          "robot": "multi_ur5_rh5dg2_with_flange",
+          "loss": 1.5412074327468872,
+          "grad_norm": 1.7593703269958496,
+          "tactile_grad_abs": 0.007864388637244701,
+          "seconds": 0.3686522070784122,
+          "peak_allocated_GiB": 11.0749192237854
+        },
+        {
+          "task": "08_frypan_stand_pour",
+          "robot": "multi_ur5_schunk_hand_with_flange",
+          "loss": 1.4011331796646118,
+          "grad_norm": 1.7277816534042358,
+          "tactile_grad_abs": 7.814568991904025e-10,
+          "seconds": 0.3697855197824538,
+          "peak_allocated_GiB": 11.075445652008057
+        },
+        {
+          "task": "09_cleaner_moisturizer_box_loading",
+          "robot": "multi_xarm7_with_leap",
+          "loss": 1.5568690299987793,
+          "grad_norm": 1.7532191276550293,
+          "tactile_grad_abs": 1.1417893297505088e-09,
+          "seconds": 0.36888896208256483,
+          "peak_allocated_GiB": 11.075445652008057
+        },
+        {
+          "task": "12_screwdriver_box_and_hammer",
+          "robot": "multi_ur5_rh56dfx_with_flange",
+          "loss": 1.3454129695892334,
+          "grad_norm": 1.7084500789642334,
+          "tactile_grad_abs": 7.416143810168307e-10,
+          "seconds": 0.3681736800353974,
+          "peak_allocated_GiB": 11.076576232910156
+        },
+        {
+          "task": "21_condiment_box_loading",
+          "robot": "multi_ur5_wuji_with_flange",
+          "loss": 1.3497686386108398,
+          "grad_norm": 1.0356639623641968,
+          "tactile_grad_abs": 4.525346763983862e-10,
+          "seconds": 0.3750694601330906,
+          "peak_allocated_GiB": 11.07679271697998
+        },
+        {
+          "task": "22_tool_box_loading",
+          "robot": "multi_panda_with_orca",
+          "loss": 1.5499049425125122,
+          "grad_norm": 1.2064976692199707,
+          "tactile_grad_abs": 1.3607406312843295e-09,
+          "seconds": 0.4325608459766954,
+          "peak_allocated_GiB": 11.077563762664795
+        },
+        {
+          "task": "24_stationery_category_sorting",
+          "robot": "multi_rm_65_with_revo2",
+          "loss": 1.3754719495773315,
+          "grad_norm": 1.9757972955703735,
+          "tactile_grad_abs": 8.487670011270154e-10,
+          "seconds": 0.372013270156458,
+          "peak_allocated_GiB": 11.078119277954102
+        },
+        {
+          "task": "26_canned_food_tray_line_arrangement",
+          "robot": "multi_iiwa7_with_sharpa",
+          "loss": 1.280874490737915,
+          "grad_norm": 1.1251500844955444,
+          "tactile_grad_abs": 0.006252644583582878,
+          "seconds": 0.47778229997493327,
+          "peak_allocated_GiB": 11.07875680923462
+        },
+        {
+          "task": "27_ball_box_loading",
+          "robot": "multi_ur5_wuji_with_flange",
+          "loss": 1.3825615644454956,
+          "grad_norm": 1.5904022455215454,
+          "tactile_grad_abs": 3.2646598757679612e-09,
+          "seconds": 0.38474175008013844,
+          "peak_allocated_GiB": 11.079604148864746
+        },
+        {
+          "task": "32_baking_tray_prep_with_tools",
+          "robot": "multi_iiwa7_with_sharpa",
+          "loss": 1.5095511674880981,
+          "grad_norm": 1.6450399160385132,
+          "tactile_grad_abs": 0.006724261213093996,
+          "seconds": 0.3738452889956534,
+          "peak_allocated_GiB": 11.079650402069092
+        },
+        {
+          "task": "34_fridge_wine_interhand_pour",
+          "robot": "multi_ur5_rh5dg2_with_flange",
+          "loss": 1.5685651302337646,
+          "grad_norm": 1.7891361713409424,
+          "tactile_grad_abs": 0.001853043446317315,
+          "seconds": 0.3730269649531692,
+          "peak_allocated_GiB": 11.079650402069092
+        },
+        {
+          "task": "42_trash_disposal",
+          "robot": "multi_ur5_rh56dfx_with_flange",
+          "loss": 1.4190601110458374,
+          "grad_norm": 1.894042730331421,
+          "tactile_grad_abs": 1.2825359663182212e-09,
+          "seconds": 0.37182504986412823,
+          "peak_allocated_GiB": 11.079650402069092
+        },
+        {
+          "task": "43_fridge_fruit_shelf_sorting",
+          "robot": "multi_ur5_shadow_hand_with_flange",
+          "loss": 1.5148478746414185,
+          "grad_norm": 1.430982232093811,
+          "tactile_grad_abs": 1.392054471693882e-09,
+          "seconds": 0.37454599095508456,
+          "peak_allocated_GiB": 11.079665660858154
+        },
+        {
+          "task": "44_microwave_bowl_loading",
+          "robot": "multi_ur5_schunk_hand_with_flange",
+          "loss": 1.6324843168258667,
+          "grad_norm": 2.8622469902038574,
+          "tactile_grad_abs": 3.9151903941103683e-10,
+          "seconds": 0.37884946004487574,
+          "peak_allocated_GiB": 11.080358028411865
+        },
+        {
+          "task": "51_toilet_lid_cleaner_pour",
+          "robot": "multi_xarm7_with_leap",
+          "loss": 1.5987062454223633,
+          "grad_norm": 1.5384737253189087,
+          "tactile_grad_abs": 7.651100863981242e-10,
+          "seconds": 0.3826232838910073,
+          "peak_allocated_GiB": 11.080358028411865
+        },
+        {
+          "task": "60_breadbasket_fast_food_loading",
+          "robot": "multi_ur5_rh5dg2_with_flange",
+          "loss": 1.5102919340133667,
+          "grad_norm": 1.798969030380249,
+          "tactile_grad_abs": 0.0043226974084973335,
+          "seconds": 0.5001707158517092,
+          "peak_allocated_GiB": 11.080420017242432
+        },
+        {
+          "task": "61_medicine_shoebox_pack",
+          "robot": "multi_panda_with_orca",
+          "loss": 1.5558418035507202,
+          "grad_norm": 1.6705914735794067,
+          "tactile_grad_abs": 0.000977925257757306,
+          "seconds": 0.5014306290540844,
+          "peak_allocated_GiB": 11.08049726486206
+        },
+        {
+          "task": "62_shoebox_accessory_pack",
+          "robot": "multi_xarm7_with_leap",
+          "loss": 1.4088393449783325,
+          "grad_norm": 1.5140489339828491,
+          "tactile_grad_abs": 1.9608346057964354e-09,
+          "seconds": 0.49218333093449473,
+          "peak_allocated_GiB": 11.08049726486206
+        },
+        {
+          "task": "64_sports_ball_cup_sort",
+          "robot": "multi_panda_with_allegro",
+          "loss": 1.5421205759048462,
+          "grad_norm": 1.4931879043579102,
+          "tactile_grad_abs": 0.0012124869972467422,
+          "seconds": 0.48226109822280705,
+          "peak_allocated_GiB": 11.08049726486206
+        },
+        {
+          "task": "67_faucet_cup_water_fill",
+          "robot": "multi_rm_65_with_revo2",
+          "loss": 1.4618719816207886,
+          "grad_norm": 2.00738263130188,
+          "tactile_grad_abs": 1.4020123950686525e-09,
+          "seconds": 0.4470630281139165,
+          "peak_allocated_GiB": 11.081022262573242
+        },
+        {
+          "task": "73_jigsaw_puzzle_assembly",
+          "robot": "multi_iiwa7_with_sharpa",
+          "loss": 1.5399034023284912,
+          "grad_norm": 1.5085406303405762,
+          "tactile_grad_abs": 0.0012266585836187005,
+          "seconds": 0.40648003085516393,
+          "peak_allocated_GiB": 11.081284999847412
+        },
+        {
+          "task": "76_soup_serving",
+          "robot": "multi_ur5_shadow_hand_with_flange",
+          "loss": 1.5008466243743896,
+          "grad_norm": 0.9996100068092346,
+          "tactile_grad_abs": 9.739723472179662e-10,
+          "seconds": 0.4632478170096874,
+          "peak_allocated_GiB": 11.081300258636475
+        },
+        {
+          "task": "79_bimanual_piano_melody",
+          "robot": "multi_xarm7_with_ability",
+          "loss": 1.5073869228363037,
+          "grad_norm": 2.283067226409912,
+          "tactile_grad_abs": 8.796400829957918e-10,
+          "seconds": 0.46709543000906706,
+          "peak_allocated_GiB": 11.081300258636475
+        },
+        {
+          "task": "80_gaming_desk_setup",
+          "robot": "multi_jaka_zu7_dexhand021_with_flange",
+          "loss": 1.4523366689682007,
+          "grad_norm": 1.2807358503341675,
+          "tactile_grad_abs": 5.593462915065572e-10,
+          "seconds": 0.46224016905762255,
+          "peak_allocated_GiB": 11.081300258636475
+        }
+      ]
+    },
+    "stage2": {
+      "status": "passed_for_accepted_tasks",
+      "stage": 2,
+      "updates_before_checkpoint": 26,
+      "resumed_updates": 1,
+      "resumed_loss": 1.5162532329559326,
+      "resume_exact_equivalence_verified": false,
+      "tasks": 26,
+      "robots": 12,
+      "rejected_tasks": [],
+      "checkpoint_saved_and_loaded": true,
+      "checkpoint_bytes": 5211275237,
+      "heldout_validation": false,
+      "closed_loop_evaluation": false,
+      "effective_batch": 1,
+      "peak_allocated_GiB_during_26_updates": 16.350905895233154,
+      "loss_min": 1.233537197113037,
+      "loss_max": 1.6350280046463013,
+      "steps": [
+        {
+          "task": "03_wine_glass_plate_balance",
+          "robot": "multi_xarm7_with_ability",
+          "loss": 1.6350280046463013,
+          "grad_norm": 2.2950356006622314,
+          "tactile_grad_abs": 0.002920775208622217,
+          "seconds": 0.7663345271721482,
+          "peak_allocated_GiB": 15.93885326385498
+        },
+        {
+          "task": "06_fruit_bowl_loading",
+          "robot": "multi_ur5_rh56dfx_with_flange",
+          "loss": 1.400877833366394,
+          "grad_norm": 2.075110673904419,
+          "tactile_grad_abs": 0.0015929016517475247,
+          "seconds": 0.426962774945423,
+          "peak_allocated_GiB": 16.34404182434082
+        },
+        {
+          "task": "07_citrus_plate_loading",
+          "robot": "multi_ur5_rh5dg2_with_flange",
+          "loss": 1.4845147132873535,
+          "grad_norm": 1.5336109399795532,
+          "tactile_grad_abs": 0.009799906983971596,
+          "seconds": 0.4288637610152364,
+          "peak_allocated_GiB": 16.34452486038208
+        },
+        {
+          "task": "08_frypan_stand_pour",
+          "robot": "multi_ur5_schunk_hand_with_flange",
+          "loss": 1.359763264656067,
+          "grad_norm": 2.779496431350708,
+          "tactile_grad_abs": 6.044549860639847e-10,
+          "seconds": 0.42536325193941593,
+          "peak_allocated_GiB": 16.345051288604736
+        },
+        {
+          "task": "09_cleaner_moisturizer_box_loading",
+          "robot": "multi_xarm7_with_leap",
+          "loss": 1.4953347444534302,
+          "grad_norm": 1.8897972106933594,
+          "tactile_grad_abs": 6.271689279024883e-10,
+          "seconds": 0.44174272008240223,
+          "peak_allocated_GiB": 16.345051288604736
+        },
+        {
+          "task": "12_screwdriver_box_and_hammer",
+          "robot": "multi_ur5_rh56dfx_with_flange",
+          "loss": 1.2977001667022705,
+          "grad_norm": 2.29842472076416,
+          "tactile_grad_abs": 5.315812234840678e-10,
+          "seconds": 0.4348804180044681,
+          "peak_allocated_GiB": 16.346181869506836
+        },
+        {
+          "task": "21_condiment_box_loading",
+          "robot": "multi_ur5_wuji_with_flange",
+          "loss": 1.3256068229675293,
+          "grad_norm": 1.3230993747711182,
+          "tactile_grad_abs": 3.500303380477021e-10,
+          "seconds": 0.4399530468508601,
+          "peak_allocated_GiB": 16.34639835357666
+        },
+        {
+          "task": "22_tool_box_loading",
+          "robot": "multi_panda_with_orca",
+          "loss": 1.5205729007720947,
+          "grad_norm": 1.6324820518493652,
+          "tactile_grad_abs": 1.5141183862255048e-09,
+          "seconds": 0.43310928507708013,
+          "peak_allocated_GiB": 16.347169399261475
+        },
+        {
+          "task": "24_stationery_category_sorting",
+          "robot": "multi_rm_65_with_revo2",
+          "loss": 1.3440247774124146,
+          "grad_norm": 2.41908860206604,
+          "tactile_grad_abs": 5.829969840220883e-10,
+          "seconds": 0.5539981729816645,
+          "peak_allocated_GiB": 16.34772491455078
+        },
+        {
+          "task": "26_canned_food_tray_line_arrangement",
+          "robot": "multi_iiwa7_with_sharpa",
+          "loss": 1.233537197113037,
+          "grad_norm": 1.8274043798446655,
+          "tactile_grad_abs": 0.004421581514179707,
+          "seconds": 0.44023822410963476,
+          "peak_allocated_GiB": 16.3483624458313
+        },
+        {
+          "task": "27_ball_box_loading",
+          "robot": "multi_ur5_wuji_with_flange",
+          "loss": 1.3501025438308716,
+          "grad_norm": 2.0198822021484375,
+          "tactile_grad_abs": 1.1465254301512573e-09,
+          "seconds": 0.4306538139935583,
+          "peak_allocated_GiB": 16.349209785461426
+        },
+        {
+          "task": "32_baking_tray_prep_with_tools",
+          "robot": "multi_iiwa7_with_sharpa",
+          "loss": 1.460085153579712,
+          "grad_norm": 2.250030279159546,
+          "tactile_grad_abs": 0.006743103265762329,
+          "seconds": 0.44123589899390936,
+          "peak_allocated_GiB": 16.34925603866577
+        },
+        {
+          "task": "34_fridge_wine_interhand_pour",
+          "robot": "multi_ur5_rh5dg2_with_flange",
+          "loss": 1.5234700441360474,
+          "grad_norm": 2.7815518379211426,
+          "tactile_grad_abs": 0.0017387125408276916,
+          "seconds": 0.4303604830056429,
+          "peak_allocated_GiB": 16.34925603866577
+        },
+        {
+          "task": "42_trash_disposal",
+          "robot": "multi_ur5_rh56dfx_with_flange",
+          "loss": 1.391171932220459,
+          "grad_norm": 2.595247268676758,
+          "tactile_grad_abs": 2.456134406969568e-09,
+          "seconds": 0.4471600449178368,
+          "peak_allocated_GiB": 16.34925603866577
+        },
+        {
+          "task": "43_fridge_fruit_shelf_sorting",
+          "robot": "multi_ur5_shadow_hand_with_flange",
+          "loss": 1.470400094985962,
+          "grad_norm": 1.7574163675308228,
+          "tactile_grad_abs": 1.635771740282621e-09,
+          "seconds": 0.42865920905023813,
+          "peak_allocated_GiB": 16.349271297454834
+        },
+        {
+          "task": "44_microwave_bowl_loading",
+          "robot": "multi_ur5_schunk_hand_with_flange",
+          "loss": 1.5744469165802002,
+          "grad_norm": 3.274864912033081,
+          "tactile_grad_abs": 1.1382342846033566e-09,
+          "seconds": 0.44950553006492555,
+          "peak_allocated_GiB": 16.349963665008545
+        },
+        {
+          "task": "51_toilet_lid_cleaner_pour",
+          "robot": "multi_xarm7_with_leap",
+          "loss": 1.545710563659668,
+          "grad_norm": 1.9215073585510254,
+          "tactile_grad_abs": 1.0302616537671838e-09,
+          "seconds": 0.4245576090179384,
+          "peak_allocated_GiB": 16.349963665008545
+        },
+        {
+          "task": "60_breadbasket_fast_food_loading",
+          "robot": "multi_ur5_rh5dg2_with_flange",
+          "loss": 1.473747730255127,
+          "grad_norm": 3.585761070251465,
+          "tactile_grad_abs": 0.0068430304527282715,
+          "seconds": 0.44645949616096914,
+          "peak_allocated_GiB": 16.35002565383911
+        },
+        {
+          "task": "61_medicine_shoebox_pack",
+          "robot": "multi_panda_with_orca",
+          "loss": 1.5380678176879883,
+          "grad_norm": 2.013857126235962,
+          "tactile_grad_abs": 0.0008784974343143404,
+          "seconds": 0.4322934269439429,
+          "peak_allocated_GiB": 16.35010290145874
+        },
+        {
+          "task": "62_shoebox_accessory_pack",
+          "robot": "multi_xarm7_with_leap",
+          "loss": 1.3744299411773682,
+          "grad_norm": 2.0765042304992676,
+          "tactile_grad_abs": 1.4605541220902296e-09,
+          "seconds": 0.44729831791482866,
+          "peak_allocated_GiB": 16.35010290145874
+        },
+        {
+          "task": "64_sports_ball_cup_sort",
+          "robot": "multi_panda_with_allegro",
+          "loss": 1.5235308408737183,
+          "grad_norm": 1.880467414855957,
+          "tactile_grad_abs": 0.0009684849646873772,
+          "seconds": 0.4297751148696989,
+          "peak_allocated_GiB": 16.35010290145874
+        },
+        {
+          "task": "67_faucet_cup_water_fill",
+          "robot": "multi_rm_65_with_revo2",
+          "loss": 1.4371159076690674,
+          "grad_norm": 2.3571202754974365,
+          "tactile_grad_abs": 2.0273835943385166e-09,
+          "seconds": 0.4509637870360166,
+          "peak_allocated_GiB": 16.350627899169922
+        },
+        {
+          "task": "73_jigsaw_puzzle_assembly",
+          "robot": "multi_iiwa7_with_sharpa",
+          "loss": 1.517313838005066,
+          "grad_norm": 2.4054160118103027,
+          "tactile_grad_abs": 0.0018486572662368417,
+          "seconds": 0.42462521116249263,
+          "peak_allocated_GiB": 16.350890636444092
+        },
+        {
+          "task": "76_soup_serving",
+          "robot": "multi_ur5_shadow_hand_with_flange",
+          "loss": 1.4995100498199463,
+          "grad_norm": 1.2902681827545166,
+          "tactile_grad_abs": 1.1508085595579587e-09,
+          "seconds": 0.44415398710407317,
+          "peak_allocated_GiB": 16.350905895233154
+        },
+        {
+          "task": "79_bimanual_piano_melody",
+          "robot": "multi_xarm7_with_ability",
+          "loss": 1.50058913230896,
+          "grad_norm": 2.3678693771362305,
+          "tactile_grad_abs": 1.0963326912971638e-09,
+          "seconds": 0.42045034817419946,
+          "peak_allocated_GiB": 16.350905895233154
+        },
+        {
+          "task": "80_gaming_desk_setup",
+          "robot": "multi_jaka_zu7_dexhand021_with_flange",
+          "loss": 1.421311378479004,
+          "grad_norm": 1.9445420503616333,
+          "tactile_grad_abs": 8.575310461722552e-10,
+          "seconds": 0.4312564309220761,
+          "peak_allocated_GiB": 16.350905895233154
+        }
+      ]
+    },
+    "expert_weight_change_check": {
+      "parameter": "action_policy.base.paligemma_with_expert.gemma_expert.model.layers.0.self_attn.q_proj.weight",
+      "delta_max": 0.0002088695764541626,
+      "changed_elements": 2097123,
+      "pretrained_expert_updated": true
+    },
+    "stage2_memory_changes": [
+      "AdamW foreach=False",
+      "destroy original optimizer and collect before restore",
+      "PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True"
+    ],
+    "initial_stage2_attempts": "Default foreach OOM at optimizer step; second attempt completed 26 steps but OOM during optimizer restore; final attempt passed all updates and restore."
+  }
+}

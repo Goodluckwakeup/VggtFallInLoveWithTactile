@@ -1,0 +1,128 @@
+{
+  "robot": "multi_xarm7_with_leap",
+  "source_episode_sha256": "38624554a7f727e3dc4628eacbb0c25c32887c1673a7364876df50d7a40885f3",
+  "fit_frame_indices": [
+    0,
+    17,
+    35,
+    52,
+    70,
+    88,
+    105,
+    123,
+    140,
+    158,
+    176,
+    193,
+    211,
+    229,
+    246,
+    264,
+    281,
+    299,
+    317,
+    334,
+    352,
+    369,
+    387,
+    405,
+    422,
+    440,
+    458,
+    475,
+    493,
+    510,
+    528,
+    546,
+    563,
+    581,
+    598,
+    616,
+    634,
+    651,
+    669,
+    687
+  ],
+  "heldout_frames": 648,
+  "qpos_offset": 0,
+  "heldout_translation_max_m": 8.290273832837566e-07,
+  "heldout_rotation_max_rad": 1.5025055561250179e-06,
+  "rounded_profile": {
+    "cam_wrist_left": {
+      "parent_link": "link7",
+      "offset_xyz": [
+        0.05,
+        0.04,
+        -0.03
+      ],
+      "offset_rpy": [
+        -0.1571,
+        0.314,
+        -1.571
+      ]
+    },
+    "cam_wrist_right": {
+      "parent_link": "multi_link7",
+      "offset_xyz": [
+        0.05,
+        -0.04,
+        -0.03
+      ],
+      "offset_rpy": [
+        -0.1571,
+        -0.314,
+        -1.571
+      ]
+    }
+  },
+  "calibration_kind": "data_recovered_fixed_hand_eye_not_official",
+  "automatic_application": false,
+  "independent_validation": [
+    {
+      "episode": "episode_000000.hdf5",
+      "sha256": "38624554a7f727e3dc4628eacbb0c25c32887c1673a7364876df50d7a40885f3",
+      "status": "full_valid_trajectory_passed",
+      "mount_source": "recovered_replay_profile:candidate_recovered",
+      "profile_revision": null,
+      "qpos_frame_offset": 0,
+      "initial_padding": "repeat_first_qpos",
+      "validated_frames": 688,
+      "translation_tolerance_m": 0.001,
+      "rotation_tolerance_rad": 0.001,
+      "metrics": {
+        "wrist_translation_m": 1.9754929050470493e-06,
+        "wrist_rotation_rad": 2.3278303674620104e-06,
+        "base_drift_translation_m": 8.775239592315757e-07,
+        "base_drift_rotation_rad": 1.9054554307826901e-06
+      },
+      "action_label_offset_changed": false,
+      "tactile_label_offset_changed": false,
+      "tactile_time_alignment_verified": false,
+      "rgb_exposure_alignment_verified": false,
+      "profile_manifest_sha256": "e7abfe8b5d963b117a5770b4153733a4e2d998403e6db2946bba3d4235be9495"
+    },
+    {
+      "episode": "episode_000047_1.hdf5",
+      "sha256": "a674061fbc9d49ee205fd1242f1d658eb813b3650162126043877e839faa9f54",
+      "status": "full_valid_trajectory_passed",
+      "mount_source": "recovered_replay_profile:candidate_recovered",
+      "profile_revision": null,
+      "qpos_frame_offset": 0,
+      "initial_padding": "repeat_first_qpos",
+      "validated_frames": 520,
+      "translation_tolerance_m": 0.001,
+      "rotation_tolerance_rad": 0.001,
+      "metrics": {
+        "wrist_translation_m": 1.8524466315308094e-06,
+        "wrist_rotation_rad": 2.17259103856851e-06,
+        "base_drift_translation_m": 8.247327957587731e-07,
+        "base_drift_rotation_rad": 1.5713454830737995e-06
+      },
+      "action_label_offset_changed": false,
+      "tactile_label_offset_changed": false,
+      "tactile_time_alignment_verified": false,
+      "rgb_exposure_alignment_verified": false,
+      "profile_manifest_sha256": "e7abfe8b5d963b117a5770b4153733a4e2d998403e6db2946bba3d4235be9495"
+    }
+  ]
+}

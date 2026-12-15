@@ -7,9 +7,13 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(ROOT/'src'),'/ET3DLAB/revo_tactlie/vggt_tactile_vla/runtime/python_deps']
 from vggt_tactile_vla.data.bench2dex_interfaces import load_interfaces,names,text
 from vggt_tactile_vla.data.bench2dex_geometry import OPTICAL_FROM_RAW
+from vggt_tactile_vla.data.replay_geometry import resolve_replay_geometry
 
 
 def prepare(path,robot,layout,directory,signature):
+    profile_path=ROOT/'configs/bench2dex/replay_camera_profiles.json'
+    signature={**signature,'geometry_adapter_version':2,
+               'geometry_profiles_sha256':hashlib.sha256(profile_path.read_bytes()).hexdigest()}
     meta=directory/'meta.json'
     if meta.exists():
         saved=json.loads(meta.read_text())
@@ -27,8 +31,10 @@ def prepare(path,robot,layout,directory,signature):
             start=max(0,t-15);stop=t+50
             if valid[start:stop].all() and (np.diff(steps[start:stop])==stride).all():starts.append(t)
         if not starts:raise ValueError('no valid causal 16-frame / 50-action windows: '+str(path))
-        base=robot.camera_geometry(f,q[0],joint_names,layout)
-        tips=np.stack([robot.tip_positions(joint_names,row,layout) if np.isfinite(row).all() else np.zeros((2,5,3),np.float32) for row in q])
+        base,geometry_q,geometry_report=resolve_replay_geometry(f,robot,joint_names)
+        # 只对齐投影所用的指尖几何；原始状态、动作及触觉标签保持原记录。
+        tips=np.stack([robot.tip_positions(joint_names,row,layout) if np.isfinite(row).all() else np.zeros((2,5,3),np.float32) for row in geometry_q])
+        (directory/'geometry.json').write_text(json.dumps(geometry_report,indent=2))
         cameras=np.stack([OPTICAL_FROM_RAW@np.linalg.inv(f['cameras/'+cam+'/extrinsic_world_from_cam'][:])@base for cam in robot.spec['cameras']],axis=1).astype(np.float32)
         # 只保存模型实际使用的 32 点/指触觉，避免把 240×240 全图解压常驻内存。
         touch=np.lib.format.open_memmap(directory/'tactile.npy',mode='w+',dtype=np.float32,shape=(len(q),2,5,32))
@@ -36,7 +42,7 @@ def prepare(path,robot,layout,directory,signature):
         touch.flush();del touch
         arrays=dict(state=robot.active(q,joint_names),action=robot.active(a,action_names),valid=valid,starts=np.array(starts,dtype=np.int64),tips=tips,camera=cameras)
         for key,value in arrays.items():np.save(directory/(key+'.npy'),value)
-        record=dict(signature=signature,group=digest.hexdigest(),instruction=text(f['meta/instruction'][()]),windows=len(starts),frames=len(q))
+        record=dict(signature=signature,group=digest.hexdigest(),instruction=text(f['meta/instruction'][()]),windows=len(starts),frames=len(q),geometry=geometry_report)
         meta.write_text(json.dumps(record,indent=2));return record
 
 

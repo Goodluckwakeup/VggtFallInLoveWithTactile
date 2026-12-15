@@ -1,0 +1,381 @@
+{
+  "source": "https://github.com/Bench2Dex/Bench2Dex",
+  "revision": "ef3bbc61446d3bcd0694ab66641a5e992e59031a",
+  "source_path": "configs/collect/default.yaml",
+  "source_sha256": "c1b97da2dfb70b32d1d7a55d3bad06f5978d23759e998d6328983f84ea79abb1",
+  "selection_rule": "Candidate only; must pass independent multi-frame recorded-extrinsic/FK checks. Never overwrite HDF5.",
+  "profiles": {
+    "multi_iiwa7_with_sharpa": {
+      "cam_wrist_left": {
+        "parent_link": "link_7",
+        "offset_xyz": [
+          0.05,
+          0.05,
+          0.05
+        ],
+        "offset_rpy": [
+          -0.1571,
+          0.314,
+          -1.571
+        ]
+      },
+      "cam_wrist_right": {
+        "parent_link": "multi_link_7",
+        "offset_xyz": [
+          0.05,
+          -0.05,
+          0.05
+        ],
+        "offset_rpy": [
+          -0.1571,
+          -0.314,
+          -1.571
+        ]
+      }
+    },
+    "multi_jaka_zu7_dexhand021_with_flange": {
+      "cam_wrist_left": {
+        "parent_link": "l_Link_6",
+        "offset_xyz": [
+          0.05,
+          -0.05,
+          0.15
+        ],
+        "offset_rpy": [
+          -0.314,
+          0.314,
+          3.14
+        ]
+      },
+      "cam_wrist_right": {
+        "parent_link": "Link_6",
+        "offset_xyz": [
+          -0.05,
+          -0.05,
+          0.15
+        ],
+        "offset_rpy": [
+          -0.314,
+          -0.314,
+          3.14
+        ]
+      }
+    },
+    "multi_panda_with_orca": {
+      "cam_wrist_left": {
+        "parent_link": "panda_link7",
+        "offset_xyz": [
+          -0.06,
+          0.05,
+          0.27
+        ],
+        "offset_rpy": [
+          0.314,
+          0.1571,
+          0.785
+        ]
+      },
+      "cam_wrist_right": {
+        "parent_link": "multi_panda_link7",
+        "offset_xyz": [
+          -0.06,
+          0.05,
+          0.27
+        ],
+        "offset_rpy": [
+          0.314,
+          -0.1571,
+          0.785
+        ]
+      }
+    },
+    "multi_panda_with_allegro": {
+      "cam_wrist_left": {
+        "parent_link": "panda_link7",
+        "offset_xyz": [
+          -0.06,
+          0.05,
+          0.1
+        ],
+        "offset_rpy": [
+          0,
+          0.1571,
+          0.785
+        ]
+      },
+      "cam_wrist_right": {
+        "parent_link": "multi_panda_link7",
+        "offset_xyz": [
+          -0.06,
+          0.05,
+          0.1
+        ],
+        "offset_rpy": [
+          0,
+          -0.1571,
+          0.785
+        ]
+      }
+    },
+    "multi_rm_65_with_revo2": {
+      "cam_wrist_left": {
+        "parent_link": "l_Link6",
+        "offset_xyz": [
+          0.06,
+          0.04,
+          0.01
+        ],
+        "offset_rpy": [
+          0.1571,
+          0.314,
+          -1.571
+        ]
+      },
+      "cam_wrist_right": {
+        "parent_link": "Link6",
+        "offset_xyz": [
+          0.06,
+          -0.04,
+          0.01
+        ],
+        "offset_rpy": [
+          0.1571,
+          -0.314,
+          -1.571
+        ]
+      }
+    },
+    "multi_ur5_rh56dfx_with_flange": {
+      "cam_wrist_left": {
+        "parent_link": "L_arm_wrist_3_link",
+        "offset_xyz": [
+          -0.05,
+          0.03,
+          0.07
+        ],
+        "offset_rpy": [
+          -0.314,
+          0.314,
+          0
+        ]
+      },
+      "cam_wrist_right": {
+        "parent_link": "wrist_3_link",
+        "offset_xyz": [
+          0.05,
+          0.03,
+          0.07
+        ],
+        "offset_rpy": [
+          -0.314,
+          -0.314,
+          0
+        ]
+      }
+    },
+    "multi_ur5_rh5dg2_with_flange": {
+      "cam_wrist_left": {
+        "parent_link": "L_arm_wrist_3_link",
+        "offset_xyz": [
+          -0.04,
+          0.045,
+          0.05
+        ],
+        "offset_rpy": [
+          -0.314,
+          0.314,
+          0
+        ]
+      },
+      "cam_wrist_right": {
+        "parent_link": "wrist_3_link",
+        "offset_xyz": [
+          0.04,
+          0.045,
+          0.05
+        ],
+        "offset_rpy": [
+          -0.314,
+          -0.314,
+          0
+        ]
+      }
+    },
+    "multi_ur5_schunk_hand_with_flange": {
+      "cam_wrist_left": {
+        "parent_link": "L_arm_wrist_3_link",
+        "offset_xyz": [
+          -0.05,
+          0.04,
+          0.06
+        ],
+        "offset_rpy": [
+          -0.1571,
+          0.314,
+          0
+        ]
+      },
+      "cam_wrist_right": {
+        "parent_link": "wrist_3_link",
+        "offset_xyz": [
+          0.05,
+          0.04,
+          0.06
+        ],
+        "offset_rpy": [
+          -0.1571,
+          -0.314,
+          0
+        ]
+      }
+    },
+    "multi_ur5_shadow_hand_with_flange": {
+      "cam_wrist_left": {
+        "parent_link": "L_arm_wrist_3_link",
+        "offset_xyz": [
+          -0.05,
+          0.08,
+          0.25
+        ],
+        "offset_rpy": [
+          0,
+          0.314,
+          0
+        ]
+      },
+      "cam_wrist_right": {
+        "parent_link": "wrist_3_link",
+        "offset_xyz": [
+          0.05,
+          0.08,
+          0.25
+        ],
+        "offset_rpy": [
+          0,
+          -0.314,
+          0
+        ]
+      }
+    },
+    "multi_ur5_wuji_with_flange": {
+      "cam_wrist_left": {
+        "parent_link": "L_arm_wrist_3_link",
+        "offset_xyz": [
+          -0.03,
+          0.04,
+          0.07
+        ],
+        "offset_rpy": [
+          -0.1571,
+          0.314,
+          0
+        ]
+      },
+      "cam_wrist_right": {
+        "parent_link": "wrist_3_link",
+        "offset_xyz": [
+          0.03,
+          0.04,
+          0.07
+        ],
+        "offset_rpy": [
+          -0.1571,
+          -0.314,
+          0
+        ]
+      }
+    },
+    "multi_xarm7_with_ability": {
+      "cam_wrist_left": {
+        "parent_link": "xarm_l_link7",
+        "offset_xyz": [
+          -0.03,
+          0.05,
+          0.02
+        ],
+        "offset_rpy": [
+          0,
+          0.314,
+          0.0
+        ]
+      },
+      "cam_wrist_right": {
+        "parent_link": "multi_xarm_r_link7",
+        "offset_xyz": [
+          0.03,
+          0.05,
+          0.02
+        ],
+        "offset_rpy": [
+          0,
+          -0.314,
+          0.0
+        ]
+      }
+    },
+    "multi_xarm7_with_leap": {
+      "cam_wrist_left": {
+        "parent_link": "link7",
+        "offset_xyz": [
+          0.06,
+          0.04,
+          0
+        ],
+        "offset_rpy": [
+          -0.1571,
+          0.314,
+          -1.571
+        ]
+      },
+      "cam_wrist_right": {
+        "parent_link": "multi_link7",
+        "offset_xyz": [
+          0.06,
+          -0.04,
+          0
+        ],
+        "offset_rpy": [
+          -0.1571,
+          -0.314,
+          -1.571
+        ]
+      }
+    }
+  },
+  "profile_variants": {
+    "multi_xarm7_with_leap": [
+      {
+        "id": "recovered_legacy_leap_zminus30_v1",
+        "provenance": "Fixed hand-eye calibration from task51 episode_000000: fit40 frames, validate648 held-out frames; rounded base mounting independently validated on all520 frames of episode_000047_1. Not an upstream official profile.",
+        "profile": {
+          "cam_wrist_left": {
+            "parent_link": "link7",
+            "offset_xyz": [
+              0.05,
+              0.04,
+              -0.03
+            ],
+            "offset_rpy": [
+              -0.1571,
+              0.314,
+              -1.571
+            ]
+          },
+          "cam_wrist_right": {
+            "parent_link": "multi_link7",
+            "offset_xyz": [
+              0.05,
+              -0.04,
+              -0.03
+            ],
+            "offset_rpy": [
+              -0.1571,
+              -0.314,
+              -1.571
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

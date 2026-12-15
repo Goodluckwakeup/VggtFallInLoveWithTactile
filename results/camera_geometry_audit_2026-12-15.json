@@ -1,0 +1,1228 @@
+{
+  "date": "2026-12-15",
+  "scope": "One selected episode per 26 tasks; initial and frame100 pose diagnostics plus five sampled moving frames, not exhaustive trajectory validation",
+  "geometry": [
+    {
+      "task": "03_wine_glass_plate_balance",
+      "robot": "multi_xarm7_with_ability",
+      "path": "multi_xarm7_with_ability/03_wine_glass_plate_balance/episode_000020.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 3.6980953714224607e-07,
+          "translation_difference_m": 2.9252148639948564e-07,
+          "rotation_difference_deg": 3.0246045892146086e-05
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.03173029049562148,
+          "translation_difference_m": 0.017312403960423023,
+          "rotation_difference_deg": 1.9478916160788955
+        }
+      ]
+    },
+    {
+      "task": "06_fruit_bowl_loading",
+      "robot": "multi_ur5_rh56dfx_with_flange",
+      "path": "multi_ur5_rh56dfx_with_flange/06_fruit_bowl_loading/episode_000000.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 0.32680555996134497,
+          "translation_difference_m": 0.2936391813446955,
+          "rotation_difference_deg": 19.790717331506784
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.36684769534512784,
+          "translation_difference_m": 0.2490153293929013,
+          "rotation_difference_deg": 23.86876290953677
+        }
+      ]
+    },
+    {
+      "task": "07_citrus_plate_loading",
+      "robot": "multi_ur5_rh5dg2_with_flange",
+      "path": "multi_ur5_rh5dg2_with_flange/07_citrus_plate_loading/episode_000043.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 8.090374841174253e-07,
+          "translation_difference_m": 9.674490939277528e-07,
+          "rotation_difference_deg": 4.2551138982973906e-05
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.008188502104008413,
+          "translation_difference_m": 0.0037866495110672927,
+          "rotation_difference_deg": 0.5896198946108211
+        }
+      ]
+    },
+    {
+      "task": "08_frypan_stand_pour",
+      "robot": "multi_ur5_schunk_hand_with_flange",
+      "path": "multi_ur5_schunk_hand_with_flange/08_frypan_stand_pour/episode_000007.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 7.288710452413305e-07,
+          "translation_difference_m": 6.509243321161789e-07,
+          "rotation_difference_deg": 4.191729143028033e-05
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.007345013805948568,
+          "translation_difference_m": 0.0062803129405166426,
+          "rotation_difference_deg": 0.616204908388548
+        }
+      ]
+    },
+    {
+      "task": "09_cleaner_moisturizer_box_loading",
+      "robot": "multi_xarm7_with_leap",
+      "path": "multi_xarm7_with_leap/09_cleaner_moisturizer_box_loading/episode_000035_1.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 4.2009402455994715e-07,
+          "translation_difference_m": 3.715565394461026e-07,
+          "rotation_difference_deg": 2.6162958644336488e-05
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.014632868190118213,
+          "translation_difference_m": 0.007402849543325379,
+          "rotation_difference_deg": 0.8498501302580143
+        }
+      ]
+    },
+    {
+      "task": "12_screwdriver_box_and_hammer",
+      "robot": "multi_ur5_rh56dfx_with_flange",
+      "path": "multi_ur5_rh56dfx_with_flange/12_screwdriver_box_and_hammer/episode_000036.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 5.567323465571761e-07,
+          "translation_difference_m": 6.789909445118608e-07,
+          "rotation_difference_deg": 1.5978239312479008e-05
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.03055056323880881,
+          "translation_difference_m": 0.008356634871632986,
+          "rotation_difference_deg": 1.8376653792534463
+        }
+      ]
+    },
+    {
+      "task": "21_condiment_box_loading",
+      "robot": "multi_ur5_wuji_with_flange",
+      "path": "multi_ur5_wuji_with_flange/21_condiment_box_loading/episode_000016_1.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 6.787211963010797e-07,
+          "translation_difference_m": 7.550301633393435e-07,
+          "rotation_difference_deg": 3.9566174497119106e-05
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.038589361200358885,
+          "translation_difference_m": 0.021103712619139434,
+          "rotation_difference_deg": 2.7403728782775487
+        }
+      ]
+    },
+    {
+      "task": "22_tool_box_loading",
+      "robot": "multi_panda_with_orca",
+      "path": "multi_panda_with_orca/22_tool_box_loading/episode_000011.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 7.156503553096272e-07,
+          "translation_difference_m": 8.062434179380198e-07,
+          "rotation_difference_deg": 4.536236877674141e-05
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.04549471315668356,
+          "translation_difference_m": 0.03246685204024619,
+          "rotation_difference_deg": 3.1747014114591097
+        }
+      ]
+    },
+    {
+      "task": "24_stationery_category_sorting",
+      "robot": "multi_rm_65_with_revo2",
+      "path": "multi_rm_65_with_revo2/24_stationery_category_sorting/episode_000043.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 8.464197145119368e-07,
+          "translation_difference_m": 6.59450238481033e-07,
+          "rotation_difference_deg": 5.5801912652807836e-05
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.0026756671580038804,
+          "translation_difference_m": 0.0022245879037890636,
+          "rotation_difference_deg": 0.22078687961217505
+        }
+      ]
+    },
+    {
+      "task": "26_canned_food_tray_line_arrangement",
+      "robot": "multi_iiwa7_with_sharpa",
+      "path": "multi_iiwa7_with_sharpa/26_canned_food_tray_line_arrangement/episode_000026_1.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 4.145684641132519e-07,
+          "translation_difference_m": 6.028219756274948e-07,
+          "rotation_difference_deg": 1.6642873965282198e-05
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.026134488704942303,
+          "translation_difference_m": 0.01151269524591363,
+          "rotation_difference_deg": 1.7182752307843696
+        }
+      ]
+    },
+    {
+      "task": "27_ball_box_loading",
+      "robot": "multi_ur5_wuji_with_flange",
+      "path": "multi_ur5_wuji_with_flange/27_ball_box_loading/episode_000018.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 6.896758356633725e-07,
+          "translation_difference_m": 6.633348325058244e-07,
+          "rotation_difference_deg": 3.977234042454453e-05
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.015480461128503925,
+          "translation_difference_m": 0.009777341324485836,
+          "rotation_difference_deg": 1.217989709050389
+        }
+      ]
+    },
+    {
+      "task": "32_baking_tray_prep_with_tools",
+      "robot": "multi_iiwa7_with_sharpa",
+      "path": "multi_iiwa7_with_sharpa/32_baking_tray_prep_with_tools/episode_000042.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 2.999098903666564e-07,
+          "translation_difference_m": 4.5364317855113487e-07,
+          "rotation_difference_deg": 1.4451031239702868e-05
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.010848607230460185,
+          "translation_difference_m": 0.0036233304436163955,
+          "rotation_difference_deg": 0.7262970798137747
+        }
+      ]
+    },
+    {
+      "task": "34_fridge_wine_interhand_pour",
+      "robot": "multi_ur5_rh5dg2_with_flange",
+      "path": "multi_ur5_rh5dg2_with_flange/34_fridge_wine_interhand_pour/episode_000036_1.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 6.587550787640062e-07,
+          "translation_difference_m": 6.483626713561179e-07,
+          "rotation_difference_deg": 3.7443082242245485e-05
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.013518850131713084,
+          "translation_difference_m": 0.006629071000030106,
+          "rotation_difference_deg": 0.7765397918690048
+        }
+      ]
+    },
+    {
+      "task": "42_trash_disposal",
+      "robot": "multi_ur5_rh56dfx_with_flange",
+      "path": "multi_ur5_rh56dfx_with_flange/42_trash_disposal/episode_000033_1.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 7.333090651928664e-07,
+          "translation_difference_m": 7.662420246140315e-07,
+          "rotation_difference_deg": 4.26456672908443e-05
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.06367177588717465,
+          "translation_difference_m": 0.033403055190552526,
+          "rotation_difference_deg": 3.800373382821661
+        }
+      ]
+    },
+    {
+      "task": "43_fridge_fruit_shelf_sorting",
+      "robot": "multi_ur5_shadow_hand_with_flange",
+      "path": "multi_ur5_shadow_hand_with_flange/43_fridge_fruit_shelf_sorting/episode_000021.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 7.286544545515028e-07,
+          "translation_difference_m": 9.888261604279774e-07,
+          "rotation_difference_deg": 3.567120785047957e-05
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.01485977194918181,
+          "translation_difference_m": 0.006073595940516122,
+          "rotation_difference_deg": 1.120966824839494
+        }
+      ]
+    },
+    {
+      "task": "44_microwave_bowl_loading",
+      "robot": "multi_ur5_schunk_hand_with_flange",
+      "path": "multi_ur5_schunk_hand_with_flange/44_microwave_bowl_loading/episode_000021_1.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 6.800555161223798e-07,
+          "translation_difference_m": 5.728665631685597e-07,
+          "rotation_difference_deg": 4.1379710906427785e-05
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.017546330853000197,
+          "translation_difference_m": 0.006467710265231053,
+          "rotation_difference_deg": 1.181525547885407
+        }
+      ]
+    },
+    {
+      "task": "51_toilet_lid_cleaner_pour",
+      "robot": "multi_xarm7_with_leap",
+      "path": "multi_xarm7_with_leap/51_toilet_lid_cleaner_pour/episode_000000.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 0.3195020876959658,
+          "translation_difference_m": 0.2211008614505539,
+          "rotation_difference_deg": 18.583837524127954
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.3542942402923609,
+          "translation_difference_m": 0.2468375123154246,
+          "rotation_difference_deg": 20.44156066275397
+        }
+      ]
+    },
+    {
+      "task": "60_breadbasket_fast_food_loading",
+      "robot": "multi_ur5_rh5dg2_with_flange",
+      "path": "multi_ur5_rh5dg2_with_flange/60_breadbasket_fast_food_loading/episode_000015.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 9.396881464063256e-07,
+          "translation_difference_m": 8.109069024329828e-07,
+          "rotation_difference_deg": 5.2868549702719395e-05
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.02848861616232662,
+          "translation_difference_m": 0.009882817949234337,
+          "rotation_difference_deg": 1.7691621236898354
+        }
+      ]
+    },
+    {
+      "task": "61_medicine_shoebox_pack",
+      "robot": "multi_panda_with_orca",
+      "path": "multi_panda_with_orca/61_medicine_shoebox_pack/episode_000000.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 0.04662433456263127,
+          "translation_difference_m": 0.04151860009791598,
+          "rotation_difference_deg": 2.675832361142888
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.04698627676692235,
+          "translation_difference_m": 0.0633767703879564,
+          "rotation_difference_deg": 1.686966745644777
+        }
+      ]
+    },
+    {
+      "task": "62_shoebox_accessory_pack",
+      "robot": "multi_xarm7_with_leap",
+      "path": "multi_xarm7_with_leap/62_shoebox_accessory_pack/episode_000000.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 0.319994204278258,
+          "translation_difference_m": 0.22293058663709317,
+          "rotation_difference_deg": 18.636157602310686
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.3862540726734619,
+          "translation_difference_m": 0.20241713487383062,
+          "rotation_difference_deg": 22.51926652034571
+        }
+      ]
+    },
+    {
+      "task": "64_sports_ball_cup_sort",
+      "robot": "multi_panda_with_allegro",
+      "path": "multi_panda_with_allegro/64_sports_ball_cup_sort/episode_000009.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 7.215214709033191e-07,
+          "translation_difference_m": 8.432704540495146e-07,
+          "rotation_difference_deg": 3.5592787961652355e-05
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.024223773041035172,
+          "translation_difference_m": 0.023820763762180543,
+          "rotation_difference_deg": 1.7832398097437168
+        }
+      ]
+    },
+    {
+      "task": "67_faucet_cup_water_fill",
+      "robot": "multi_rm_65_with_revo2",
+      "path": "multi_rm_65_with_revo2/67_faucet_cup_water_fill/episode_000018.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 9.90423506930238e-07,
+          "translation_difference_m": 7.055899373665189e-07,
+          "rotation_difference_deg": 5.837082983434718e-05
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.008460256597376772,
+          "translation_difference_m": 0.0050659606447039365,
+          "rotation_difference_deg": 0.5250131731809623
+        }
+      ]
+    },
+    {
+      "task": "73_jigsaw_puzzle_assembly",
+      "robot": "multi_iiwa7_with_sharpa",
+      "path": "multi_iiwa7_with_sharpa/73_jigsaw_puzzle_assembly/episode_000044.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 7.677586905396883e-07,
+          "translation_difference_m": 5.702168404404043e-07,
+          "rotation_difference_deg": 4.529728411407204e-05
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.022866552371679248,
+          "translation_difference_m": 0.012880397108357686,
+          "rotation_difference_deg": 1.4193344607953617
+        }
+      ]
+    },
+    {
+      "task": "76_soup_serving",
+      "robot": "multi_ur5_shadow_hand_with_flange",
+      "path": "multi_ur5_shadow_hand_with_flange/76_soup_serving/episode_000045_1.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 1.1783906099023956e-06,
+          "translation_difference_m": 1.054844488630075e-06,
+          "rotation_difference_deg": 6.801163060263505e-05
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.013095372624418067,
+          "translation_difference_m": 0.013127832950318052,
+          "rotation_difference_deg": 0.6923437563372447
+        }
+      ]
+    },
+    {
+      "task": "79_bimanual_piano_melody",
+      "robot": "multi_xarm7_with_ability",
+      "path": "multi_xarm7_with_ability/79_bimanual_piano_melody/episode_000015_1.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 3.933541956532838e-07,
+          "translation_difference_m": 2.4465727104131077e-07,
+          "rotation_difference_deg": 2.4758519512886143e-05
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.004813734778936346,
+          "translation_difference_m": 0.003963074994657011,
+          "rotation_difference_deg": 0.3429975442485419
+        }
+      ]
+    },
+    {
+      "task": "80_gaming_desk_setup",
+      "robot": "multi_jaka_zu7_dexhand021_with_flange",
+      "path": "multi_jaka_zu7_dexhand021_with_flange/80_gaming_desk_setup/episode_000042_1.hdf5",
+      "checks": [
+        {
+          "frame": 0,
+          "max_matrix_abs_error": 6.109229624406964e-07,
+          "translation_difference_m": 7.574829264052197e-07,
+          "rotation_difference_deg": 2.4333478565238763e-05
+        },
+        {
+          "frame": 100,
+          "max_matrix_abs_error": 0.008863205910864924,
+          "translation_difference_m": 0.0036771130171251265,
+          "rotation_difference_deg": 0.5490462895281877
+        }
+      ]
+    }
+  ],
+  "time_alignment": [
+    {
+      "task": "03_wine_glass_plate_balance",
+      "robot": "multi_xarm7_with_ability",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          5.871568677651151e-07,
+          8.396184014713981e-07,
+          4.556485927453835e-07,
+          1.2634406366118789e-06,
+          8.583447905219366e-07
+        ],
+        "0": [
+          0.045197502562692005,
+          0.009333337519092766,
+          0.03173029049562148,
+          0.014682369054032751,
+          0.012673647254880849
+        ]
+      }
+    },
+    {
+      "task": "06_fruit_bowl_loading",
+      "robot": "multi_ur5_rh56dfx_with_flange",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          0.3459269524001034,
+          0.34374913359307857,
+          0.3847679388510796,
+          0.37020533912870873,
+          0.44425709484373366
+        ],
+        "0": [
+          0.35230548974229664,
+          0.35198369150828446,
+          0.36684769534512784,
+          0.39407770058029645,
+          0.4446033294336994
+        ]
+      }
+    },
+    {
+      "task": "07_citrus_plate_loading",
+      "robot": "multi_ur5_rh5dg2_with_flange",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          8.04727756764656e-07,
+          8.93170667759513e-07,
+          1.0360956411437083e-06,
+          9.428022972324257e-07,
+          1.1988037451060585e-06
+        ],
+        "0": [
+          0.014677533464732356,
+          0.010062449586428504,
+          0.008188502104008413,
+          0.012506794684815248,
+          0.005983484311592957
+        ]
+      }
+    },
+    {
+      "task": "08_frypan_stand_pour",
+      "robot": "multi_ur5_schunk_hand_with_flange",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          9.662844960289796e-07,
+          3.359953852921649e-07,
+          6.699747568950087e-07,
+          8.764265761879164e-07,
+          1.2066081129455397e-06
+        ],
+        "0": [
+          0.022086051224672276,
+          0.01354274269443747,
+          0.007345013805948568,
+          0.0021350475317710726,
+          0.005824318814107887
+        ]
+      }
+    },
+    {
+      "task": "09_cleaner_moisturizer_box_loading",
+      "robot": "multi_xarm7_with_leap",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          8.58438421791341e-07,
+          8.51947345455184e-07,
+          1.3827946140354541e-06,
+          1.1828732053784097e-06,
+          7.729330250838551e-07
+        ],
+        "0": [
+          0.07051135459148011,
+          0.01581321255253515,
+          0.014632868190118213,
+          0.005288058223308051,
+          0.04567010477417305
+        ]
+      }
+    },
+    {
+      "task": "12_screwdriver_box_and_hammer",
+      "robot": "multi_ur5_rh56dfx_with_flange",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          3.5574235082713734e-07,
+          7.353718884939298e-07,
+          1.016485536235734e-06,
+          8.252390651664054e-07,
+          5.025539409619917e-07
+        ],
+        "0": [
+          0.031125699527427914,
+          0.01256427853434175,
+          0.03055056323880881,
+          0.001010851619589262,
+          0.010121526174483725
+        ]
+      }
+    },
+    {
+      "task": "21_condiment_box_loading",
+      "robot": "multi_ur5_wuji_with_flange",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          3.5052275215718964e-07,
+          9.158855282225681e-07,
+          7.979591791912322e-07,
+          7.002255428822934e-07,
+          3.561205510066445e-07
+        ],
+        "0": [
+          0.02547769299760444,
+          0.011597072872640817,
+          0.038589361200358885,
+          0.020406754514794456,
+          0.01107435633200371
+        ]
+      }
+    },
+    {
+      "task": "22_tool_box_loading",
+      "robot": "multi_panda_with_orca",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          1.6023060377956533e-06,
+          1.0324232796316002e-06,
+          7.446982414061054e-07,
+          6.466583863384834e-07,
+          1.0561457827185095e-06
+        ],
+        "0": [
+          0.0769706997900112,
+          0.016448948314090217,
+          0.04549471315668356,
+          0.020284853040576395,
+          0.033582802837185205
+        ]
+      }
+    },
+    {
+      "task": "24_stationery_category_sorting",
+      "robot": "multi_rm_65_with_revo2",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          1.1059002521796035e-06,
+          1.955422250496386e-06,
+          8.321190262255973e-07,
+          1.2967998050533724e-06,
+          1.060487726894238e-06
+        ],
+        "0": [
+          0.07028033695567609,
+          0.01566277536517946,
+          0.0026756671580038804,
+          0.010500648059835936,
+          0.014349126211082475
+        ]
+      }
+    },
+    {
+      "task": "26_canned_food_tray_line_arrangement",
+      "robot": "multi_iiwa7_with_sharpa",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          6.254677986095025e-07,
+          4.4967531258668925e-07,
+          8.120761566532408e-07,
+          4.976917028498562e-07,
+          7.674107957988952e-07
+        ],
+        "0": [
+          0.02179945451408615,
+          0.01665940563850619,
+          0.026134488704942303,
+          0.009437771780849757,
+          0.010498081221373898
+        ]
+      }
+    },
+    {
+      "task": "27_ball_box_loading",
+      "robot": "multi_ur5_wuji_with_flange",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          1.0506913983351213e-06,
+          5.963175382216884e-07,
+          6.401163443192637e-07,
+          7.671061492131592e-07,
+          6.279222315597882e-07
+        ],
+        "0": [
+          0.010176669238518996,
+          0.010855554402476035,
+          0.015480461128503925,
+          0.006423824248201589,
+          0.0022849564089547636
+        ]
+      }
+    },
+    {
+      "task": "32_baking_tray_prep_with_tools",
+      "robot": "multi_iiwa7_with_sharpa",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          5.883614251356306e-07,
+          5.585539668562234e-07,
+          6.495252128393113e-07,
+          6.007031669724716e-07,
+          1.186753739793045e-06
+        ],
+        "0": [
+          0.026494508318643473,
+          0.03829820921818977,
+          0.010848607230460185,
+          0.00916647087340236,
+          0.02119126670453033
+        ]
+      }
+    },
+    {
+      "task": "34_fridge_wine_interhand_pour",
+      "robot": "multi_ur5_rh5dg2_with_flange",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          1.0051284998202625e-06,
+          9.830861615878206e-07,
+          8.175945667709961e-07,
+          1.1701628594706914e-06,
+          6.234992311893173e-07
+        ],
+        "0": [
+          0.10485549381566198,
+          0.019681437971241555,
+          0.013518850131713084,
+          0.05166176498952446,
+          0.059987006453088326
+        ]
+      }
+    },
+    {
+      "task": "42_trash_disposal",
+      "robot": "multi_ur5_rh56dfx_with_flange",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          3.7300227855550927e-07,
+          7.25538652008445e-07,
+          5.847638834266533e-07,
+          1.1271463645212698e-06,
+          5.542114638878992e-07
+        ],
+        "0": [
+          0.0625594753735335,
+          0.041705387306537375,
+          0.06367177588717465,
+          0.028381565264405384,
+          0.03169192479443304
+        ]
+      }
+    },
+    {
+      "task": "43_fridge_fruit_shelf_sorting",
+      "robot": "multi_ur5_shadow_hand_with_flange",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          1.106878586851559e-06,
+          1.380237240028448e-06,
+          6.630371004040514e-07,
+          1.1212510771935191e-06,
+          9.518293280219581e-07
+        ],
+        "0": [
+          0.09693802469471312,
+          0.052626752837349314,
+          0.01485977194918181,
+          0.004109561564657083,
+          0.022523687742634815
+        ]
+      }
+    },
+    {
+      "task": "44_microwave_bowl_loading",
+      "robot": "multi_ur5_schunk_hand_with_flange",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          1.3936032100952955e-06,
+          1.8133694211219797e-06,
+          1.4158620253723608e-06,
+          1.2660431967237429e-06,
+          7.994639766306655e-07
+        ],
+        "0": [
+          0.08803405951719594,
+          0.009936951513964676,
+          0.017546330853000197,
+          0.0247942230635062,
+          0.01270516117082919
+        ]
+      }
+    },
+    {
+      "task": "51_toilet_lid_cleaner_pour",
+      "robot": "multi_xarm7_with_leap",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          0.28980443378997944,
+          0.30780978714754614,
+          0.34624663254085886,
+          0.3672714108887736,
+          0.3850380394404664
+        ],
+        "0": [
+          0.29948186470372606,
+          0.3043521702148343,
+          0.3542942402923609,
+          0.37655337106646075,
+          0.38010837379090817
+        ]
+      }
+    },
+    {
+      "task": "60_breadbasket_fast_food_loading",
+      "robot": "multi_ur5_rh5dg2_with_flange",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          8.479537330630116e-07,
+          1.2440307030903153e-06,
+          1.140401414113923e-06,
+          5.40939646215266e-07,
+          4.532321099676162e-07
+        ],
+        "0": [
+          0.039062105960528726,
+          0.016930377069291402,
+          0.02848861616232662,
+          0.03110162929395873,
+          0.020318089241834286
+        ]
+      }
+    },
+    {
+      "task": "61_medicine_shoebox_pack",
+      "robot": "multi_panda_with_orca",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          0.05452250508276641,
+          0.06218731653404021,
+          0.047738381956860754,
+          0.06797857627335714,
+          0.15640452126073173
+        ],
+        "0": [
+          0.0908566184058036,
+          0.05292510372569889,
+          0.04698627676692235,
+          0.07162393372451706,
+          0.1686439024410317
+        ]
+      }
+    },
+    {
+      "task": "62_shoebox_accessory_pack",
+      "robot": "multi_xarm7_with_leap",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          0.3325040949995079,
+          0.34994565609798234,
+          0.39282959008533114,
+          0.3923116952550966,
+          0.3961773939110156
+        ],
+        "0": [
+          0.2793664922787482,
+          0.3493884854040993,
+          0.3862540726734619,
+          0.3937259514315127,
+          0.3974169986882274
+        ]
+      }
+    },
+    {
+      "task": "64_sports_ball_cup_sort",
+      "robot": "multi_panda_with_allegro",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          4.521908424370835e-07,
+          6.772559216772223e-07,
+          1.1568577942266955e-06,
+          9.079833146741212e-07,
+          8.210305049716204e-07
+        ],
+        "0": [
+          0.09548083738543434,
+          0.019758585444324336,
+          0.024223773041035172,
+          0.006657742218840718,
+          0.0021633267572343517
+        ]
+      }
+    },
+    {
+      "task": "67_faucet_cup_water_fill",
+      "robot": "multi_rm_65_with_revo2",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          1.0565383801730555e-06,
+          8.251019382177205e-07,
+          7.030648726709388e-07,
+          7.118427485797163e-07,
+          1.1474952089085555e-06
+        ],
+        "0": [
+          0.04531625298511832,
+          0.012276377941427857,
+          0.008460256597376772,
+          0.007596293008650473,
+          0.0033865690657622766
+        ]
+      }
+    },
+    {
+      "task": "73_jigsaw_puzzle_assembly",
+      "robot": "multi_iiwa7_with_sharpa",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          6.901064294233478e-07,
+          2.9317591766601925e-07,
+          4.449959645907997e-07,
+          1.4736248753893788e-06,
+          4.133230764088308e-07
+        ],
+        "0": [
+          0.024675488504249166,
+          0.023996850780945392,
+          0.022866552371679248,
+          0.008209806265320918,
+          0.010443832632921268
+        ]
+      }
+    },
+    {
+      "task": "76_soup_serving",
+      "robot": "multi_ur5_shadow_hand_with_flange",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          1.1186261714805912e-06,
+          6.63665594563545e-07,
+          1.0707803682619144e-06,
+          1.551039476022087e-06,
+          6.932027634132254e-07
+        ],
+        "0": [
+          0.07706906836037797,
+          0.04880667996708088,
+          0.013095372624418067,
+          0.03263379100448893,
+          0.026144741031109642
+        ]
+      }
+    },
+    {
+      "task": "79_bimanual_piano_melody",
+      "robot": "multi_xarm7_with_ability",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          2.2289889648036652e-06,
+          8.30570085985638e-07,
+          6.210532963457638e-07,
+          3.618746506313733e-07,
+          1.1970896266332454e-06
+        ],
+        "0": [
+          0.0297514943426474,
+          0.035565113807160424,
+          0.004813734778936346,
+          0.004703499454063911,
+          0.007327756825028009
+        ]
+      }
+    },
+    {
+      "task": "80_gaming_desk_setup",
+      "robot": "multi_jaka_zu7_dexhand021_with_flange",
+      "frames": [
+        10,
+        30,
+        100,
+        150,
+        250
+      ],
+      "matrix_errors_by_qpos_offset": {
+        "-1": [
+          3.7271887542988935e-07,
+          9.40880385713605e-07,
+          7.767438433003981e-07,
+          5.992355172068642e-07,
+          9.93323506004451e-07
+        ],
+        "0": [
+          0.020403191535721406,
+          0.007661489615261141,
+          0.008863205910864924,
+          0.029639675838984192,
+          0.006309895387725528
+        ]
+      }
+    }
+  ],
+  "findings": {
+    "initial_fail_tasks": [
+      "06",
+      "51",
+      "61",
+      "62"
+    ],
+    "qpos_previous_frame_resolves_sampled_wrist_consistency_for_tasks": 22,
+    "remaining_fail_tasks": [
+      "06",
+      "51",
+      "61",
+      "62"
+    ],
+    "root_cause_of_four_tasks": "not established; replacement episode_000000 also fails",
+    "training_pathway_status": "blocked at geometry preprocessing; full optimizer update not yet executed",
+    "full_pretrained_build": "strict CPU loading and CUDA assembly passed"
+  },
+  "forbidden_inferences": [
+    "Do not infer that SHA256-verified files have correct geometry",
+    "Do not infer full trajectories pass from initial-frame consistency",
+    "Do not interpret a homogeneous-matrix max error as metres",
+    "Do not globally shift action/tactile labels from camera-only evidence"
+  ]
+}

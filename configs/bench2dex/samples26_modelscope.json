@@ -1,0 +1,193 @@
+{
+  "repository": "Bench2Dex/teleopdata",
+  "source": "ModelScope",
+  "revision": "master",
+  "proxy": false,
+  "expected_files": 26,
+  "expected_tasks": 26,
+  "selection": "One replay per task for pathway debugging; episode_000000 replacements for four failed camera/FK consistency checks; not a train/validation split",
+  "files": [
+    {
+      "robot": "multi_xarm7_with_ability",
+      "path": "dataset/03_wine_glass_plate_balance/replay-generalization/episode_000020.hdf5",
+      "size": 130132925,
+      "sha256": "102541eb8fae6b0fa7c660db45d52dd7c4cc77941bcd465a3bed3627779d5de8",
+      "local_path": "multi_xarm7_with_ability/03_wine_glass_plate_balance/episode_000020.hdf5"
+    },
+    {
+      "robot": "multi_ur5_rh56dfx_with_flange",
+      "path": "dataset/06_fruit_bowl_loading/replay-generalization/episode_000000.hdf5",
+      "size": 155352195,
+      "sha256": "13fedcb6ffd9ca7715183d31a0c82578f21aa2a064777cf901e65356e3e638e2",
+      "local_path": "multi_ur5_rh56dfx_with_flange/06_fruit_bowl_loading/episode_000000.hdf5"
+    },
+    {
+      "robot": "multi_ur5_rh5dg2_with_flange",
+      "path": "dataset/07_citrus_plate_loading/replay-generalization/episode_000043.hdf5",
+      "size": 74582959,
+      "sha256": "96232bda44a9eaa28fcc02b4dcd65a21316130ba6f070f52ef090b79b09ade82",
+      "local_path": "multi_ur5_rh5dg2_with_flange/07_citrus_plate_loading/episode_000043.hdf5"
+    },
+    {
+      "robot": "multi_ur5_schunk_hand_with_flange",
+      "path": "dataset/08_frypan_stand_pour/replay-generalization/episode_000007.hdf5",
+      "size": 99959110,
+      "sha256": "144e3c9eaa0c020c660558d6b57e0bb3cab4ba97e07d07470bf69a5cd61c678c",
+      "local_path": "multi_ur5_schunk_hand_with_flange/08_frypan_stand_pour/episode_000007.hdf5"
+    },
+    {
+      "robot": "multi_xarm7_with_leap",
+      "path": "dataset/09_cleaner_moisturizer_box_loading/replay-generalization/episode_000035_1.hdf5",
+      "size": 64268568,
+      "sha256": "5d624af60dfafdba2a107f65df16073381d2afd8454b8a28a93321e206b305c4",
+      "local_path": "multi_xarm7_with_leap/09_cleaner_moisturizer_box_loading/episode_000035_1.hdf5"
+    },
+    {
+      "path": "dataset/12_screwdriver_box_and_hammer/replay-generalization/episode_000036.hdf5",
+      "size": 96461487,
+      "sha256": "803bbe45e4899cd02c7e519fce5429609467659592110159d7219e5cfd5a2eb3",
+      "robot": "multi_ur5_rh56dfx_with_flange",
+      "local_path": "multi_ur5_rh56dfx_with_flange/12_screwdriver_box_and_hammer/episode_000036.hdf5"
+    },
+    {
+      "robot": "multi_ur5_wuji_with_flange",
+      "path": "dataset/21_condiment_box_loading/replay-generalization/episode_000016_1.hdf5",
+      "size": 101591864,
+      "sha256": "6993ececaadaba8104909dd1d16b5ca628ae03cfd0582dd47910f79994a2b0bb",
+      "local_path": "multi_ur5_wuji_with_flange/21_condiment_box_loading/episode_000016_1.hdf5"
+    },
+    {
+      "robot": "multi_panda_with_orca",
+      "path": "dataset/22_tool_box_loading/replay-generalization/episode_000011.hdf5",
+      "size": 65377046,
+      "sha256": "6bed42a44b132921a2b911e22e44e087e77a1afbc51d36b259ad07fdafa90c08",
+      "local_path": "multi_panda_with_orca/22_tool_box_loading/episode_000011.hdf5"
+    },
+    {
+      "robot": "multi_rm_65_with_revo2",
+      "path": "dataset/24_stationery_category_sorting/replay-generalization/episode_000043.hdf5",
+      "size": 136313704,
+      "sha256": "464a22b5431ccfb90c068e6e9b23fc9e9b7d9bf26bd546a98c328a33c9548b59",
+      "local_path": "multi_rm_65_with_revo2/24_stationery_category_sorting/episode_000043.hdf5"
+    },
+    {
+      "path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000026_1.hdf5",
+      "size": 138407053,
+      "sha256": "53d6e0ca7d524bb3e4f1bfd527b233b1638d024682469476fb0c8db2fb374ed7",
+      "robot": "multi_iiwa7_with_sharpa",
+      "local_path": "multi_iiwa7_with_sharpa/26_canned_food_tray_line_arrangement/episode_000026_1.hdf5"
+    },
+    {
+      "path": "dataset/27_ball_box_loading/replay-generalization/episode_000018.hdf5",
+      "size": 113095084,
+      "sha256": "d5920f73ce788b82c04f03bafac0bc3b34b1ce6d002b8e7e341c63e89840cf3e",
+      "robot": "multi_ur5_wuji_with_flange",
+      "local_path": "multi_ur5_wuji_with_flange/27_ball_box_loading/episode_000018.hdf5"
+    },
+    {
+      "path": "dataset/32_baking_tray_prep_with_tools/replay-generalization/episode_000042.hdf5",
+      "size": 86604882,
+      "sha256": "280d2a932014cb58271cf6d899ad65c50b761458ae70324b1937635aefeeb9c9",
+      "robot": "multi_iiwa7_with_sharpa",
+      "local_path": "multi_iiwa7_with_sharpa/32_baking_tray_prep_with_tools/episode_000042.hdf5"
+    },
+    {
+      "path": "dataset/34_fridge_wine_interhand_pour/replay-generalization/episode_000036_1.hdf5",
+      "size": 122385169,
+      "sha256": "f38be5eb4c8ac7cf2e5c43d8653a66cd383cceb2dcc878bf4faada39bfe2d4fc",
+      "robot": "multi_ur5_rh5dg2_with_flange",
+      "local_path": "multi_ur5_rh5dg2_with_flange/34_fridge_wine_interhand_pour/episode_000036_1.hdf5"
+    },
+    {
+      "path": "dataset/42_trash_disposal/replay-generalization/episode_000033_1.hdf5",
+      "size": 88114224,
+      "sha256": "30665f085d24bce1b17637d3b80504f0820e3ef1e780cbcef254c1a9bdbb7a51",
+      "robot": "multi_ur5_rh56dfx_with_flange",
+      "local_path": "multi_ur5_rh56dfx_with_flange/42_trash_disposal/episode_000033_1.hdf5"
+    },
+    {
+      "robot": "multi_ur5_shadow_hand_with_flange",
+      "path": "dataset/43_fridge_fruit_shelf_sorting/replay-generalization/episode_000021.hdf5",
+      "size": 120243805,
+      "sha256": "60121038d8ba5d767406f183f61551c809a940ead41da6ab4822804fe7edd99b",
+      "local_path": "multi_ur5_shadow_hand_with_flange/43_fridge_fruit_shelf_sorting/episode_000021.hdf5"
+    },
+    {
+      "path": "dataset/44_microwave_bowl_loading/replay-generalization/episode_000021_1.hdf5",
+      "size": 104143583,
+      "sha256": "fcb9b2729c50603e9566e6f83f3bf49ee34d2323c1bcd2e965bddd09f59a7cfd",
+      "robot": "multi_ur5_schunk_hand_with_flange",
+      "local_path": "multi_ur5_schunk_hand_with_flange/44_microwave_bowl_loading/episode_000021_1.hdf5"
+    },
+    {
+      "path": "dataset/51_toilet_lid_cleaner_pour/replay-generalization/episode_000000.hdf5",
+      "size": 107140895,
+      "sha256": "38624554a7f727e3dc4628eacbb0c25c32887c1673a7364876df50d7a40885f3",
+      "robot": "multi_xarm7_with_leap",
+      "local_path": "multi_xarm7_with_leap/51_toilet_lid_cleaner_pour/episode_000000.hdf5"
+    },
+    {
+      "path": "dataset/60_breadbasket_fast_food_loading/replay-generalization/episode_000015.hdf5",
+      "size": 126210581,
+      "sha256": "0dc56ac305ec0e339597e70f393a1e105175ab1fb9cd1cd8456bcaf2cad9416b",
+      "robot": "multi_ur5_rh5dg2_with_flange",
+      "local_path": "multi_ur5_rh5dg2_with_flange/60_breadbasket_fast_food_loading/episode_000015.hdf5"
+    },
+    {
+      "path": "dataset/61_medicine_shoebox_pack/replay-generalization/episode_000000.hdf5",
+      "size": 126496618,
+      "sha256": "76dd8d5fecf3f6cd8005ed493a1b8c1fa2ace042dfade94d2eeb59bba528c851",
+      "robot": "multi_panda_with_orca",
+      "local_path": "multi_panda_with_orca/61_medicine_shoebox_pack/episode_000000.hdf5"
+    },
+    {
+      "path": "dataset/62_shoebox_accessory_pack/replay-generalization/episode_000000.hdf5",
+      "size": 130479985,
+      "sha256": "094660e8a6cdfbfdafa0f6e2224cbdf84a806093b493ae887f4476b387dff30d",
+      "robot": "multi_xarm7_with_leap",
+      "local_path": "multi_xarm7_with_leap/62_shoebox_accessory_pack/episode_000000.hdf5"
+    },
+    {
+      "robot": "multi_panda_with_allegro",
+      "path": "dataset/64_sports_ball_cup_sort/replay-generalization/episode_000009.hdf5",
+      "size": 74267601,
+      "sha256": "1018879d600bf37d419e47108c7428ed536da8ac2516398b51072b87a958c115",
+      "local_path": "multi_panda_with_allegro/64_sports_ball_cup_sort/episode_000009.hdf5"
+    },
+    {
+      "path": "dataset/67_faucet_cup_water_fill/replay-generalization/episode_000018.hdf5",
+      "size": 111713900,
+      "sha256": "eeb509b4a363ea87f197fa3c851e9e4eedfe8fb82ef77b6ea51ef8f4d33719fa",
+      "robot": "multi_rm_65_with_revo2",
+      "local_path": "multi_rm_65_with_revo2/67_faucet_cup_water_fill/episode_000018.hdf5"
+    },
+    {
+      "robot": "multi_iiwa7_with_sharpa",
+      "path": "dataset/73_jigsaw_puzzle_assembly/replay-generalization/episode_000044.hdf5",
+      "size": 174965401,
+      "sha256": "5486e873c16909afcbf5ef03111537e79db559efae1a28f97566deb41ce42bde",
+      "local_path": "multi_iiwa7_with_sharpa/73_jigsaw_puzzle_assembly/episode_000044.hdf5"
+    },
+    {
+      "path": "dataset/76_soup_serving/replay-generalization/episode_000045_1.hdf5",
+      "size": 98857578,
+      "sha256": "8d94331527d06a7665a8c3f98b242a0d4d2a8a346809e2a8daf50e86a9a0558f",
+      "robot": "multi_ur5_shadow_hand_with_flange",
+      "local_path": "multi_ur5_shadow_hand_with_flange/76_soup_serving/episode_000045_1.hdf5"
+    },
+    {
+      "path": "dataset/79_bimanual_piano_melody/replay-generalization/episode_000015_1.hdf5",
+      "size": 97916445,
+      "sha256": "5e26110adee7039c8cf7dd982f7cf4d3b53f04b1ba4e2cd505c8205e99ffe4a6",
+      "robot": "multi_xarm7_with_ability",
+      "local_path": "multi_xarm7_with_ability/79_bimanual_piano_melody/episode_000015_1.hdf5"
+    },
+    {
+      "robot": "multi_jaka_zu7_dexhand021_with_flange",
+      "path": "dataset/80_gaming_desk_setup/replay-generalization/episode_000042_1.hdf5",
+      "size": 62145006,
+      "sha256": "a3bb94e2e2a85b5c2d301bc5b5360179e3b029333534286cb0b726b7cdf389e0",
+      "local_path": "multi_jaka_zu7_dexhand021_with_flange/80_gaming_desk_setup/episode_000042_1.hdf5"
+    }
+  ]
+}

@@ -29,6 +29,9 @@ def main():
     registry=json.loads(a.registry.read_text());dimensions={k:v['action_dim'] for k,v in registry['robots'].items()}
     reg_hash=hashlib.sha256(a.registry.read_bytes()).hexdigest()
     train=MultiTaskBench2Dex(a.manifest,a.registry,a.assets,'train');val=MultiTaskBench2Dex(a.manifest,a.registry,a.assets,'val')
+    if train.manifest.get('purpose')=='pathway_smoke_only_no_validation_split':
+        raise ValueError('Smoke-only single-episode data has no held-out split; use scripts/smoke_pathway26.py')
+    if not len(train) or not len(val):raise ValueError('Training and held-out validation sets must both be nonempty')
     if train.manifest['registry_sha256']!=reg_hash:raise ValueError('registry differs from preprocessing')
     if train.manifest['task_count']!=26 or train.manifest['robot_count']!=12:raise ValueError('full training requires all 26 tasks and 12 robots')
     # CPU 检查每个 task/robot 的真实输入；缺少任何模态直接报错。

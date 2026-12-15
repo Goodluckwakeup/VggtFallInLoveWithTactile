@@ -28,15 +28,20 @@ def main():
     root.mkdir(parents=True, exist_ok=True)
     manifest = json.loads(a.manifest.read_text())
     rows = manifest['files']
-    if len(rows) != 12 or len({r['robot'] for r in rows}) != 12:
-        raise ValueError('Exactly twelve distinct embodiments required')
-    need = sum(r['size'] for r in rows if not (root/r['robot']/Path(r['path']).name).exists())
+    expected_files = manifest.get('expected_files', 12)
+    if len(rows) != expected_files or len({r['robot'] for r in rows}) != 12:
+        raise ValueError('Expected sample count and twelve distinct embodiments required')
+    def target(row):
+        path = (root/row.get('local_path', str(Path(row['robot'])/Path(row['path']).name))).resolve()
+        if not path.is_relative_to(root): raise ValueError('Sample path escapes root')
+        return path
+    need = sum(r['size'] for r in rows if not target(r).exists())
     if shutil.disk_usage(root).free < need + 1024**3:
         raise RuntimeError('Insufficient space including 1 GiB reserve')
 
     def download(row):
-        dest = root/row['robot']/Path(row['path']).name
-        dest.parent.mkdir(exist_ok=True)
+        dest = target(row)
+        dest.parent.mkdir(parents=True, exist_ok=True)
         url = 'https://modelscope.cn/api/v1/datasets/Bench2Dex/teleopdata/repo?' + urlencode(
             dict(Source='SDK', Revision=manifest['revision'], FilePath=row['path']))
         if not dest.exists():
@@ -78,7 +83,7 @@ def main():
         for result in pool.map(download, rows):
             report['files'].append(result)
             (root/'report.json').write_text(json.dumps(report,indent=2)+'\n')
-    print('Completed 12/12; no training executed.',flush=True)
+    print(f'Completed {len(rows)}/{expected_files}; no training executed.',flush=True)
 
 
 if __name__ == '__main__':
