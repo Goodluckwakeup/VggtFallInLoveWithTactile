@@ -9,7 +9,7 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('command',choices=['bootstrap','prepare','check','stage1','stage2'])
  p.add_argument('--dataset',type=Path,help='Bench2Dex directory containing teleopdata and download_manifest.json')
- p.add_argument('--microbatch',type=int,default=32,help='User-selected H200 microbatch; effective batch is 128')
+ p.add_argument('--microbatch',type=int,default=128,help='User-selected H200 microbatch; effective batch is 128')
  a=p.parse_args();python=ROOT/'.venv/bin/python';cfg=ROOT/'configs/training/server.local.yaml'
  if a.command=='bootstrap':
   if not a.dataset:p.error('--dataset is required')

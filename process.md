@@ -307,3 +307,5 @@ RH5DG2→LingBot canonical-right 的坐标适配由本项目构建，包括左�
 用户最新指定batch_size=12，按microbatch=12、effective batch=12、梯度累积1次应用于两阶段，取代上文32×4=128。π₀.₅ base只保留一份，由12构型共享；完整工程仍需VGGT与LingBot各一套预训练权重及tokenizer。
 
 用户纠正上一条输入为batch_size=128（12漏写8），恢复此前确认的microbatch=32、effective batch=128、梯度累积4次，两阶段一致；此条取代上一条12×1设置。
+
+用户进一步明确直接单次batch128、不采用32×4：最终两阶段microbatch=128、effective batch=128、累积1次，不自动降档。该批量尚未在目标H200实测。
