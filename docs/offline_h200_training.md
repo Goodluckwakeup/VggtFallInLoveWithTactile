@@ -8,7 +8,7 @@ VGGT × Tactile × pi0.5 服务器训练包
 
 2. 用包内Python重建路径并检查环境（无需联网）：
    runtime/python311/bin/python3.11 -I scripts/portable_server.py bootstrap --dataset /实际挂载位置/Bench2Dex
-   此命令仅写入服务器本地配置和venv路径。GPU默认为单卡H200，按用户指定microbatch=12、effective batch=12、梯度累积1次，两阶段相同。
+   此命令仅写入服务器本地配置和venv路径。GPU默认为单卡H200，按用户指定microbatch=32、effective batch=128、梯度累积4次，两阶段相同。
    不进行自动档位探测。H200显存实际占用待首次运行确认；当前入口不是DDP训练。
 
 3. 完整预处理（首次需要，读取2900条replay，可能耗时较长）：
