@@ -301,3 +301,5 @@ RH5DG2→LingBot canonical-right 的坐标适配由本项目构建，包括左�
 用户随后明确选择固定microbatch=32，取消自动档位探测；两阶段effective batch=64，梯度累积2次。离线bootstrap默认写入此配置，使用configs/training/server.local.yaml训练和恢复。当前实现单GPU，未启用DDP；H200实际显存与吞吐尚待目标服务器首次运行确认。
 
 代码回归72 passed/3 skipped，另有1项离线bootstrap无效数据路径保护测试通过；本机离线check通过Python/依赖来源、补丁哈希、pip check与CUDA/BF16检查，生成的server.local.yaml已核对32×2=64。目标H200尚未实测；没有执行或宣称2900条完整预处理通过。离线操作说明见docs/offline_h200_training.md。
+
+用户随后将有效batch_size改为128：保留microbatch=32，梯度累积4次，两阶段一致；此最新设置取代上文64/2。portable_server.py bootstrap默认生成32×4=128的服务器YAML，未改变本机历史实验的默认配置和报告。

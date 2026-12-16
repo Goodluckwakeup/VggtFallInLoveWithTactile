@@ -9,7 +9,7 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('command',choices=['bootstrap','prepare','check','stage1','stage2'])
  p.add_argument('--dataset',type=Path,help='Bench2Dex directory containing teleopdata and download_manifest.json')
- p.add_argument('--microbatch',type=int,default=32,help='User-selected H200 microbatch; effective batch remains 64')
+ p.add_argument('--microbatch',type=int,default=32,help='User-selected H200 microbatch; effective batch is 128')
  a=p.parse_args();python=ROOT/'.venv/bin/python';cfg=ROOT/'configs/training/server.local.yaml'
  if a.command=='bootstrap':
   if not a.dataset:p.error('--dataset is required')
@@ -30,6 +30,7 @@ def main():
  import yaml
  if a.dataset:
   dataset=a.dataset.resolve();config=yaml.safe_load((ROOT/'configs/training/bench2dex.yaml').read_text())
+  config['full']['effective_batch']=128
   if a.microbatch<1 or config['full']['effective_batch']%a.microbatch:p.error('microbatch must divide effective_batch')
   config['full']['microbatch']=a.microbatch
   config['data']['full_manifest']='data/bench2dex_all/prepared/manifest.json'
