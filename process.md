@@ -291,3 +291,13 @@ RH5DG2→LingBot canonical-right 的坐标适配由本项目构建，包括左�
 在数据盘新venv内，Stage 1和Stage 2均通过YAML入口完成26任务/12本体各一次更新，再保存恢复优化器并追加一次更新；两阶段峰值allocated显存约11.07/16.35GiB。Stage 2恢复前先保留可训练参数FP32再加载Stage 1，避免中间BF16复制损失精度。回归72 passed/3 skipped（旧机器资产路径依赖），新增8项配置/启动测试通过；正式入口对无划分冒烟清单的拒绝检查通过。正式数据清单仍未准备，`--mode full --check`明确报告缺项；本轮没有正式长训或闭环评估。
 
 使用与重建说明：[venv与YAML训练入口](docs/venv_training.md)。证据：[环境快照](results/environment_snapshot_2026-12-15.json)、[数据盘迁移记录](results/data_disk_migration_2026-12-15.json)。venv、Python运行时、权重、数据与检查点继续由Git忽略。
+
+## 2026-12-16：移动硬盘离线H200交付准备
+
+用户指定 `/media/ws3/WD_BLACK/Bench2Dex` 为完整数据，目标为不能联网的Linux/NVIDIA H200服务器，并要求尽量利用显存。清单核对包含2,900条replay-generalization、26任务、420,730,848,376字节，全部文件存在且大小匹配；不等同完整负载哈希与整轨迹几何验证。
+
+移动硬盘为exFAT，使用tar保留Linux权限与相对链接，包含固定子模块源码、Python基础运行时、独立venv、权重、tokenizer、必要几何资产/布局及26条已验证样本。目标Linux磁盘解包后运行portable_server.py bootstrap自动重建路径并生成服务器本地YAML，不需编辑源码或联网。完整数据不重复复制；prepare命令连接原数据、执行严格几何预处理与同源分组划分，支持已通过缓存复用。完整预处理/正式长训尚未完成，失败不静默跳过。
+
+用户随后明确选择固定microbatch=32，取消自动档位探测；两阶段effective batch=64，梯度累积2次。离线bootstrap默认写入此配置，使用configs/training/server.local.yaml训练和恢复。当前实现单GPU，未启用DDP；H200实际显存与吞吐尚待目标服务器首次运行确认。
+
+代码回归72 passed/3 skipped，另有1项离线bootstrap无效数据路径保护测试通过；本机离线check通过Python/依赖来源、补丁哈希、pip check与CUDA/BF16检查，生成的server.local.yaml已核对32×2=64。目标H200尚未实测；没有执行或宣称2900条完整预处理通过。离线操作说明见docs/offline_h200_training.md。

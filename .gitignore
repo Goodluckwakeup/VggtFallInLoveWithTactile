@@ -25,3 +25,5 @@ ${data}/
 *.npy
 cleanup_*.json
 assets/
+
+/configs/training/*.local.yaml
