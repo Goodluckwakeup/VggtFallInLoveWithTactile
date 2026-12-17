@@ -315,3 +315,9 @@ RH5DG2→LingBot canonical-right 的坐标适配由本项目构建，包括左�
 移动硬盘 Bench2Dex_Training/code 提供可直接浏览的源码和服务器 YAML。安装脚本在服务器 Linux 磁盘解包后应用该目录的源码与配置，默认连接同级 Bench2Dex。两阶段使用直接 batch 128。完整预处理、H200 显存与目标机兼容性仍待目标机验证。
 
 已从 WD_BLACK 读回完整归档，大小 31684997120 字节，SHA256 为 `2997b239a8e16f40cd7172428a47d00f822567921976c8e2bfb675863fcade46`。7 个预训练文件均与清单哈希相符，归档内生效的启动脚本及服务器 YAML 与当前工程一致。小型模拟包验证了解包、复制和已有目录保护。
+
+## 2026-12-17：移动硬盘完整文件夹交付
+
+已在 Bench2Dex_Training/VggtFallInLoveWithTactile 展开完整工程，保留原归档。上传整个目录后运行 bash setup_linux.sh /实际路径/Bench2Dex。详细用法见 [上传说明](docs/upload_folder.md)。linux_files.json 记录文件摘要、权限、124 个链接和一处大小写冲突。启动脚本将可见 venv 还原为 .venv。
+
+本机 Linux 临时路径使用展开后的依赖、代码和样本，直接读取移动硬盘展开的权重。已核对 46,062 个普通文件内容，整包 SHA256 一致。链接恢复、依赖来源、pip check、CUDA/BF16 和冒烟路径检查通过。验证设备为 RTX 4090，单次 batch 128 的 H200 实训及全量预处理仍待目标机执行。
