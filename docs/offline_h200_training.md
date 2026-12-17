@@ -36,3 +36,5 @@ Stage 2 额外按 full.stage2_snapshot_interval（默认5000）保留 step_00500
 两阶段完成默认共10个checkpoint文件（不含基础权重）。编号快照包含可训练参数、优化器与恢复状态，仍依赖基础权重。
 旧服务器YAML缺少新字段时默认5000；仅调整该保留间隔不影响已有checkpoint恢复，其余训练设置仍严格匹配。
 更新离线服务器需要同步 scripts/train_bench2dex_all.py 与 src/vggt_tactile_vla/training_config.py；正在运行的进程需从checkpoint恢复后才会使用新逻辑。
+
+2026-12-17 用户确认：第一阶段 updates 改为5000，warmup仍为100；第二阶段保持30000步、warmup1000。服务器batch128/累积1、第二阶段每5000步保留快照不变。请在启动新训练前使用更新后的server.local.yaml；已有checkpoint恢复仍严格检查训练步数等设置。

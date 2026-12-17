@@ -38,7 +38,7 @@ stages:
   1:
     new_lr: 1.0e-4
     warmup_updates: 100
-    updates: 2000
+    updates: 5000
   2:
     new_lr: 5.0e-5
     warmup_updates: 1000
