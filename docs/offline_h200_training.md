@@ -30,3 +30,9 @@ VGGT × Tactile × pi0.5 服务器训练包
 
 环境边界：包来自Linux x86_64，Python3.11.15、Torch2.7.1 CUDA12.6；目标机器须提供兼容NVIDIA驱动、BF16 GPU及兼容系统动态库。
 未知服务器环境不能保证二进制直接兼容；bootstrap会先检查。
+
+检查点保留：latest.pt 每250步覆盖保存，best.pt 每100步验证且改善时覆盖保存；阶段末也执行验证与latest保存。
+Stage 2 额外按 full.stage2_snapshot_interval（默认5000）保留 step_005000.pt 至 step_030000.pt，共6份，不滚动删除。
+两阶段完成默认共10个checkpoint文件（不含基础权重）。编号快照包含可训练参数、优化器与恢复状态，仍依赖基础权重。
+旧服务器YAML缺少新字段时默认5000；仅调整该保留间隔不影响已有checkpoint恢复，其余训练设置仍严格匹配。
+更新离线服务器需要同步 scripts/train_bench2dex_all.py 与 src/vggt_tactile_vla/training_config.py；正在运行的进程需从checkpoint恢复后才会使用新逻辑。

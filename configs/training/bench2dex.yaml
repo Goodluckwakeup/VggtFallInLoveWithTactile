@@ -59,4 +59,5 @@ full:
   max_token_len: 512
   validation_interval: 100
   checkpoint_interval: 250
+  stage2_snapshot_interval: 5000  # Retain numbered Stage 2 checkpoints.
   end_lr_ratio: 0.1

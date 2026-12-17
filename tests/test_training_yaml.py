@@ -42,3 +42,28 @@ def test_launcher_bootstrap_does_not_import_torch():
     code = ("import runpy,sys;runpy.run_path(" + repr(str(ROOT / 'scripts/train.py'))
             + ");assert 'torch' not in sys.modules, 'Torch imported before runtime environment setup'")
     subprocess.run([sys.executable, '-I', '-c', code], check=True)
+
+
+def test_snapshot_policy_supports_old_yaml_and_resume(tmp_path):
+    import copy
+    from vggt_tactile_vla.training_config import resume_settings_match
+
+    path = config_file(tmp_path, lambda c: c['full'].pop('stage2_snapshot_interval'))
+    current = load_training_config(path)
+    assert current['full']['stage2_snapshot_interval'] == 5000
+    old = copy.deepcopy(current)
+    del old['full']['stage2_snapshot_interval']
+    assert resume_settings_match(old, current)
+    current['full']['stage2_snapshot_interval'] = 10000
+    assert resume_settings_match(old, current)
+    current['full']['microbatch'] *= 2
+    assert not resume_settings_match(old, current)
+    assert not resume_settings_match(None, current)
+    assert 'stage2_snapshot_interval' not in old['full']
+
+
+@pytest.mark.parametrize('interval', [0, -1, True, 1.5])
+def test_snapshot_interval_rejects_invalid_values(tmp_path, interval):
+    path = config_file(tmp_path, lambda c: c['full'].update(stage2_snapshot_interval=interval))
+    with pytest.raises(ValueError):
+        load_training_config(path)

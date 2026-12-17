@@ -23,13 +23,16 @@ SCHEMA = {
     'smoke': dict(run_name=str, checkpoint_root=str, log_root=str, limit=int),
     'full': dict(run_name=str, checkpoint_root=str, log_root=str, microbatch=int,
                  effective_batch=int, workers=int, max_token_len=int,
-                 validation_interval=int, checkpoint_interval=int, end_lr_ratio=float),
+                 validation_interval=int, checkpoint_interval=int, stage2_snapshot_interval=int, end_lr_ratio=float),
 }
 
 
 def load_training_config(path=DEFAULT):
     path = Path(path).resolve()
     config = yaml.safe_load(path.read_text())
+    # Older offline YAML files receive the new retention policy without changing training.
+    if isinstance(config, dict) and isinstance(config.get('full'), dict):
+        config['full'].setdefault('stage2_snapshot_interval', 5000)
     template = SCHEMA
 
     def check(value, reference, prefix=''):
@@ -77,7 +80,7 @@ def load_training_config(path=DEFAULT):
         raise ValueError('Invalid optimizer values')
     if full['microbatch'] < 1 or full['effective_batch'] < 1 or full['effective_batch'] % full['microbatch']:
         raise ValueError('effective_batch must be divisible by microbatch')
-    if any(full[k] < 1 for k in ('max_token_len', 'validation_interval', 'checkpoint_interval')) or full['workers'] < 0:
+    if any(full[k] < 1 for k in ('max_token_len', 'validation_interval', 'checkpoint_interval', 'stage2_snapshot_interval')) or full['workers'] < 0:
         raise ValueError('Invalid loader or checkpoint intervals')
     if not 0 < full['end_lr_ratio'] <= 1 or config['smoke']['limit'] < 0 or config['runtime']['threads'] < 1:
         raise ValueError('Invalid scheduler, smoke limit or thread count')
@@ -99,3 +102,12 @@ def optimizer_kwargs(config):
     options = copy.deepcopy(config['optimizer'])
     return {k: tuple(v) if k == 'betas' else v for k, v in options.items()
             if k in ('betas', 'eps', 'weight_decay', 'foreach', 'fused')}
+
+
+def resume_settings_match(saved, current):
+    """Retention frequency does not change optimizer updates or random state."""
+    saved, current = copy.deepcopy(saved), copy.deepcopy(current)
+    for config in (saved, current):
+        if isinstance(config, dict) and isinstance(config.get('full'), dict):
+            config['full'].pop('stage2_snapshot_interval', None)
+    return saved == current

@@ -321,3 +321,11 @@ RH5DG2→LingBot canonical-right 的坐标适配由本项目构建，包括左�
 已在 Bench2Dex_Training/VggtFallInLoveWithTactile 展开完整工程，保留原归档。上传整个目录后运行 bash setup_linux.sh /实际路径/Bench2Dex。详细用法见 [上传说明](docs/upload_folder.md)。linux_files.json 记录文件摘要、权限、124 个链接和一处大小写冲突。启动脚本将可见 venv 还原为 .venv。
 
 本机 Linux 临时路径使用展开后的依赖、代码和样本，直接读取移动硬盘展开的权重。已核对 46,062 个普通文件内容，整包 SHA256 一致。链接恢复、依赖来源、pip check、CUDA/BF16 和冒烟路径检查通过。验证设备为 RTX 4090，单次 batch 128 的 H200 实训及全量预处理仍待目标机执行。
+
+## 2026-12-17：第二阶段每5000步额外保留检查点
+
+按用户要求，正式全集训练Stage 2增加full.stage2_snapshot_interval=5000，每到相应优化器更新步保存独立step_005000.pt、step_010000.pt，直至默认30000步；保留现有latest.pt/best.pt逻辑。默认两个阶段完成后共10个检查点文件，其中6个为第二阶段编号快照，包含原有可训练参数、优化器和恢复状态。快照不滚动删除，不包含基础冻结权重。
+
+默认YAML与本机server.local.yaml已更新，单卡microbatch/effective_batch仍为128/128。旧离线YAML缺少该字段时默认5000；恢复训练仅豁免此保存频率字段的差异，其他训练设置仍严格校验。13项配置测试通过，另对实际保存条件进行了1至30000步的CPU边界检查，Stage 1无额外快照、Stage 2恰好6个。未进行GPU长训或实际大模型快照写盘测试。
+
+此次WD_BLACK未挂载，未修改移动硬盘展开目录或training_bundle.tar，亦未访问目标服务器。离线服务器需要同步scripts/train_bench2dex_all.py与src/vggt_tactile_vla/training_config.py后生效；已运行进程需从检查点恢复，不会自动加载新源码。说明更新于docs/offline_h200_training.md。

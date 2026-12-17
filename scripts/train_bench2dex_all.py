@@ -9,7 +9,7 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 from vggt_tactile_vla.data.bench2dex_multitask import MultiTaskBench2Dex,TaskBalancedBatchSampler
-from vggt_tactile_vla.training_config import DEFAULT, load_training_config, optimizer_kwargs
+from vggt_tactile_vla.training_config import DEFAULT, load_training_config, optimizer_kwargs, resume_settings_match
 from vggt_tactile_vla.models.build import build_from_local_weights
 from vggt_tactile_vla.models.pi05_conditioned import tokenize_policy_observation
 from openpi.models.tokenizer import PaligemmaTokenizer
@@ -63,7 +63,7 @@ def main():
         if set(saved)!=expected:raise ValueError('checkpoint parameter set mismatch; legacy single-robot checkpoints need explicit migration')
         model.load_state_dict(saved,strict=False)
         if a.resume:
-            if checkpoint.get('training_settings')!=settings:raise ValueError('resume YAML settings differ or legacy checkpoint lacks YAML settings')
+            if not resume_settings_match(checkpoint.get('training_settings'),settings):raise ValueError('resume YAML settings differ or legacy checkpoint lacks YAML settings')
             for key in ['stage','updates','microbatch','effective_batch','max_token_len']:
                 if checkpoint['args'][key]!=getattr(a,key):raise ValueError('resume setting differs: '+key)
             optimizer.load_state_dict(checkpoint['optimizer']);start=checkpoint['step'];best=checkpoint['best_validation']
@@ -127,6 +127,9 @@ def main():
             score=validate(step)
             if score<best:best=score;save(step,'best.pt')
         if step%full['checkpoint_interval']==0 or step==a.updates:save(step,'latest.pt')
+        if a.stage==2 and step%full['stage2_snapshot_interval']==0:
+            save(step,f'step_{step:06d}.pt')
+            log(dict(event='checkpoint_snapshot',step=step,path=str(out/f'step_{step:06d}.pt')))
         tick=time.monotonic()
     log(dict(event='completed',step=a.updates));train.close()
 if __name__=='__main__':main()
