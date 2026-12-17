@@ -5,7 +5,7 @@ VGGT × Tactile × pi0.5 服务器训练包
     bash install.sh /your/linux/workspace
     cd /your/linux/workspace/VggtFallInLoveWithTactile
 
-安装脚本默认从移动硬盘同级 Bench2Dex 读取数据。若已复制到服务器，可将数据目录作为第二个参数传入。
+安装前在 code/configs/training/server.local.yaml 的 data.raw_root 指定原始数据目录；相对路径以安装后的工程根目录为基准。也兼容将数据目录作为安装脚本第二个参数传入并写回YAML。
 脚本校验归档、解包、应用 code 目录下的 src、scripts、configs，并重新生成 Python 路径。已有同名工程时会停止以保护训练记录。
 可以直接查看或修改 code/configs/training/server.local.yaml。安装时此文件会复制到服务器。两阶段默认 microbatch 和 effective_batch 都为 128，累积 1 次，单卡运行。H200 尚未实测。
 
@@ -38,3 +38,5 @@ Stage 2 额外按 full.stage2_snapshot_interval（默认5000）保留 step_00500
 更新离线服务器需要同步 scripts/train_bench2dex_all.py 与 src/vggt_tactile_vla/training_config.py；正在运行的进程需从checkpoint恢复后才会使用新逻辑。
 
 2026-12-17 用户确认：第一阶段 updates 改为5000，warmup仍为100；第二阶段保持30000步、warmup1000。服务器batch128/累积1、第二阶段每5000步保留快照不变。请在启动新训练前使用更新后的server.local.yaml；已有checkpoint恢复仍严格检查训练步数等设置。
+
+原始数据路径已统一为data.raw_root，详见docs/upload_folder.md。prepare不再读取旧runtime/server_paths.json。

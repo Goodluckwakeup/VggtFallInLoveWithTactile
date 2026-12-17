@@ -16,7 +16,7 @@ SCHEMA = {
     'model': dict(pi05_weights=str, vggt_weights=str, lingbot_bundle=str,
                   hidden_dim=int, heads=int, feature_layers=list,
                   lingbot_variant=str, history_frames=int, training_strategy=str),
-    'data': dict(registry=str, assets=str, smoke_manifest=str, full_manifest=str, action_horizon=int),
+    'data': dict(raw_root=str, registry=str, assets=str, smoke_manifest=str, full_manifest=str, action_horizon=int),
     'optimizer': dict(betas=list, eps=float, weight_decay=float, foreach=bool,
                       fused=bool, grad_clip=float, expert_lr=float),
     'stages': {i: dict(new_lr=float, warmup_updates=int, updates=int) for i in (1, 2)},
@@ -33,6 +33,8 @@ def load_training_config(path=DEFAULT):
     # Older offline YAML files receive the new retention policy without changing training.
     if isinstance(config, dict) and isinstance(config.get('full'), dict):
         config['full'].setdefault('stage2_snapshot_interval', 5000)
+    if isinstance(config, dict) and isinstance(config.get('data'), dict):
+        config['data'].setdefault('raw_root', '../Bench2Dex')
     template = SCHEMA
 
     def check(value, reference, prefix=''):
@@ -89,7 +91,7 @@ def load_training_config(path=DEFAULT):
             raise ValueError('Invalid stage settings')
     for section, keys in {'model': ('pi05_weights', 'vggt_weights', 'lingbot_bundle'),
                           'runtime': ('tokenizer_cache',),
-                          'data': ('registry', 'assets', 'smoke_manifest', 'full_manifest'),
+                          'data': ('raw_root', 'registry', 'assets', 'smoke_manifest', 'full_manifest'),
                           'smoke': ('checkpoint_root', 'log_root'),
                           'full': ('checkpoint_root', 'log_root')}.items():
         for key in keys:
@@ -110,4 +112,7 @@ def resume_settings_match(saved, current):
     for config in (saved, current):
         if isinstance(config, dict) and isinstance(config.get('full'), dict):
             config['full'].pop('stage2_snapshot_interval', None)
+        # Raw source location is not a training hyperparameter; data fingerprint is checked separately.
+        if isinstance(config, dict) and isinstance(config.get('data'), dict):
+            config['data'].pop('raw_root', None)
     return saved == current

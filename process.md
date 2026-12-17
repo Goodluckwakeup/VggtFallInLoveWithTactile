@@ -335,3 +335,9 @@ RH5DG2→LingBot canonical-right 的坐标适配由本项目构建，包括左�
 ## 2026-12-17：第一阶段延长至5000步
 
 用户确认将第一阶段总更新数从2000改为5000；默认YAML与服务器YAML已修改，并同步至移动硬盘完整工程和code目录。第一阶段warmup100、第二阶段30000步/warmup1000、服务器batch128/累积1、第二阶段每5000步保留快照均不变。配置加载校验及硬盘文件读回比对通过；这是训练预算修改，未进行实训或宣称5000步已充分收敛。已启动训练不会自动读取更新，现有检查点恢复仍严格检查训练设置。原归档不重打包，备用安装使用install.sh应用code覆盖。
+
+## 2026-12-17：原始数据路径统一接入YAML
+
+用户要求原始Bench2Dex目录也通过YAML指定。新增data.raw_root，默认../Bench2Dex，支持绝对路径及相对于工程根目录的路径；server.local.yaml已加入此项。portable_server的bootstrap/check/prepare读取该字段，不再读取runtime/server_paths.json。兼容显式--dataset并写回YAML；初始化保留已有batch、阶段步数、学习率等配置，不再从默认YAML覆盖服务器配置。完整文件夹setup_linux.sh支持无参数启动，备用归档安装亦读取code中的服务器YAML。prepare输出目录跟随data.full_manifest的父目录。训练恢复只忽略raw_root这一源数据位置差异，仍严格校验数据指纹和其他训练超参。
+
+17项配置/离线入口测试通过，覆盖相对/绝对数据路径、无旧路径文件的预处理命令生成、初始化保留配置及无效路径保护；打包Python独立运行也确认能读取YAML并在无效数据路径处退出。未执行全量预处理或GPU训练。当前WD_BLACK未挂载，移动硬盘完整文件夹、code及顶层setup_linux.sh/install.sh尚未同步本次更新；服务器副本亦未更新。更新方法见docs/upload_folder.md。

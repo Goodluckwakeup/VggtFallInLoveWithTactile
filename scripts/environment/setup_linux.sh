@@ -1,11 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
-dataset=${1:-../Bench2Dex}
-if [[ ! -d "$dataset/teleopdata/dataset" || ! -f "$dataset/download_manifest.json" ]]; then
-    echo '请指定含 teleopdata 和 download_manifest.json 的 Bench2Dex 目录' >&2
-    exit 1
-fi
 test -f linux_files.json
 if [[ -d venv ]]; then
     if [[ -e .venv || -L .venv ]]; then echo '已有 .venv，请检查目录' >&2; exit 1; fi
@@ -47,10 +42,6 @@ for key,(_,digest,mode) in doc['files'].items():
             if hashlib.file_digest(f,'sha256').hexdigest()!=digest:raise ValueError('权重校验失败 '+key)
 print('Linux links, executables and weights verified')
 PY
-cfg=configs/training/server.local.yaml
-backup=$(mktemp)
-cp "$cfg" "$backup"
-trap 'cp "$backup" "$cfg"; rm -f "$backup"' EXIT
-runtime/python311/bin/python3.11 -I scripts/portable_server.py bootstrap --dataset "$dataset"
-cp "$backup" "$cfg"
-.venv/bin/python -I -c 'from vggt_tactile_vla.training_config import load_training_config; print(load_training_config("configs/training/server.local.yaml")["full"])'
+args=()
+if [[ $# -gt 0 ]]; then args+=(--dataset "$1"); fi
+runtime/python311/bin/python3.11 -I scripts/portable_server.py bootstrap "${args[@]}"
