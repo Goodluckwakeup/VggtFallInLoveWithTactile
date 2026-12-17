@@ -329,3 +329,5 @@ RH5DG2→LingBot canonical-right 的坐标适配由本项目构建，包括左�
 默认YAML与本机server.local.yaml已更新，单卡microbatch/effective_batch仍为128/128。旧离线YAML缺少该字段时默认5000；恢复训练仅豁免此保存频率字段的差异，其他训练设置仍严格校验。13项配置测试通过，另对实际保存条件进行了1至30000步的CPU边界检查，Stage 1无额外快照、Stage 2恰好6个。未进行GPU长训或实际大模型快照写盘测试。
 
 此次WD_BLACK未挂载，未修改移动硬盘展开目录或training_bundle.tar，亦未访问目标服务器。离线服务器需要同步scripts/train_bench2dex_all.py与src/vggt_tactile_vla/training_config.py后生效；已运行进程需从检查点恢复，不会自动加载新源码。说明更新于docs/offline_h200_training.md。
+
+移动硬盘随后重新挂载：已同步本次训练代码、默认/服务器YAML、测试、说明与进度到Bench2Dex_Training/VggtFallInLoveWithTactile和code两个目录；更新linux_files.json对应摘要和BUILD_INFO.json交付说明。两份代码/配置读回验证通过，确认batch128、累积1、Stage 2快照间隔5000。原31.68GB归档及其SHA256未改动；备用安装通过install.sh应用code覆盖，直接上传完整文件夹亦包含新规则。未启动训练。
