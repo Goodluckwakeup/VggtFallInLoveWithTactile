@@ -23,7 +23,7 @@ model:
 data:
   raw_root: ../Bench2Dex  # Absolute path or relative to project root.
   registry: configs/bench2dex/embodiments.json
-  assets: data/bench2dex_pathway26/assets
+  assets: data/bench2dex_samples12/assets
   smoke_manifest: data/bench2dex_pathway26/prepared_geometry_v3/manifest.json
   full_manifest: data/bench2dex_all/prepared/manifest.json
   action_horizon: 50

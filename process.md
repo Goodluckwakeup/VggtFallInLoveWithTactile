@@ -347,3 +347,9 @@ RH5DG2→LingBot canonical-right 的坐标适配由本项目构建，包括左�
 用户要求检查并设置直接batch128，随后明确后续只修改bench2dex.yaml。检查发现服务器配置已是128/128，但默认bench2dex.yaml仍为microbatch8/effective64；现统一为128/128、梯度累积1。初始化、检查、原始数据预处理及两个阶段服务器入口均改读configs/training/bench2dex.yaml，原始数据路径data.raw_root也在此配置。第一阶段5000步/第二阶段30000步及第二阶段每5000步快照保持不变。预处理assets与tokenizer缓存路径使用YAML设置。旧server.local.yaml改名为server.local.yaml.retired保留备份，不再被入口读取。
 
 WD_BLACK已挂载。本地工程、移动硬盘完整文件夹与code目录已同步并读回验证配置及入口；补齐此前未同步的YAML原始数据路径支持、顶层setup_linux.sh及install.sh，并更新linux_files.json、UPLOAD.md及外层说明。原tar保持不变，备用安装通过install.sh覆盖最新code。17项配置和服务器入口测试通过，shell语法及diff检查通过。未访问目标服务器、未运行H200 batch128训练。服务器需同步更新后的文件；已有进程不会自动读取新配置。
+
+## 2026-12-18：针对移动硬盘debug.txt复查训练交付
+
+读到的服务器诊断报告缺少data/bench2dex_pathway26/assets和全量manifest。硬盘实际资产位于data/bench2dex_samples12/assets，前者是应由setup恢复的链接；本次将唯一YAML的data.assets直接改为实际目录，同步本地、完整文件夹与code，避免资产入口依赖该链接。其余参数保持batch128/累积1、5000/30000步。
+
+复查结果：140个资产文件与linux_files.json SHA256完全一致，并用这些硬盘资产实际加载12构型接口；2900条原始replay文件均存在且大小匹配清单（未重做完整数据内容哈希和几何检查）；三主干权重文件存在并核对大小，运行时、关键依赖/源码、布局与tokenizer文件存在。23项配置、入口和数据接口测试通过。全量manifest尚不存在，必须在目标服务器初始化成功后执行prepare；未执行全量预处理，未访问目标服务器或实测H200 batch128，不能宣称已具备直接启动正式训练的全部条件。
