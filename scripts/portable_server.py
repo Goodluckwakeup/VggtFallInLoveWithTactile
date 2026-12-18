@@ -10,7 +10,7 @@ def main():
  p.add_argument('command',choices=['bootstrap','prepare','check','stage1','stage2'])
  p.add_argument('--dataset',type=Path,help='Bench2Dex directory containing teleopdata and download_manifest.json')
  p.add_argument('--microbatch',type=int,default=None,help='Optional microbatch override; otherwise preserve YAML')
- a=p.parse_args();python=ROOT/'.venv/bin/python';cfg=ROOT/'configs/training/server.local.yaml'
+ a=p.parse_args();python=ROOT/'.venv/bin/python';cfg=ROOT/'configs/training/bench2dex.yaml'
  # Bundled interpreter has no site-packages before venv relocation. Load only
  # the packaged modules; do not execute old .pth files or depend on system Python.
  try:
@@ -20,7 +20,7 @@ def main():
   import yaml
  import runpy
  load_config=runpy.run_path(str(ROOT/'src/vggt_tactile_vla/training_config.py'))['load_training_config']
- if not cfg.is_file():p.error('Missing configs/training/server.local.yaml')
+ if not cfg.is_file():p.error('Missing configs/training/bench2dex.yaml')
  config=yaml.safe_load(cfg.read_text())
  config['data'].setdefault('raw_root','../Bench2Dex')
  if a.dataset:config['data']['raw_root']=str(a.dataset.resolve())
@@ -48,7 +48,7 @@ def main():
    manifest.write_text(json.dumps(doc,indent=2)+'\n')
   run(python,'-I',__file__,'check')
   return
- env=os.environ.copy();env.update(JAX_PLATFORMS='cpu',OPENPI_DATA_HOME=str(ROOT/'weights/tokenizer_cache'))
+ env=os.environ.copy();env.update(JAX_PLATFORMS='cpu',OPENPI_DATA_HOME=settings['runtime']['tokenizer_cache'])
  env.pop('PYTHONPATH',None)
  if a.command=='check':
   run(python,'-I','scripts/environment/check_venv.py',env=env)
@@ -62,7 +62,7 @@ def main():
   output=Path(settings['data']['full_manifest']).parent;output.mkdir(parents=True,exist_ok=True)
   import shutil
   shutil.copytree(ROOT/'data/bench2dex_samples12/layouts',output/'layouts',dirs_exist_ok=True)
-  run(python,'-I','scripts/data/prepare_bench2dex_all.py','--catalog',path,'--raw-root',dataset/'teleopdata','--output',output,'--assets',ROOT/'data/bench2dex_samples12/assets',env=env)
+  run(python,'-I','scripts/data/prepare_bench2dex_all.py','--catalog',path,'--raw-root',dataset/'teleopdata','--output',output,'--assets',settings['data']['assets'],env=env)
  elif a.command in ('stage1','stage2'):
   run(python,'-I','scripts/train.py','--config',cfg,'--mode','full','--stage',a.command[-1],env=env)
 

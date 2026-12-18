@@ -50,12 +50,12 @@ smoke:
   log_root: logs/pathway26
   limit: 0  # 0 = one update for every task; no validation split
 full:
-  # Engineering defaults carried from the existing full trainer; not newly validated long training.
+  # User-selected direct batch 128; H200 memory usage remains to be validated.
   run_name: bench2dex_all_yaml
   checkpoint_root: checkpoints
   log_root: logs
-  microbatch: 8
-  effective_batch: 64
+  microbatch: 128
+  effective_batch: 128
   workers: 4
   max_token_len: 512
   validation_interval: 100

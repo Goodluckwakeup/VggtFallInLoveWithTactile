@@ -14,5 +14,5 @@ tar -xf training_bundle.tar -C "$dest"
 cp -R code/src code/scripts code/configs "$repo/"
 cd "$repo"
 runtime/python311/bin/python3.11 -I scripts/portable_server.py bootstrap "${args[@]}"
-.venv/bin/python -I -c 'from vggt_tactile_vla.training_config import load_training_config; print(load_training_config("configs/training/server.local.yaml")["full"])'
+.venv/bin/python -I -c 'from vggt_tactile_vla.training_config import load_training_config; print(load_training_config("configs/training/bench2dex.yaml")["full"])'
 echo "环境检查通过，工程位于 $repo"

@@ -28,7 +28,7 @@ def make_server(tmp_path, monkeypatch, command):
     config['data']['raw_root'] = '../raw data'
     config['full']['microbatch'] = config['full']['effective_batch'] = 128
     config['stages'][1]['updates'] = 5000
-    cfg = root / 'configs/training/server.local.yaml'
+    cfg = root / 'configs/training/bench2dex.yaml'
     cfg.write_text(yaml.safe_dump(config))
     dataset = tmp_path / 'raw data'
     (dataset / 'teleopdata/dataset').mkdir(parents=True)

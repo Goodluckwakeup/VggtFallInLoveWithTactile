@@ -341,3 +341,9 @@ RH5DG2→LingBot canonical-right 的坐标适配由本项目构建，包括左�
 用户要求原始Bench2Dex目录也通过YAML指定。新增data.raw_root，默认../Bench2Dex，支持绝对路径及相对于工程根目录的路径；server.local.yaml已加入此项。portable_server的bootstrap/check/prepare读取该字段，不再读取runtime/server_paths.json。兼容显式--dataset并写回YAML；初始化保留已有batch、阶段步数、学习率等配置，不再从默认YAML覆盖服务器配置。完整文件夹setup_linux.sh支持无参数启动，备用归档安装亦读取code中的服务器YAML。prepare输出目录跟随data.full_manifest的父目录。训练恢复只忽略raw_root这一源数据位置差异，仍严格校验数据指纹和其他训练超参。
 
 17项配置/离线入口测试通过，覆盖相对/绝对数据路径、无旧路径文件的预处理命令生成、初始化保留配置及无效路径保护；打包Python独立运行也确认能读取YAML并在无效数据路径处退出。未执行全量预处理或GPU训练。当前WD_BLACK未挂载，移动硬盘完整文件夹、code及顶层setup_linux.sh/install.sh尚未同步本次更新；服务器副本亦未更新。更新方法见docs/upload_folder.md。
+
+## 2026-12-18：统一bench2dex.yaml为唯一训练配置
+
+用户要求检查并设置直接batch128，随后明确后续只修改bench2dex.yaml。检查发现服务器配置已是128/128，但默认bench2dex.yaml仍为microbatch8/effective64；现统一为128/128、梯度累积1。初始化、检查、原始数据预处理及两个阶段服务器入口均改读configs/training/bench2dex.yaml，原始数据路径data.raw_root也在此配置。第一阶段5000步/第二阶段30000步及第二阶段每5000步快照保持不变。预处理assets与tokenizer缓存路径使用YAML设置。旧server.local.yaml改名为server.local.yaml.retired保留备份，不再被入口读取。
+
+WD_BLACK已挂载。本地工程、移动硬盘完整文件夹与code目录已同步并读回验证配置及入口；补齐此前未同步的YAML原始数据路径支持、顶层setup_linux.sh及install.sh，并更新linux_files.json、UPLOAD.md及外层说明。原tar保持不变，备用安装通过install.sh覆盖最新code。17项配置和服务器入口测试通过，shell语法及diff检查通过。未访问目标服务器、未运行H200 batch128训练。服务器需同步更新后的文件；已有进程不会自动读取新配置。
