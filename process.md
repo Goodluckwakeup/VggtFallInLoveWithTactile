@@ -353,3 +353,7 @@ WD_BLACK已挂载。本地工程、移动硬盘完整文件夹与code目录已�
 读到的服务器诊断报告缺少data/bench2dex_pathway26/assets和全量manifest。硬盘实际资产位于data/bench2dex_samples12/assets，前者是应由setup恢复的链接；本次将唯一YAML的data.assets直接改为实际目录，同步本地、完整文件夹与code，避免资产入口依赖该链接。其余参数保持batch128/累积1、5000/30000步。
 
 复查结果：140个资产文件与linux_files.json SHA256完全一致，并用这些硬盘资产实际加载12构型接口；2900条原始replay文件均存在且大小匹配清单（未重做完整数据内容哈希和几何检查）；三主干权重文件存在并核对大小，运行时、关键依赖/源码、布局与tokenizer文件存在。23项配置、入口和数据接口测试通过。全量manifest尚不存在，必须在目标服务器初始化成功后执行prepare；未执行全量预处理，未访问目标服务器或实测H200 batch128，不能宣称已具备直接启动正式训练的全部条件。
+
+## 2026-12-18：启动完整数据实际预处理
+
+用户要求实际解决预处理阻塞。已使用移动硬盘完整teleopdata及实际assets目录启动prepare_bench2dex_all.py，缓存输出到本机data/bench2dex_all/prepared，日志logs/full_preprocess_20261218.log。2900条/420730848376字节检查无缺失；记录时已完成19条轨迹的几何检查和缓存生成，进程仍运行，未生成最终manifest。正式启动器路径检查确认当前仅缺最终manifest，资产路径阻塞已解决。未声称全集预处理完成或H200训练通过；服务器仍需运行prepare生成符合服务器挂载路径的清单。
