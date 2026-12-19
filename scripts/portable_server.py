@@ -56,13 +56,11 @@ def main():
   run(python,'-I','-c',"import torch; assert torch.cuda.is_available(), 'CUDA unavailable'; print(torch.cuda.get_device_name(), torch.cuda.get_device_properties(0).total_memory); assert torch.cuda.is_bf16_supported(), 'BF16 unsupported'",env=env)
   print('Server environment ready. Run prepare before full training.',flush=True)
  elif a.command=='prepare':
-  catalogs=json.loads((dataset/'download_manifest.json').read_text())
-  catalog=next(x for x in catalogs if x['name']=='teleopdata')
-  path=ROOT/'runtime/server_catalog.json';path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(catalog))
+  path=ROOT/'runtime/server_catalog.json'
   output=Path(settings['data']['full_manifest']).parent;output.mkdir(parents=True,exist_ok=True)
   import shutil
   shutil.copytree(ROOT/'data/bench2dex_samples12/layouts',output/'layouts',dirs_exist_ok=True)
-  run(python,'-I','scripts/data/prepare_bench2dex_all.py','--catalog',path,'--raw-root',dataset/'teleopdata','--output',output,'--assets',settings['data']['assets'],env=env)
+  run(python,'-I','scripts/data/prepare_bench2dex_all.py','--catalog',dataset/'download_manifest.json','--selected-catalog',path,'--registry',settings['data']['registry'],'--raw-root',dataset/'teleopdata','--output',output,'--assets',settings['data']['assets'],env=env)
  elif a.command in ('stage1','stage2'):
   run(python,'-I','scripts/train.py','--config',cfg,'--mode','full','--stage',a.command[-1],env=env)
 

@@ -7,7 +7,8 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(ROOT/'src'),'/ET3DLAB/revo_tactlie/vggt_tactile_vla/runtime/python_deps']
 from vggt_tactile_vla.data.bench2dex_interfaces import load_interfaces,names,text
 from vggt_tactile_vla.data.bench2dex_geometry import OPTICAL_FROM_RAW
-from vggt_tactile_vla.data.replay_geometry import resolve_replay_geometry
+from vggt_tactile_vla.data.replay_geometry import GeometryAlignmentError, resolve_replay_geometry
+from vggt_tactile_vla.data.tactile_catalog import POLICY, screen, summary, check_storage
 
 
 def prepare(path,robot,layout,directory,signature):
@@ -47,24 +48,58 @@ def prepare(path,robot,layout,directory,signature):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--catalog',type=Path,required=True);p.add_argument('--raw-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--registry',type=Path,default=ROOT/'configs/bench2dex/embodiments.json');p.add_argument('--assets',type=Path,default=Path('/ET3DLAB/revo_tactlie/bench2dex/dex2bench_dataset'));p.add_argument('--check-only',action='store_true');a=p.parse_args()
-    catalog=json.loads(a.catalog.read_text());files=[r for r in catalog['files'] if 'replay-generalization' in Path(r['path']).parts]
-    missing=[r['path'] for r in files if not (a.raw_root/r['path']).is_file() or (a.raw_root/r['path']).stat().st_size!=r['size']]
-    a.output.mkdir(parents=True,exist_ok=True)
-    report=dict(required_files=len(files),required_bytes=sum(r['size'] for r in files),missing_files=len(missing),missing=missing)
-    (a.output/'readiness.json').write_text(json.dumps(report,indent=2));print({k:v for k,v in report.items() if k!='missing'})
-    if missing:raise RuntimeError('full dataset is incomplete; see readiness.json; no training manifest written')
-    if a.check_only:return
+    p=argparse.ArgumentParser();p.add_argument('--catalog',type=Path,required=True);p.add_argument('--raw-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--registry',type=Path,default=ROOT/'configs/bench2dex/embodiments.json');p.add_argument('--assets',type=Path,default=Path('/ET3DLAB/revo_tactlie/bench2dex/dex2bench_dataset'));p.add_argument('--selected-catalog',type=Path);p.add_argument('--check-only',action='store_true');a=p.parse_args()
+    source_catalog = json.loads(a.catalog.read_text())
+    if isinstance(source_catalog, list):
+        source_catalog = next(x for x in source_catalog if x['name'] == 'teleopdata')
+    a.output.mkdir(parents=True, exist_ok=True)
+    if not a.check_only:
+        # A failed rebuild must not leave a stale training index available.
+        (a.output / 'manifest.json').unlink(missing_ok=True)
+    catalog, skipped = screen(source_catalog, a.raw_root, json.loads(a.registry.read_text())['robots'])
+    files = catalog['files']
+    selected = a.selected_catalog or a.output / 'training_catalog.json'
+
+    def report(accepted):
+        counts = summary(accepted)
+        info = dict(policy=POLICY, candidates=len(files)+initial_skips, accepted=len(accepted),
+                    per_task=counts, skipped=skipped)
+        (a.output / 'readiness.json').write_text(json.dumps(info, indent=2))
+        selected.parent.mkdir(parents=True, exist_ok=True)
+        selected.write_text(json.dumps(dict(catalog, files=accepted), indent=2))
+        print(f'{len(accepted)} accepted, {len(skipped)} skipped, {len(counts)} tasks', flush=True)
+        if len(counts) != 26 or len({x['robot'] for x in accepted}) != 12:
+            raise ValueError('Incomplete task/robot coverage; see readiness.json')
+
+    initial_skips = len(skipped)
+    report(files)
+    if a.check_only:
+        return
+    prepared = []
     interfaces=load_interfaces(a.registry,a.assets);records=[]
     reg_hash=hashlib.sha256(a.registry.read_bytes()).hexdigest()
     for entry in files:
         source=a.raw_root/entry['path'];parts=Path(entry['path']).parts;task=parts[1]
-        with h5py.File(source,'r') as f:key=text(f['meta/robot_key'][()])
+        key=entry['robot']
         robot=interfaces[key];layout_path=a.output/'layouts'/(key+'.npz');layout=dict(np.load(layout_path))
-        identity=hashlib.sha256(entry['path'].encode()).hexdigest();relative=Path('episodes')/task/key/identity
-        signature=dict(source_revision=catalog['revision'],source_bytes=source.stat().st_size,source_mtime_ns=source.stat().st_mtime_ns,registry_sha256=reg_hash,layout_sha256=hashlib.sha256(layout_path.read_bytes()).hexdigest(),adapter_version=1)
-        record=prepare(source,robot,layout,a.output/relative,signature)
+        identity=hashlib.sha256(entry['path'].encode()).hexdigest();relative=Path('episodes')/POLICY/task/key/identity/str(entry['mtime_ns'])
+        signature=dict(source_revision=catalog['revision'],source_bytes=entry["size"],source_mtime_ns=entry["mtime_ns"],registry_sha256=reg_hash,layout_sha256=hashlib.sha256(layout_path.read_bytes()).hexdigest(),adapter_version=1)
+        try:
+            record=prepare(source,robot,layout,a.output/relative,signature)
+        except GeometryAlignmentError:
+            raise
+        except (OSError, KeyError, ValueError, RuntimeError) as error:
+            check_storage(a.raw_root, error)
+            if isinstance(error, OSError) and error.filename and Path(error.filename) != source:
+                raise
+            if str(error).startswith('stale cache'):
+                raise
+            skipped.append(dict(path=entry['path'], error=str(error)))
+            print('Skipping', entry['path'], error, flush=True)
+            continue
+        prepared.append(entry)
         records.append(dict(id=identity,task=task,robot=key,source=str(source.resolve()),cache=str(relative),**record));print(task,key,entry['path'],record['windows'],flush=True)
+    report(prepared)
     # 每个任务/机器人分层后按同源轨迹组划分；只在组层面打乱。
     strata=sorted({(r['task'],r['robot']) for r in records})
     for task,robot in strata:
@@ -83,6 +118,6 @@ def main():
             lo,hi=np.quantile(np.concatenate(values),[.01,.99],axis=0).astype(np.float32)
             stats[key][field]=dict(q01=lo.tolist(),q99=hi.tolist())
     (a.output/'norm_stats.json').write_text(json.dumps(stats,indent=2))
-    manifest=dict(status='ready',source_revision=catalog['revision'],registry_sha256=reg_hash,normalization='train_only_per_robot_q01_q99',task_count=len({r['task'] for r in records}),robot_count=len(stats),episodes=records)
+    manifest=dict(status='ready',policy=POLICY,source_revision=catalog['revision'],registry_sha256=reg_hash,normalization='train_only_per_robot_q01_q99',task_count=len({r['task'] for r in records}),robot_count=len(stats),episodes=records)
     temp=a.output/'manifest.json.tmp';temp.write_text(json.dumps(manifest,indent=2));temp.replace(a.output/'manifest.json')
 if __name__=='__main__':main()

@@ -8,6 +8,7 @@ os.environ.setdefault('OPENPI_DATA_HOME',str(ROOT/'weights/tokenizer_cache'))
 import numpy as np
 import torch
 from torch.utils.data import DataLoader
+from vggt_tactile_vla.data.tactile_catalog import validate_manifest
 from vggt_tactile_vla.data.bench2dex_multitask import MultiTaskBench2Dex,TaskBalancedBatchSampler
 from vggt_tactile_vla.training_config import DEFAULT, load_training_config, optimizer_kwargs, resume_settings_match
 from vggt_tactile_vla.models.build import build_from_local_weights
@@ -30,6 +31,7 @@ def main():
     if a.stage==2 and not (a.resume or a.initialize_from):raise ValueError('Stage 2 requires Stage 1 initialization or exact resume')
     registry=json.loads(a.registry.read_text());dimensions={k:v['action_dim'] for k,v in registry['robots'].items()}
     reg_hash=hashlib.sha256(a.registry.read_bytes()).hexdigest()
+    validate_manifest(json.loads(a.manifest.read_text()))
     train=MultiTaskBench2Dex(a.manifest,a.registry,a.assets,'train');val=MultiTaskBench2Dex(a.manifest,a.registry,a.assets,'val')
     if train.manifest.get('purpose')=='pathway_smoke_only_no_validation_split':
         raise ValueError('Smoke-only single-episode data has no held-out split; use scripts/smoke_pathway26.py')
